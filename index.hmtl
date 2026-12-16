@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#LOCKEDIN | Studio Booking</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #090909;
+      color: white;
+    }
+    header {
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292929;
+    }
+    .logo { font-size: 25px; font-weight: 900; }
+    .logo span { color: #a855f7; }
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 65px 22px;
+      text-align: center;
+    }
+    h1 { font-size: clamp(38px, 8vw, 65px); }
+    h1 span { color: #a855f7; }
+    p { color: #aaa; line-height: 1.7; }
+    .button {
+      display: inline-block;
+      background: #a855f7;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px;
+    }
+    .card {
+      background: #171717;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 35px;
+      text-align: left;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      border-radius: 7px;
+      border: 1px solid #444;
+      background: #222;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">#<span>LOCKEDIN</span></div>
+    <div>Studio Network</div>
+  </header>
+
+  <main>
+    <h1>YOUR SOUND.<br><span>YOUR STUDIO.</span></h1>
+    <p>Discover studios, connect with producers, and book your next recording session.</p>
+
+    <a href="#booking" class="button">BOOK A SESSION</a>
+    <a href="#studios" class="button">FIND A STUDIO</a>
+
+    <div class="card" id="studios">
+      <h2>Discover Your Next Studio</h2>
+      <p>Find recording spaces, engineers, and producers in one place.</p>
+    </div>
+
+    <div class="card" id="booking">
+      <h2>Start Your Booking</h2>
+      <input placeholder="Artist Name">
+      <input type="email" placeholder="Email Address">
+      <input type="text" placeholder="Studio Name">
+      <select>
+        <option>Select Session Type</option>
+        <option>Recording</option>
+        <option>Mixing</option>
+        <option>Mastering</option>
+        <option>Podcast</option>
+      </select>
+      <input type="date">
+      <a href="mailto:hello@lockedin.app" class="button">REQUEST BOOKING</a>
+    </div>
+  </main>
+</body>
+</html>
