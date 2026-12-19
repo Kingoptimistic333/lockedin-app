@@ -81,6 +81,15 @@ footer {
 
 <section id="studios">
   <h2>Discover Recording Studios</h2>
+  <div style="max-width:600px;margin:25px auto;">
+  <input
+    type="text"
+    id="studioSearch"
+    placeholder="Search studios or cities..."
+    onkeyup="searchStudios()"
+    style="width:100%;padding:15px;border-radius:8px;border:1px solid #9333ea;background:#17131e;color:white;"
+  >
+</div>
   <p style="text-align:center;color:#c9c3d0;">
     Find your space. Create your sound. Get #LOCKEDIN.
   </p>
@@ -142,6 +151,24 @@ footer {
 <footer>
   © 2026 #LOCKEDIN. Music starts here.
 </footer>
+  
+<script>
+function searchStudios() {
+  const search = document.getElementById("studioSearch").value.toLowerCase();
+  const studios = document.querySelectorAll("#studios .card");
+
+  studios.forEach(function(studio) {
+    const details = studio.textContent.toLowerCase();
+
+    if (details.includes(search)) {
+      studio.style.display = "block";
+    } else {
+      studio.style.display = "none";
+    }
+  });
+}
+</script>
+
 </body>
 </html>
 
