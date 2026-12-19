@@ -3,275 +3,72 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>#LOCKEDIN Studio Network</title>
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   background: #090909;
   color: white;
   font-family: Arial, sans-serif;
 }
-
 header {
-  padding: 20px;
-  border-bottom: 1px solid #333;
-  font-size: 25px;
-  font-weight: bold;
+  padding: 25px;
   color: #b66cff;
+  font-size: 28px;
+  font-weight: bold;
+  border-bottom: 1px solid #333;
 }
-
 main {
-  max-width: 850px;
+  max-width: 800px;
   margin: auto;
-  padding: 25px 18px;
+  padding: 25px;
 }
-
 h1 { font-size: 42px; }
-
-p { color: #aaa; line-height: 1.6; }
-
+p { color: #bbb; line-height: 1.6; }
 .card {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 20px 0;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  background: #252525;
-  color: white;
+  background: #191919;
+  padding: 22px;
   border: 1px solid #444;
-  border-radius: 8px;
+  border-radius: 14px;
+  margin: 22px 0;
 }
-
 button {
   background: #a855f7;
   color: white;
+  padding: 15px;
   border: 0;
   border-radius: 8px;
-  padding: 14px;
-  font-weight: bold;
   width: 100%;
-  margin-top: 10px;
+  font-weight: bold;
 }
-
-.track {
-  background: #25202e;
-  padding: 14px;
-  border-radius: 10px;
-  margin: 12px 0;
-}
-
-audio { width: 100%; margin-top: 10px; }
-
-.small { font-size: 12px; color: #aaa; }
 </style>
 </head>
-
 <body>
-
 <header>#LOCKEDIN</header>
-
 <main>
-
 <h1>YOUR SOUND.<br>
 <span style="color:#b66cff">YOUR NETWORK.</span></h1>
-
-<p>
-Find studios, connect with engineers,
-hear their work and book your next session.
-</p>
+<p>Discover studios. Meet engineers. Book your next recording session.</p>
 
 <div class="card">
-
-<h2>Engineer Portfolio</h2>
-
-<p>Engineers: showcase your mixing and mastering skills.</p>
-
-<input id="engineer" placeholder="Engineer name">
-
-<select id="category">
-<option>Mixing</option>
-<option>Mastering</option>
-<option>Mixing & Mastering</option>
-</select>
-
-<h3>Upload Audio Sample</h3>
-
-<input id="audioFile" type="file" accept="audio/*">
-
-<h3>Or Add Audio Link</h3>
-
-<input id="audioLink" type="url"
-placeholder="Direct MP3 or WAV audio URL">
-
-<h3>External Portfolio Link</h3>
-
-<input id="externalLink" type="url"
-placeholder="SoundCloud or YouTube link">
-
-<button onclick="addTrack()">ADD TRACK</button>
-
-<div id="tracks">
-<h3>Your Samples</h3>
-<p id="empty">No playable tracks added yet.</p>
-</div>
-
-<button onclick="publish()">PUBLISH PORTFOLIO</button>
-
-<p id="status"></p>
-
+<h2>Find Your Studio</h2>
+<p>Discover recording studios and producers.</p>
+<button onclick="alert('Studio directory coming soon!')">EXPLORE STUDIOS</button>
 </div>
 
 <div class="card">
-
-<h2>Find a Studio</h2>
-
-<p>
-Discover recording studios and connect with professionals.
-</p>
-
-<button onclick="alert('Studio directory coming soon!')">
-EXPLORE STUDIOS
-</button>
-
+<h2>Engineer Portfolios</h2>
+<p>Listen to mixing and mastering samples before booking.</p>
+<button onclick="alert('Engineer portfolios coming soon!')">FIND AN ENGINEER</button>
 </div>
 
 <div class="card">
-
-<h2>Artist Booking</h2>
-
-<p>
-Book recording, mixing, mastering and production sessions.
-</p>
-
-<button onclick="alert('Booking system coming soon!')">
-START BOOKING
-</button>
-
+<h2>Book Your Session</h2>
+<p>Bring your music and connect with professionals.</p>
+<button onclick="alert('Booking system coming soon!')">BOOK NOW</button>
 </div>
-
 </main>
-
-<script>
-
-let playableTracks = [];
-
-function addTrack() {
-
-const fileInput = document.getElementById('audioFile');
-const url = document.getElementById('audioLink').value.trim();
-const external = document.getElementById('externalLink').value.trim();
-const file = fileInput.files[0];
-
-if (file && file.type.startsWith('audio/')) {
-
-const localURL = URL.createObjectURL(file);
-
-playableTracks.push({
-name: file.name,
-url: localURL
-});
-
-fileInput.value = '';
-
-} else if (url) {
-
-try {
-
-const parsed = new URL(url);
-
-if (!['http:', 'https:'].includes(parsed.protocol)) {
-throw new Error();
-}
-
-playableTracks.push({
-name: 'Linked audio sample',
-url: url
-});
-
-} catch (e) {
-
-alert('Please enter a valid audio URL.');
-return;
-
-}
-
-}
-
-if (!file && !url && !external) {
-alert('Please add an audio file or link.');
-return;
-}
-
-const container = document.getElementById('tracks');
-
-if (playableTracks.length) {
-
-document.getElementById('empty')?.remove();
-
-}
-
-container.innerHTML =
-'<h3>Your Samples</h3>' +
-playableTracks.map(t =>
-'<div class="track"><strong>' +
-escapeText(t.name) +
-'</strong><audio controls preload="none" src="' +
-escapeText(t.url) +
-'"></audio></div>'
-).join('');
-
-if (external) {
-window.open(external, '_blank', 'noopener');
-document.getElementById('externalLink').value = '';
-}
-
-document.getElementById('audioLink').value = '';
-
-}
-
-function escapeText(value) {
-
-return String(value).replace(/[&<>"']/g, c => ({
-'&': '&amp;',
-'<': '&lt;',
-'>': '&gt;',
-'"': '&quot;',
-"'": '&#39;'
-}[c]));
-
-}
-
-function publish() {
-
-const name = document.getElementById('engineer').value.trim();
-const status = document.getElementById('status');
-
-if (!name) {
-status.textContent = 'Please enter your engineer name.';
-return;
-}
-
-if (playableTracks.length < 1) {
-status.textContent =
-'You need at least one playable audio track to publish.';
-return;
-}
-
-status.textContent =
-'Portfolio requirements met! Your profile is ready for the next publishing stage.';
-
-}
-
-</script>
-
 </body>
 </html>
