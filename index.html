@@ -178,7 +178,33 @@ footer {
   </div>
 </section>
 
-<section id="engineers">
+
+<section id="accounts" style="padding:40px 20px; background:#111; color:white;">
+  <h2 style="color:#a855f7;">#LOCKEDIN Accounts</h2>
+  <p>Create an account or sign in to manage your studio.</p>
+
+  <div style="max-width:450px; margin:20px auto; padding:20px; background:#1c1c1c; border-radius:12px;">
+    <h3>Create an Account</h3>
+    <form id="signupForm">
+      <input id="signupEmail" type="email" placeholder="Email address" required style="width:100%; padding:12px; margin:8px 0;">
+      <input id="signupPassword" type="password" placeholder="Create password (at least 6 characters)" minlength="6" required style="width:100%; padding:12px; margin:8px 0;">
+      <button type="submit" style="width:100%; padding:12px; background:#9333ea; color:white; border:0; border-radius:6px;">Create Account</button>
+    </form>
+
+    <hr style="margin:25px 0;">
+
+    <h3>Already Have an Account?</h3>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" required style="width:100%; padding:12px; margin:8px 0;">
+      <input id="loginPassword" type="password" placeholder="Password" required style="width:100%; padding:12px; margin:8px 0;">
+      <button type="submit" style="width:100%; padding:12px; background:#9333ea; color:white; border:0; border-radius:6px;">Sign In</button>
+    </form>
+
+    <p id="accountMessage" style="color:#c084fc;"></p>
+  </div>
+</section>
+
+  <section id="engineers">
   <h2>Built for the Music Community</h2>
   <div class="cards">
     <div class="card">
