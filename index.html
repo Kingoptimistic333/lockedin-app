@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#LOCKEDIN | Music Starts Here</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #09090d;
+  color: white;
+}
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292033;
+}
+.logo { font-size: 25px; font-weight: bold; color: #a855f7; }
+nav a { color: white; text-decoration: none; margin-left: 15px; }
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: radial-gradient(circle at top, #351052, #09090d 65%);
+}
+.hero h1 { font-size: 44px; margin: 0 0 15px; }
+.hero h1 span { color: #b45cff; }
+.hero p { color: #c9c3d0; line-height: 1.6; }
+.button {
+  display: inline-block;
+  background: #9333ea;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 18px;
+  font-weight: bold;
+}
+section { padding: 45px 20px; max-width: 1000px; margin: auto; }
+h2 { text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: #17131e;
+  border: 1px solid #382448;
+  border-radius: 12px;
+  padding: 24px;
+}
+.card h3 { color: #c084fc; }
+.card p { color: #c9c3d0; line-height: 1.5; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  border-top: 1px solid #292033;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">#LOCKEDIN</div>
+  <nav>
+    <a href="#studios">Studios</a>
+    <a href="#engineers">Engineers</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Make Music.<br><span>Get #LOCKEDIN.</span></h1>
+  <p>Find recording studios, connect with producers,<br>and book the people who bring your sound to life.</p>
+  <a class="button" href="#studios">Explore #LOCKEDIN</a>
+</div>
+
+<section id="studios">
+  <h2>Find Your Studio</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Recording Studios</h3>
+      <p>Discover recording spaces and book your next session.</p>
+    </div>
+    <div class="card">
+      <h3>Producers</h3>
+      <p>Connect with producers and find your next sound.</p>
+    </div>
+    <div class="card">
+      <h3>Audio Engineers</h3>
+      <p>Explore engineers and hear examples of their work.</p>
+    </div>
+  </div>
+</section>
+
+<section id="engineers">
+  <h2>Built for the Music Community</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Book Sessions</h3>
+      <p>Find the right studio and arrange your recording session.</p>
+    </div>
+    <div class="card">
+      <h3>Listen to Portfolios</h3>
+      <p>Hear engineers' mix and mastering samples before booking.</p>
+    </div>
+    <div class="card">
+      <h3>Upload Your Music</h3>
+      <p>Artists will be able to submit beats and stems during booking.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 #LOCKEDIN. Music starts here.
+</footer>
+</body>
+</html>
+
