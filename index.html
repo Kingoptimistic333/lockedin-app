@@ -130,6 +130,54 @@ footer {
 </section>
 
 
+<section id="studio-application">
+  <h2>List Your Studio on #LOCKEDIN</h2>
+  <p style="text-align:center;color:#c9c3d0;">
+    Apply to join our network of recording studios.
+    All listings require approval.
+  </p>
+
+  <div class="card" style="max-width:600px;margin:auto;">
+    <form id="studioForm">
+      <label>Studio Name</label>
+      <input type="text" name="studioName" placeholder="Enter studio name" required>
+
+      <label>Owner Name</label>
+      <input type="text" name="ownerName" placeholder="Your full name" required>
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="Your email" required>
+
+      <label>Phone Number</label>
+      <input type="tel" name="phone" placeholder="Your phone number" required>
+
+      <label>Studio City</label>
+      <input type="text" name="city" placeholder="Dallas, TX" required>
+
+      <label>Studio Address</label>
+      <input type="text" name="address" placeholder="Studio address" required>
+
+      <label>Hourly Recording Rate ($)</label>
+      <input type="number" name="rate" min="1" placeholder="Example: 50" required>
+
+      <label>Services Offered</label>
+      <textarea name="services" placeholder="Recording, mixing, mastering, production..." required></textarea>
+
+      <label>Equipment</label>
+      <textarea name="equipment" placeholder="Microphones, mixing console, monitors..." required></textarea>
+
+      <label>Studio Photos</label>
+      <input type="file" name="photos" accept="image/*" multiple>
+
+      <button type="submit" class="button">
+        Submit Studio for Approval
+      </button>
+
+      <p id="studioMessage" style="color:#c084fc;"></p>
+    </form>
+  </div>
+</section>
+
 <section id="engineers">
   <h2>Built for the Music Community</h2>
   <div class="cards">
