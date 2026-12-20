@@ -259,47 +259,56 @@ console.log("LOCKEDIN database connection initialized");
 
 
 <script>
-document.getElementById("signupForm").addEventListener("submit", async function(event) {
+
+<script>
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
+const accountMessage = document.getElementById("accountMessage");
+
+signupForm.addEventListener("submit", async function(event) {
   event.preventDefault();
+  accountMessage.textContent = "Connecting...";
 
-  const email = document.getElementById("signupEmail").value;
-  const password = document.getElementById("signupPassword").value;
-  const message = document.getElementById("accountMessage");
+  try {
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
 
-  message.textContent = "Creating your account...";
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password
+    });
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
+    if (error) throw error;
 
-  if (error) {
-    message.textContent = error.message;
-  } else {
-    message.textContent = "Account created! Check your email to confirm your account.";
+    accountMessage.textContent =
+      "Signup request completed. Check your email to confirm your account.";
+  } catch (error) {
+    accountMessage.textContent = "Signup error: " + error.message;
   }
 });
 
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
+loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
+  accountMessage.textContent = "Signing in...";
 
-  const email = document.getElementById("loginEmail").value;
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("accountMessage");
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
-  message.textContent = "Signing in...";
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+    if (error) throw error;
 
-  if (error) {
-    message.textContent = error.message;
-  } else {
-    message.textContent = "You're signed in!";
+    accountMessage.textContent = "You're signed in!";
+  } catch (error) {
+    accountMessage.textContent = "Login error: " + error.message;
   }
 });
+</script>
+
 </script>
 
 </body>
