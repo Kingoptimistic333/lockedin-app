@@ -249,7 +249,7 @@ function searchStudios() {
 const SUPABASE_URL = "https://asbmcrfextmoruytvwvp.supabase.co/rest/v1/;
 const SUPABASE_KEY = "sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4";
 
-window.const supabaseClient = window.supabase.createClient(
+window.supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
@@ -297,10 +297,12 @@ loginForm.addEventListener("submit", async function(event) {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
+    
+const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+  email,
+  password
+});
+
 
     if (error) throw error;
 
@@ -309,10 +311,6 @@ loginForm.addEventListener("submit", async function(event) {
     accountMessage.textContent = "Login error: " + error.message;
   }
 });
-</script>
-;
-</script>
-
 </script>
 
 </body>
