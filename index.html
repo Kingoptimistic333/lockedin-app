@@ -4,315 +4,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>#LOCKEDIN | Music Starts Here</title>
+<title>#LOCKEDIN | Music Marketplace</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #09090d;
-  color: white;
-}
-header {
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #292033;
-}
-.logo { font-size: 25px; font-weight: bold; color: #a855f7; }
-nav a { color: white; text-decoration: none; margin-left: 15px; }
-.hero {
-  text-align: center;
-  padding: 85px 20px;
-  background: radial-gradient(circle at top, #351052, #09090d 65%);
-}
-.hero h1 { font-size: 44px; margin: 0 0 15px; }
-.hero h1 span { color: #b45cff; }
-.hero p { color: #c9c3d0; line-height: 1.6; }
-.button {
-  display: inline-block;
-  background: #9333ea;
-  color: white;
-  padding: 14px 22px;
-  border-radius: 8px;
-  text-decoration: none;
-  margin-top: 18px;
-  font-weight: bold;
-}
-section { padding: 45px 20px; max-width: 1000px; margin: auto; }
-h2 { text-align: center; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-.card {
-  background: #17131e;
-  border: 1px solid #382448;
-  border-radius: 12px;
-  padding: 24px;
-}
-.card h3 { color: #c084fc; }
-.card p { color: #c9c3d0; line-height: 1.5; }
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aaa;
-  border-top: 1px solid #292033;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#11111a;border-bottom:1px solid #7c3aed;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#b66cff}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+section{padding:45px 20px;max-width:1050px;margin:auto}
+.hero{text-align:center;padding:75px 20px}
+h1{font-size:42px;margin-bottom:12px}
+h2{color:#bd82ff}
+p{color:#c5c5d0;line-height:1.6}
+button{background:#9138e8;color:white;border:0;padding:13px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{background:#7022c4}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #393344;border-radius:7px;background:#17151f;color:white}
+label{font-size:14px;color:#ddd}
+.card{background:#15131d;border:1px solid #30243e;border-radius:12px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.small{font-size:12px;color:#999}
+.message{color:#c99aff;min-height:24px}
+hr{border:0;border-top:1px solid #30243e;margin:25px 0}
+footer{text-align:center;padding:30px;background:#11111a;color:#999}
+a{color:#c99aff}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">#LOCKEDIN</div>
-  <nav>
-    <a href="#studios">Studios</a>
-    <a href="#engineers">Engineers</a>
-  </nav>
+<div class="logo">#LOCKEDIN</div>
+<nav>
+<a href="#studios">Studios</a>
+<a href="#engineers">Engineers</a>
+<a href="#booking">Booking</a>
+<a href="#accounts">Account</a>
+</nav>
 </header>
 
 <div class="hero">
-  <h1>Make Music.<br><span>Get #LOCKEDIN.</span></h1>
-  <p>Find recording studios, connect with producers,<br>and book the people who bring your sound to life.</p>
-  <a class="button" href="#studios">Explore #LOCKEDIN</a>
+<h1>YOUR SOUND. YOUR NETWORK. YOUR SESSION.</h1>
+<p>Discover recording studios, connect with engineers, and bring your music to life.</p>
+<a href="#studios"><button>Explore Studios</button></a>
 </div>
 
+<section id="accounts">
+<h2>Your #LOCKEDIN Account</h2>
+<p>Create an account or sign in to access the marketplace.</p>
+<div class="grid">
+<div class="card">
+<h3>Create Account</h3>
+<form id="signupForm">
+<label>Email</label>
+<input id="signupEmail" type="email" required placeholder="Your email">
+<label>Password</label>
+<input id="signupPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+<button type="submit">Create Account</button>
+</form>
+</div>
+<div class="card">
+<h3>Sign In</h3>
+<form id="loginForm">
+<label>Email</label>
+<input id="loginEmail" type="email" required placeholder="Your email">
+<label>Password</label>
+<input id="loginPassword" type="password" required placeholder="Your password">
+<button type="submit">Sign In</button>
+</form>
+<button id="logoutButton" type="button" style="margin-top:12px">Sign Out</button>
+</div>
+</div>
+<p id="accountMessage" class="message" aria-live="polite"></p>
+<p id="sessionMessage" class="small"></p>
+</section>
+
+<hr>
 
 <section id="studios">
-  <h2>Discover Recording Studios</h2>
-  <div style="max-width:600px;margin:25px auto;">
-  <input
-    type="text"
-    id="studioSearch"
-    placeholder="Search studios or cities..."
-    onkeyup="searchStudios()"
-    style="width:100%;padding:15px;border-radius:8px;border:1px solid #9333ea;background:#17131e;color:white;"
-  >
+<h2>Find Your Recording Studio</h2>
+<p>Explore studios that have been approved for the #LOCKEDIN marketplace.</p>
+<input id="studioSearch" type="search" placeholder="Search studios or cities">
+<div id="studioList" class="grid">
+<p>Loading approved studios...</p>
 </div>
-  <p style="text-align:center;color:#c9c3d0;">
-    Find your space. Create your sound. Get #LOCKEDIN.
-  </p>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>🎙️ Professional Recording</h3>
-      <p>High-quality recording spaces for artists ready to create.</p>
-      <p><strong>Services:</strong> Recording, vocals, tracking</p>
-      <p><strong>Location:</strong> Dallas, TX</p>
-      <a class="button" href="mailto:lockedin@example.com?subject=Studio%20Listing">
-        List Your Studio
-      </a>
-    </div>
-
-    <div class="card">
-      <h3>🎧 Home Recording Studios</h3>
-      <p>Discover affordable creative spaces and independent engineers.</p>
-      <p><strong>Services:</strong> Recording, mixing, vocals</p>
-      <p><strong>Location:</strong> Dallas–Fort Worth</p>
-      <a class="button" href="mailto:lockedin@example.com?subject=Studio%20Listing">
-        List Your Studio
-      </a>
-    </div>
-
-    <div class="card">
-      <h3>🎼 Production Studios</h3>
-      <p>Find producers and creative spaces to bring your music to life.</p>
-      <p><strong>Services:</strong> Beat production, songwriting, recording</p>
-      <p><strong>Location:</strong> Dallas–Fort Worth</p>
-      <a class="button" href="mailto:lockedin@example.com?subject=Studio%20Listing">
-        List Your Studio
-      </a>
-    </div>
-
-  </div>
 </section>
 
+<hr>
 
 <section id="studio-application">
-  <h2>List Your Studio on #LOCKEDIN</h2>
-  <p style="text-align:center;color:#c9c3d0;">
-    Apply to join our network of recording studios.
-    All listings require approval.
-  </p>
-
-  <div class="card" style="max-width:600px;margin:auto;">
-    <form id="studioForm">
-      <label>Studio Name</label>
-      <input type="text" name="studioName" placeholder="Enter studio name" required>
-
-      <label>Owner Name</label>
-      <input type="text" name="ownerName" placeholder="Your full name" required>
-
-      <label>Email Address</label>
-      <input type="email" name="email" placeholder="Your email" required>
-
-      <label>Phone Number</label>
-      <input type="tel" name="phone" placeholder="Your phone number" required>
-
-      <label>Studio City</label>
-      <input type="text" name="city" placeholder="Dallas, TX" required>
-
-      <label>Studio Address</label>
-      <input type="text" name="address" placeholder="Studio address" required>
-
-      <label>Hourly Recording Rate ($)</label>
-      <input type="number" name="rate" min="1" placeholder="Example: 50" required>
-
-      <label>Services Offered</label>
-      <textarea name="services" placeholder="Recording, mixing, mastering, production..." required></textarea>
-
-      <label>Equipment</label>
-      <textarea name="equipment" placeholder="Microphones, mixing console, monitors..." required></textarea>
-
-      <label>Studio Photos</label>
-      <input type="file" name="photos" accept="image/*" multiple>
-
-      <button type="submit" class="button">
-        Submit Studio for Approval
-      </button>
-
-      <p id="studioMessage" style="color:#c084fc;"></p>
-    </form>
-  </div>
+<h2>List Your Studio</h2>
+<p>Studio owners can submit their studio for review. Listings are not public until approved by #LOCKEDIN administration.</p>
+<div class="card">
+<form id="studioForm">
+<label>Studio Name</label>
+<input id="studioName" required>
+<label>Owner Name</label>
+<input id="ownerName" required>
+<label>Contact Email</label>
+<input id="studioEmail" type="email" required>
+<label>Phone Number</label>
+<input id="studioPhone" type="tel" required>
+<label>City</label>
+<input id="studioCity" required>
+<label>Studio Address</label>
+<input id="studioAddress" required>
+<label>Hourly Rate ($)</label>
+<input id="studioRate" type="number" min="0" step="0.01" required>
+<label>Services</label>
+<textarea id="studioServices" required placeholder="Recording, mixing, mastering, production..."></textarea>
+<label>Equipment</label>
+<textarea id="studioEquipment" placeholder="Microphones, consoles, monitors, software..."></textarea>
+<button type="submit">Submit Studio for Approval</button>
+</form>
+<p id="studioMessage" class="message" aria-live="polite"></p>
+</div>
 </section>
 
+<hr>
 
-<section id="accounts" style="padding:40px 20px; background:#111; color:white;">
-  <h2 style="color:#a855f7;">#LOCKEDIN Accounts</h2>
-  <p>Create an account or sign in to manage your studio.</p>
-
-  <div style="max-width:450px; margin:20px auto; padding:20px; background:#1c1c1c; border-radius:12px;">
-    <h3>Create an Account</h3>
-    <form id="signupForm">
-      <input id="signupEmail" type="email" placeholder="Email address" required style="width:100%; padding:12px; margin:8px 0;">
-      <input id="signupPassword" type="password" placeholder="Create password (at least 6 characters)" minlength="6" required style="width:100%; padding:12px; margin:8px 0;">
-      <button type="submit" style="width:100%; padding:12px; background:#9333ea; color:white; border:0; border-radius:6px;">Create Account</button>
-    </form>
-
-    <hr style="margin:25px 0;">
-
-    <h3>Already Have an Account?</h3>
-    <form id="loginForm">
-      <input id="loginEmail" type="email" placeholder="Email address" required style="width:100%; padding:12px; margin:8px 0;">
-      <input id="loginPassword" type="password" placeholder="Password" required style="width:100%; padding:12px; margin:8px 0;">
-      <button type="submit" style="width:100%; padding:12px; background:#9333ea; color:white; border:0; border-radius:6px;">Sign In</button>
-    </form>
-
-    <p id="accountMessage" style="color:#c084fc;"></p>
-  </div>
+<section id="engineers">
+<h2>Meet the Engineers</h2>
+<p>Explore audio professionals and hear their work before booking.</p>
+<div class="grid">
+<div class="card">
+<h3>Mixing Engineers</h3>
+<p>Find professionals who can bring clarity, balance, and impact to your records.</p>
+</div>
+<div class="card">
+<h3>Mastering Engineers</h3>
+<p>Discover professionals for polished, release-ready sound.</p>
+</div>
+<div class="card">
+<h3>Recording Engineers</h3>
+<p>Connect with engineers for your next recording session.</p>
+</div>
+</div>
+<p class="small">Engineer profiles, audio uploads, and playable portfolios are the next development stage.</p>
 </section>
 
-  <section id="engineers">
-  <h2>Built for the Music Community</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Book Sessions</h3>
-      <p>Find the right studio and arrange your recording session.</p>
-    </div>
-    <div class="card">
-      <h3>Listen to Portfolios</h3>
-      <p>Hear engineers' mix and mastering samples before booking.</p>
-    </div>
-    <div class="card">
-      <h3>Upload Your Music</h3>
-      <p>Artists will be able to submit beats and stems during booking.</p>
-    </div>
-  </div>
+<hr>
+
+<section id="booking">
+<h2>Book Your Next Session</h2>
+<div class="card">
+<p>Artists will be able to select a studio, request a session, and upload beats or stems with their booking.</p>
+<p class="small">Booking requests and secure audio uploads are coming in the next development stage.</p>
+</div>
 </section>
 
 <footer>
-  © 2026 #LOCKEDIN. Music starts here.
+<strong>#LOCKEDIN</strong>
+<p>Built for artists, studios, producers, and engineers.</p>
 </footer>
-  
-<script>
-function searchStudios() {
-  const search = document.getElementById("studioSearch").value.toLowerCase();
-  const studios = document.querySelectorAll("#studios .card");
-
-  studios.forEach(function(studio) {
-    const details = studio.textContent.toLowerCase();
-
-    if (details.includes(search)) {
-      studio.style.display = "block";
-    } else {
-      studio.style.display = "none";
-    }
-  });
-}
-</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+(async function () {
 const SUPABASE_URL = "https://asbmcrfextmoruytvwvp.supabase.co/rest/v1/;
 const SUPABASE_KEY = "sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4";
 
-window.supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+  const message = document.getElementById("accountMessage");
+  const studioMessage = document.getElementById("studioMessage");
+  const studioList = document.getElementById("studioList");
 
-console.log("LOCKEDIN database connection initialized");
-</script>
+  if (!window.supabase) {
+    message.textContent = "Error: Supabase library did not load.";
+    return;
+  }
 
+  if (SUPABASE_URL.includes("PASTE_") ||
+      SUPABASE_KEY.includes("PASTE_")) {
+    message.textContent = "Add your Supabase URL and publishable key first.";
+    return;
+  }
 
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-<script>
-const signupForm = document.getElementById("signupForm");
-const loginForm = document.getElementById("loginForm");
-const accountMessage = document.getElementById("accountMessage");
+  async function loadStudios() {
+    studioList.textContent = "Loading studios...";
+    const { data, error } = await supabaseClient
+      .from("studios")
+      .select("studio_name, city, hourly_rate, services")
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
 
-signupForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  accountMessage.textContent = "Connecting...";
+    if (error) {
+      studioList.textContent = "Studios could not be loaded: " + error.message;
+      return;
+    }
 
-  try {
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
+    studioList.innerHTML = "";
 
-    
-const { data, error } = await window.supabaseClient.auth.signUp({
-  email,
-  password
-});
+    if (!data || data.length === 0) {
+      studioList.textContent = "No approved studios listed yet. Check back soon!";
+      return;
+    }
 
+    data.forEach(function(studio) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = studio.studio_name;
+
+      const city = document.createElement("p");
+      city.textContent = studio.city;
+
+      const rate = document.createElement("p");
+      rate.textContent = "$" + studio.hourly_rate + " per hour";
+
+      const services = document.createElement("p");
+      services.textContent = studio.services;
+
+      card.append(name, city, rate, services);
+      studioList.appendChild(card);
     });
-
-    if (error) throw error;
-
-    accountMessage.textContent =
-      "Signup request completed. Check your email to confirm your account.";
-  } catch (error) {
-    accountMessage.textContent = "Signup error: " + error.message;
   }
-});
 
-loginForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  accountMessage.textContent = "Signing in...";
+  document.getElementById("signupForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    message.textContent = "Creating account...";
 
-  try {
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+    try {
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
 
-    
-const { data, error } = await window.supabaseClient.auth.signInWithPassword({
-  email,
-  password
-});
+      const { error } = await supabaseClient.auth.signUp({
+        email,
+        password
+      });
 
+      if (error) throw error;
+      message.textContent = "Signup request successful. Check your email to confirm your account.";
+    } catch (error) {
+      message.textContent = "Signup error: " + error.message;
+    }
+  });
 
-    if (error) throw error;
+  document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    message.textContent = "Signing in...";
 
-    accountMessage.textContent = "You're signed in!";
-  } catch (error) {
-    accountMessage.textContent = "Login error: " + error.message;
+    try {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+      message.textContent = "You're signed in!";
+      await updateSession();
+    } catch (error) {
+      message.textContent = "Login error: " + error.message;
+    }
+  });
+
+  async function updateSession() {
+    const { data } = await supabaseClient.auth.getUser();
+    document.getElementById("sessionMessage").textContent =
+      data.user ? "Signed in as " + data.user.email : "You are not signed in.";
   }
-});
+
+  document.getElementById("logoutButton").addEventListener("click", async function() {
+    const { error } = await supabaseClient.auth.signOut();
+    message.textContent = error ? error.message : "You have signed out.";
+    await updateSession();
+  });
+
+  document.getElementById("studioForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    studioMessage.textContent = "Submitting your studio...";
+
+    try {
+      const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+      if (userError) throw userError;
+      if (!userData.user) {
+        throw new Error("Please sign in before submitting a studio.");
+      }
+
+      const studio = {
+        owner_id: userData.user.id,
+        studio_name: document.getElementById("studioName").value.trim(),
+        owner_name: document.getElementById("ownerName").value.trim(),
+        email: document.getElementById("studioEmail").value.trim(),
+        phone: document.getElementById("studioPhone").value.trim(),
+        city: document.getElementById("studioCity").value.trim(),
+        address: document.getElementById("studioAddress").value.trim(),
+        hourly_rate: Number(document.getElementById("studioRate").value),
+        services: document.getElementById("studioServices").value.trim(),
+        equipment: document.getElementById("studioEquipment").value.trim(),
+        status: "pending"
+      };
+
+      const { error } = await supabaseClient
+        .from("studios")
+        .insert(studio);
+
+      if (error) throw error;
+
+      studioMessage.textContent = "Studio submitted! It will appear publicly after admin approval.";
+      document.getElementById("studioForm").reset();
+    } catch (error) {
+      studioMessage.textContent = "Submission error: " + error.message;
+    }
+  });
+
+  document.getElementById("studioSearch").addEventListener("input", function() {
+    const search = this.value.toLowerCase();
+    document.querySelectorAll("#studioList .card").forEach(function(card) {
+      card.style.display = card.textContent.toLowerCase().includes(search)
+        ? "" : "none";
+    });
+  });
+
+  await updateSession();
+  await loadStudios();
+})();
 </script>
-
 </body>
 </html>
-
