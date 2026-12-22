@@ -449,8 +449,6 @@ card.appendChild(bookButton);
 
      accountMessage.textContent = "You're signed in!";
 await updateSession();
-await loadAdminDashboard();
-await loadOwnerDashboard();
 } catch (error) {
   showError(accountMessage, "Login error", error);
 }
