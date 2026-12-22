@@ -190,7 +190,40 @@ footer {
 </section>
 
 <hr>
+<section id="artist-booking">
+  <h2>Book a Recording Studio</h2>
 
+  <div class="card">
+    <form id="bookingForm">
+
+      <h3 id="bookingStudioName">Select a studio above</h3>
+
+      <label>Booking Date</label>
+      <input id="bookingDate" type="date" required>
+
+      <label>Start Time</label>
+      <input id="bookingTime" type="time" required>
+
+      <label>Duration (Hours)</label>
+      <input id="bookingDuration" type="number"
+        min="0.5" step="0.5" required>
+
+      <label>Service Needed</label>
+      <input id="bookingService" required
+        placeholder="Recording, mixing, mastering">
+
+      <label>Additional Notes</label>
+      <textarea id="bookingNotes"
+        placeholder="Tell the studio what you need"></textarea>
+
+      <button type="submit">Request Booking</button>
+    </form>
+
+    <p id="bookingMessage" class="message"></p>
+  </div>
+</section>
+
+<hr>
 <section id="studio-application">
   <h2>List Your Studio</h2>
   <p>Studio owners can submit their studio for approval.</p>
@@ -320,7 +353,7 @@ footer {
     try {
       const { data, error } = await supabaseClient
         .from("studios")
-        .select("id, studio_name, city, hourly_rate, services")
+        .select("id, owner_id, studio_name, city, hourly_rate, services")
         .eq("status", "approved")
         .order("created_at", { ascending: false });
 
@@ -350,6 +383,22 @@ footer {
         services.textContent = studio.services;
 
         card.append(name, city, rate, services);
+        const bookButton = document.createElement("button");
+bookButton.textContent = "Book This Studio";
+
+bookButton.addEventListener("click", function () {
+  const form = document.getElementById("bookingForm");
+message.textContent = "Submitting your booking...";
+  form.dataset.studioId = studio.id;
+  form.dataset.studioOwnerId = studio.owner_id;
+
+  document.getElementById("bookingStudioName").textContent =
+    "Booking: " + studio.studio_name;
+
+  form.scrollIntoView({ behavior: "smooth" });
+});
+
+card.appendChild(bookButton);
         studioList.appendChild(card);
       });
     } catch (error) {
@@ -419,7 +468,54 @@ await loadOwnerDashboard();
       showError(accountMessage, "Sign out error", error);
     }
   });
+document.getElementById("bookingForm").addEventListener("submit", async function (event) {
+  event.preventDefault();
 
+  const message = document.getElementById("bookingMessage");
+  const form = document.getElementById("bookingForm");
+
+  try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError) throw userError;
+
+    const user = userData.user;
+
+    if (!user) {
+      throw new Error("Please sign in before requesting a booking.");
+    }
+
+    if (!form.dataset.studioId || !form.dataset.studioOwnerId) {
+      throw new Error("Please select a studio first.");
+    }
+
+    const booking = {
+      studio_id: form.dataset.studioId,
+      studio_owner_id: form.dataset.studioOwnerId,
+      artist_id: user.id,
+      booking_date: document.getElementById("bookingDate").value,
+      start_time: document.getElementById("bookingTime").value,
+      duration_hours: Number(document.getElementById("bookingDuration").value),
+      service: document.getElementById("bookingService").value.trim(),
+      notes: document.getElementById("bookingNotes").value.trim()
+    };
+
+    const { error } = await supabaseClient
+      .from("bookings")
+      .insert(booking);
+
+    if (error) throw error;
+
+    message.textContent = "Booking request submitted successfully!";
+    form.reset();
+    delete form.dataset.studioId;
+    delete form.dataset.studioOwnerId;
+
+  } catch (error) {
+    message.textContent = "Booking error: " + error.message;
+  }
+});
   document.getElementById("studioForm").addEventListener("submit", async function (event) {
     event.preventDefault();
 
