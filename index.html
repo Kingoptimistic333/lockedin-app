@@ -1,120 +1,270 @@
 
-<! html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>#LOCKEDIN | Music Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>#LOCKEDIN | Music Starts Here</title>
 
 <style>
+:root {
+  --bg: #09090d;
+  --panel: #14141d;
+  --panel2: #1c1c28;
+  --purple: #a855f7;
+  --purple2: #7c3aed;
+  --text: #f5f3fa;
+  --muted: #aaa5b5;
+  --border: #30303e;
+  --green: #42d392;
+}
+
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #09090d;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #14111c;
-  border-bottom: 2px solid #9138e8;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  color: #bd82ff;
-  font-size: 26px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px;
-}
-
-section {
-  max-width: 1050px;
-  margin: auto;
-  padding: 40px 20px;
-}
-
-.hero {
-  text-align: center;
-  padding: 80px 20px;
-}
-
-h1 { font-size: 38px; }
-h2 { color: #bd82ff; }
-
-p {
-  color: #ccc;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
 
+button, input, textarea, select {
+  font: inherit;
+}
+
 button {
-  background: #9138e8;
-  color: white;
-  border: 0;
-  padding: 13px 20px;
-  border-radius: 7px;
-  font-weight: bold;
   cursor: pointer;
 }
 
-button:hover { background: #7022c4; }
-
-input, textarea {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0 16px;
-  background: #17151f;
-  border: 1px solid #49365c;
-  border-radius: 7px;
-  color: white;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-label { color: #ddd; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9,9,13,.96);
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5%;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--purple); }
+
+.navlinks {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.navlinks a:hover { color: white; }
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero {
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 30%, #54218a55, transparent 45%),
+    linear-gradient(135deg, #11111a, #09090d);
+  padding: 75px 0;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 82px);
+  line-height: 1.02;
+  margin: 15px 0;
+  letter-spacing: -3px;
+}
+
+.hero h1 span { color: var(--purple); }
+
+.hero p {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.section {
+  padding: 65px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 0 0 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+}
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
 }
 
 .card {
-  background: #15131d;
-  border: 1px solid #39264c;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 12px 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 14px;
+}
+
+.card h3 { margin-top: 0; }
+
+.card p { color: var(--muted); }
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 13px 0 6px;
+  color: #d8d3e3;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #0c0c13;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--purple);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+select option { background: #14141d; }
+
+button, .button {
+  display: inline-block;
+  padding: 12px 19px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple2);
+  color: white;
+  font-weight: bold;
+  margin-top: 13px;
+}
+
+button:hover, .button:hover {
+  background: var(--purple);
+}
+
+.secondary {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+
+.danger { background: #8e3030; }
+
+.success { color: var(--green) !important; }
+
+.muted, .small {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .message {
-  color: #d5a7ff;
-  min-height: 25px;
+  min-height: 22px;
+  margin-top: 12px;
+  color: var(--green);
   overflow-wrap: anywhere;
 }
 
-.small { color: #999; font-size: 13px; }
+.dashboard {
+  display: none;
+  background: #101019;
+}
 
-hr {
-  border: 0;
-  border-top: 1px solid #39264c;
+.dashboard h2 { color: var(--purple); }
+
+.status {
+  display: inline-block;
+  background: #282039;
+  color: #d7b4ff;
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-size: 12px;
+}
+
+.search {
+  max-width: 500px;
+  margin-bottom: 22px;
 }
 
 footer {
+  padding: 35px 5%;
   text-align: center;
-  background: #14111c;
-  padding: 30px;
-  color: #aaa;
+  color: var(--muted);
+}
+
+footer strong {
+  font-size: 25px;
+  color: white;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+@media(max-width:650px) {
+  header { padding: 13px 4%; }
+  .navlinks { gap: 12px; font-size: 12px; }
+  .hero { min-height: 420px; padding: 55px 0; }
+  .hero h1 { letter-spacing: -2px; }
+  .section { padding: 45px 0; }
+  .container { width: 92%; }
 }
 </style>
 </head>
@@ -122,35 +272,79 @@ footer {
 <body>
 
 <header>
-  <div class="logo">#LOCKEDIN</div>
-  <nav>
+<nav>
+  <a class="logo" href="#home">#LOCKED<span>IN</span></a>
+
+  <div class="navlinks">
     <a href="#studios">Studios</a>
-    <a href="#engineers">Engineers</a>
+    <a href="#account">Account</a>
+    <a href="#owner">Studio Owners</a>
     <a href="#booking">Booking</a>
-    <a href="#accounts">Account</a>
-  </nav>
+  </div>
+</nav>
 </header>
 
-<div class="hero">
-  <h1>YOUR SOUND. YOUR NETWORK. YOUR SESSION.</h1>
-  <p>Discover studios, connect with engineers, and bring your music to life.</p>
-  <a href="#studios"><button type="button">Explore Studios</button></a>
-</div>
+<main>
 
-<section id="accounts">
-  <h2>Your #LOCKEDIN Account</h2>
-  <p>Create an account or sign in.</p>
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container">
+  <div class="eyebrow">THE MUSIC INDUSTRY CONNECTED</div>
+  <h1>CREATE.<br>CONNECT.<br><span>GET LOCKED IN.</span></h1>
+  <p>
+    Discover recording studios, connect with engineers,
+    work with producers, and bring your sound to life.
+  </p>
+  <a class="button" href="#studios">Explore Studios</a>
+  <a class="button secondary" href="#owner">List Your Studio</a>
+</div>
+</section>
+
+<!-- STUDIOS -->
+
+<section class="section" id="studios">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">FIND YOUR SOUND</div>
+    <h2>Discover Studios</h2>
+    <p>Explore approved recording studios and find your next creative space.</p>
+  </div>
+
+  <input
+    id="studioSearch"
+    class="search"
+    type="search"
+    placeholder="Search studios, cities, or services..."
+  >
+
+  <div id="studioList">
+    Loading studios...
+  </div>
+</div>
+</section>
+
+<!-- ACCOUNT -->
+
+<section class="section" id="account">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">YOUR ACCOUNT</div>
+    <h2>Get Connected</h2>
+    <p>Create an account or sign in to access your features.</p>
+  </div>
 
   <div class="grid">
+
     <div class="card">
       <h3>Create Account</h3>
+
       <form id="signupForm">
         <label>Email</label>
-        <input id="signupEmail" type="email" required placeholder="Your email">
+        <input id="signupEmail" type="email" required>
 
         <label>Password</label>
-        <input id="signupPassword" type="password" minlength="6"
-          required placeholder="At least 6 characters">
+        <input id="signupPassword" type="password" minlength="6" required>
 
         <button type="submit">Create Account</button>
       </form>
@@ -158,89 +352,53 @@ footer {
 
     <div class="card">
       <h3>Sign In</h3>
+
       <form id="loginForm">
         <label>Email</label>
-        <input id="loginEmail" type="email" required placeholder="Your email">
+        <input id="loginEmail" type="email" required>
 
         <label>Password</label>
-        <input id="loginPassword" type="password" required placeholder="Your password">
+        <input id="loginPassword" type="password" required>
 
         <button type="submit">Sign In</button>
       </form>
 
-      <button id="logoutButton" type="button">Sign Out</button>
+      <button class="secondary" id="logoutButton" type="button">
+        Sign Out
+      </button>
     </div>
+
   </div>
 
-  <p id="accountMessage" class="message" aria-live="polite"></p>
+  <p id="accountMessage" class="message"></p>
   <p id="sessionMessage" class="small"></p>
+</div>
 </section>
 
-<hr>
+<!-- STUDIO OWNER APPLICATION -->
 
-<section id="studios">
-  <h2>Find Your Recording Studio</h2>
-  <p>Discover studios approved for the #LOCKEDIN marketplace.</p>
-
-  <input id="studioSearch" type="search" placeholder="Search studios or cities">
-
-  <div id="studioList">
-    Loading studios...
+<section class="section" id="owner">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">FOR STUDIO OWNERS</div>
+    <h2>Put Your Studio on the Map</h2>
+    <p>Submit your studio for review and get discovered by artists.</p>
   </div>
-</section>
-
-<hr>
-<section id="artist-booking">
-  <h2>Book a Recording Studio</h2>
-
-  <div class="card">
-    <form id="bookingForm">
-
-      <h3 id="bookingStudioName">Select a studio above</h3>
-
-      <label>Booking Date</label>
-      <input id="bookingDate" type="date" required>
-
-      <label>Start Time</label>
-      <input id="bookingTime" type="time" required>
-
-      <label>Duration (Hours)</label>
-      <input id="bookingDuration" type="number"
-        min="0.5" step="0.5" required>
-
-      <label>Service Needed</label>
-      <input id="bookingService" required
-        placeholder="Recording, mixing, mastering">
-
-      <label>Additional Notes</label>
-      <textarea id="bookingNotes"
-        placeholder="Tell the studio what you need"></textarea>
-
-      <button type="submit">Request Booking</button>
-    </form>
-
-    <p id="bookingMessage" class="message"></p>
-  </div>
-</section>
-
-<hr>
-<section id="studio-application">
-  <h2>List Your Studio</h2>
-  <p>Studio owners can submit their studio for approval.</p>
 
   <div class="card">
     <form id="studioForm">
+
       <label>Studio Name</label>
       <input id="studioName" required>
 
       <label>Owner Name</label>
       <input id="ownerName" required>
 
-      <label>Contact Email</label>
+      <label>Business Email</label>
       <input id="studioEmail" type="email" required>
 
       <label>Phone Number</label>
-      <input id="studioPhone" type="tel" required>
+      <input id="studioPhone" type="tel">
 
       <label>City</label>
       <input id="studioCity" required>
@@ -251,368 +409,675 @@ footer {
       <label>Hourly Rate ($)</label>
       <input id="studioRate" type="number" min="0" step="0.01" required>
 
-      <label>Services</label>
-      <textarea id="studioServices" required
-        placeholder="Recording, mixing, mastering, production"></textarea>
+      <label>Services Offered</label>
+      <textarea id="studioServices" placeholder="Recording, mixing, mastering, production..." required></textarea>
 
       <label>Equipment</label>
-      <textarea id="studioEquipment"
-        placeholder="Microphones, consoles, monitors, software"></textarea>
+      <textarea id="studioEquipment" placeholder="Microphones, consoles, speakers, software..."></textarea>
 
-      <button type="submit">Submit Studio for Approval</button>
+      <button type="submit">Submit Studio</button>
     </form>
 
-    <p id="studioMessage" class="message" aria-live="polite"></p>
+    <p id="studioMessage" class="message"></p>
   </div>
+</div>
 </section>
 
-<hr>
+<!-- OWNER DASHBOARD -->
 
-<section id="engineers">
-  <h2>Meet the Engineers</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Mixing Engineers</h3>
-      <p>Find professionals to mix your music.</p>
-    </div>
-
-    <div class="card">
-      <h3>Mastering Engineers</h3>
-      <p>Discover professionals for release-ready sound.</p>
-    </div>
-
-    <div class="card">
-      <h3>Recording Engineers</h3>
-      <p>Connect with engineers for your next session.</p>
-    </div>
+<section class="section dashboard" id="ownerDashboard">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">PRIVATE AREA</div>
+    <h2>Studio Owner Dashboard</h2>
+    <p>Manage your studio applications and booking requests.</p>
   </div>
-  <p class="small">Playable engineer portfolios and audio uploads are planned for the next development stage.</p>
+
+  <h3>Your Studio Applications</h3>
+  <div id="ownerApplications"></div>
+
+  <hr>
+
+  <h3>Your Booking Inbox</h3>
+  <div id="ownerBookings"></div>
+</div>
 </section>
 
-<hr>
+<!-- ADMIN DASHBOARD -->
 
-<section id="booking">
-  <h2>Book Your Next Session</h2>
+<section class="section dashboard" id="adminDashboard">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">PRIVATE ADMIN AREA</div>
+    <h2>Administration</h2>
+    <p>Review studio applications before they become public.</p>
+  </div>
+
+  <div id="adminApplications"></div>
+</div>
+</section>
+
+<!-- BOOKING -->
+
+<section class="section" id="booking">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">MAKE YOUR NEXT MOVE</div>
+    <h2>Book Your Next Session</h2>
+    <p>Select an approved studio and send a booking request.</p>
+  </div>
+
   <div class="card">
-    <p>Our planned booking system will allow artists to choose studios and upload beats or stems with their booking requests.</p>
-    <p class="small">Booking and secure audio uploads are coming in a later development stage.</p>
+    <p id="bookingStudioName">Choose a studio from the directory first.</p>
+
+    <form id="bookingForm">
+
+      <label>Session Date</label>
+      <input id="bookingDate" type="date" required>
+
+      <label>Start Time</label>
+      <input id="bookingTime" type="time" required>
+
+      <label>Session Duration (hours)</label>
+      <input id="bookingDuration" type="number" min="1" max="24" value="2" required>
+
+      <label>Service Needed</label>
+      <input id="bookingService" placeholder="Recording, mixing, etc." required>
+
+      <label>Additional Notes</label>
+      <textarea id="bookingNotes"></textarea>
+
+      <button type="submit">Request Booking</button>
+    </form>
+
+    <p id="bookingMessage" class="message"></p>
   </div>
+</div>
 </section>
+
+</main>
 
 <footer>
-  <strong>#LOCKEDIN</strong>
-  <p>Built for artists, studios, producers, and engineers.</p>
+<strong>#LOCKEDIN</strong>
+<p>Built for artists, studios, producers, and engineers.</p>
+<p class="small">Create your sound. Build your network. Get locked in.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 (function () {
-  "use strict";
+"use strict";
 
-  const SUPABASE_URL = "https://asbmcrfextmoruytvwvp.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4";
+// ========================================
+// 1. DATABASE CONNECTION
+// ========================================
 
-  const accountMessage = document.getElementById("accountMessage");
-  const sessionMessage = document.getElementById("sessionMessage");
-  const studioMessage = document.getElementById("studioMessage");
-  const studioList = document.getElementById("studioList");
+const SUPABASE_URL =
+"https://asbmcrfextmoruytvwvp.supabase.co";
 
-  function showError(element, label, error) {
-    element.textContent = label + ": " +
-      (error && error.message ? error.message : "Something went wrong.");
-  }
+const SUPABASE_KEY =
+"sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4";
 
-  if (!window.supabase) {
-    accountMessage.textContent =
-      "Connection error: Supabase library did not load. Refresh and try again.";
-    return;
-  }
+const $ = id => document.getElementById(id);
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-  async function updateSession() {
-    try {
-      const { data, error } = await supabaseClient.auth.getUser();
-      if (error) throw error;
-
-      sessionMessage.textContent = data.user
-        ? "Signed in as " + data.user.email
-        : "You are not signed in.";
-    } catch (error) {
-      sessionMessage.textContent = "Session error: " + error.message;
-    }
-  }
-
-  async function loadStudios() {
-    studioList.textContent = "Loading approved studios...";
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("studios")
-        .select("id, owner_id, studio_name, city, hourly_rate, services")
-        .eq("status", "approved")
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-
-      studioList.replaceChildren();
-
-      if (!data || data.length === 0) {
-        studioList.textContent = "No approved studios listed yet. Check back soon!";
-        return;
-      }
-
-      data.forEach(function (studio) {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const name = document.createElement("h3");
-        name.textContent = studio.studio_name;
-
-        const city = document.createElement("p");
-        city.textContent = studio.city;
-
-        const rate = document.createElement("p");
-        rate.textContent = "$" + studio.hourly_rate + " per hour";
-
-        const services = document.createElement("p");
-        services.textContent = studio.services;
-
-        card.append(name, city, rate, services);
-        const bookButton = document.createElement("button");
-bookButton.textContent = "Book This Studio";
-
-bookButton.addEventListener("click", function () {
-  const form = document.getElementById("bookingForm");
-  form.dataset.studioId = studio.id;
-  form.dataset.studioOwnerId = studio.owner_id;
-
-  document.getElementById("bookingStudioName").textContent =
-    "Booking: " + studio.studio_name;
-
-  form.scrollIntoView({ behavior: "smooth" });
-});
-
-card.appendChild(bookButton);
-        studioList.appendChild(card);
-      });
-    } catch (error) {
-      studioList.textContent = "Studio loading error: " + error.message;
-    }
-  }
-
-  document.getElementById("signupForm").addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    accountMessage.textContent = "Creating account...";
-
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
-
-    try {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password
-      });
-
-      if (error) throw error;
-
-      accountMessage.textContent = data.session
-        ? "Account created! You are signed in."
-        : "Account request successful! Check your email to confirm your account.";
-
-      await updateSession();
-    } catch (error) {
-      showError(accountMessage, "Signup error", error);
-    }
-  });
-
-  document.getElementById("loginForm").addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    accountMessage.textContent = "Signing in...";
-
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    try {
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
-
-      if (error) throw error;
-
-     accountMessage.textContent = "You're signed in!";
-await updateSession();
-await loadAdminDashboard();
-await loadOwnerDashboard();
-} catch (error) {
-  showError(accountMessage, "Login error", error);
+function message(id, text) {
+  const element = $(id);
+  if (element) element.textContent = text;
 }
-  });
 
-  document.getElementById("logoutButton").addEventListener("click", async function () {
-    try {
-      const { error } = await supabaseClient.auth.signOut();
-      if (error) throw error;
+function errorMessage(id, label, error) {
+  message(
+    id,
+    label + ": " + (error?.message || "Something went wrong.")
+  );
+}
 
-      accountMessage.textContent = "You have signed out.";
-      await updateSession();
-    } catch (error) {
-      showError(accountMessage, "Sign out error", error);
-    }
-  });
-document.getElementById("bookingForm").addEventListener("submit", async function (event) {
+function listen(id, event, callback) {
+  const element = $(id);
+  if (element) element.addEventListener(event, callback);
+}
+
+// ========================================
+// 2. ACCOUNT SESSION
+// ========================================
+
+async function updateSession() {
+  try {
+    const { data, error } = await client.auth.getUser();
+
+    if (error) throw error;
+
+    message(
+      "sessionMessage",
+      data.user
+        ? "Signed in as " + data.user.email
+        : "You are not signed in."
+    );
+
+    return data.user;
+
+  } catch (error) {
+    errorMessage("sessionMessage", "Session error", error);
+    return null;
+  }
+}
+
+// ========================================
+// 3. SIGNUP
+// ========================================
+
+listen("signupForm", "submit", async event => {
   event.preventDefault();
 
-  const message = document.getElementById("bookingMessage");
-  const form = document.getElementById("bookingForm");
+  message("accountMessage", "Creating account...");
+
+  try {
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+
+    const { data, error } = await client.auth.signUp({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    message(
+      "accountMessage",
+      data.session
+        ? "Account created! You are signed in."
+        : "Account created. Check your email to confirm."
+    );
+
+    await updateSession();
+
+    if (data.session) await loadPage();
+
+  } catch (error) {
+    errorMessage("accountMessage", "Signup error", error);
+  }
+});
+
+// ========================================
+// 4. LOGIN
+// ========================================
+
+listen("loginForm", "submit", async event => {
+  event.preventDefault();
+
+  message("accountMessage", "Signing in...");
+
+  try {
+    const { error } = await client.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+
+    if (error) throw error;
+
+    message("accountMessage", "You're signed in!");
+
+    await loadPage();
+
+  } catch (error) {
+    errorMessage("accountMessage", "Login error", error);
+  }
+});
+
+// ========================================
+// 5. LOGOUT
+// ========================================
+
+listen("logoutButton", "click", async () => {
+  try {
+    const { error } = await client.auth.signOut();
+
+    if (error) throw error;
+
+    message("accountMessage", "You have signed out.");
+
+    $("ownerDashboard").style.display = "none";
+    $("adminDashboard").style.display = "none";
+
+    await updateSession();
+
+  } catch (error) {
+    errorMessage("accountMessage", "Logout error", error);
+  }
+});
+
+// ========================================
+// 6. PUBLIC STUDIO DIRECTORY
+// ========================================
+
+async function loadStudios() {
+  const list = $("studioList");
+
+  list.textContent = "Loading studios...";
+
+  try {
+    const { data, error } = await client
+      .from("studios")
+      .select("id, owner_id, studio_name, city, hourly_rate, services")
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "No approved studios listed yet.";
+      return;
+    }
+
+    data.forEach(studio => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = studio.studio_name;
+
+      const city = document.createElement("p");
+      city.textContent = studio.city;
+
+      const rate = document.createElement("p");
+      rate.textContent = "$" + studio.hourly_rate + " per hour";
+
+      const services = document.createElement("p");
+      services.textContent = studio.services;
+
+      const button = document.createElement("button");
+      button.textContent = "Book This Studio";
+
+      button.addEventListener("click", () => {
+        $("bookingForm").dataset.studioId = studio.id;
+        $("bookingForm").dataset.studioOwnerId = studio.owner_id;
+
+        message(
+          "bookingStudioName",
+          "Booking: " + studio.studio_name
+        );
+
+        $("booking").scrollIntoView({ behavior: "smooth" });
+      });
+
+      card.append(title, city, rate, services, button);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = "Studio loading error: " + error.message;
+  }
+}
+
+// ========================================
+// 7. STUDIO SEARCH
+// ========================================
+
+listen("studioSearch", "input", function () {
+  const search = this.value.toLowerCase();
+
+  document.querySelectorAll("#studioList .card")
+    .forEach(card => {
+      card.style.display =
+        card.textContent.toLowerCase().includes(search)
+          ? ""
+          : "none";
+    });
+});
+
+// ========================================
+// 8. STUDIO APPLICATIONS AND EDITING
+// ========================================
+
+listen("studioForm", "submit", async event => {
+  event.preventDefault();
+
+  message("studioMessage", "Submitting studio...");
 
   try {
     const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
+      await client.auth.getUser();
 
     if (userError) throw userError;
 
     const user = userData.user;
 
     if (!user) {
-      throw new Error("Please sign in before requesting a booking.");
+      throw new Error("Please sign in first.");
     }
 
-    if (!form.dataset.studioId || !form.dataset.studioOwnerId) {
-      throw new Error("Please select a studio first.");
+    const form = $("studioForm");
+    const editingId = form.dataset.editingId;
+
+    const studio = {
+      owner_id: user.id,
+      studio_name: $("studioName").value.trim(),
+      owner_name: $("ownerName").value.trim(),
+      email: $("studioEmail").value.trim(),
+      phone: $("studioPhone").value.trim(),
+      city: $("studioCity").value.trim(),
+      address: $("studioAddress").value.trim(),
+      hourly_rate: Number($("studioRate").value),
+      services: $("studioServices").value.trim(),
+      equipment: $("studioEquipment").value.trim(),
+      status: "pending"
+    };
+
+    let result;
+
+    if (editingId) {
+      result = await client
+        .from("studios")
+        .update(studio)
+        .eq("id", editingId)
+        .eq("owner_id", user.id);
+    } else {
+      result = await client
+        .from("studios")
+        .insert(studio);
+    }
+
+    if (result.error) throw result.error;
+
+    message(
+      "studioMessage",
+      editingId
+        ? "Studio updated! Waiting for admin approval."
+        : "Studio submitted! Waiting for admin approval."
+    );
+
+    form.reset();
+    delete form.dataset.editingId;
+
+    await loadOwnerDashboard();
+    await loadStudios();
+
+  } catch (error) {
+    errorMessage("studioMessage", "Studio error", error);
+  }
+});
+
+// ========================================
+// 9. OWNER DASHBOARD
+// ========================================
+
+async function loadOwnerDashboard() {
+  const dashboard = $("ownerDashboard");
+  const applications = $("ownerApplications");
+
+  try {
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError) throw userError;
+
+    const user = userData.user;
+
+    if (!user) {
+      dashboard.style.display = "none";
+      return;
+    }
+
+    const { data, error } = await client
+      .from("studios")
+      .select("*")
+      .eq("owner_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    dashboard.style.display = "block";
+    applications.replaceChildren();
+
+    if (!data || data.length === 0) {
+      applications.textContent = "No studio applications yet.";
+    }
+
+    (data || []).forEach(studio => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = studio.studio_name;
+
+      const city = document.createElement("p");
+      city.textContent = "City: " + studio.city;
+
+      const rate = document.createElement("p");
+      rate.textContent = "Rate: $" + studio.hourly_rate;
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + studio.status;
+
+      const edit = document.createElement("button");
+      edit.textContent = "Edit Studio";
+
+      edit.addEventListener("click", () => {
+        $("studioForm").dataset.editingId = studio.id;
+
+        $("studioName").value = studio.studio_name || "";
+        $("ownerName").value = studio.owner_name || "";
+        $("studioEmail").value = studio.email || "";
+        $("studioPhone").value = studio.phone || "";
+        $("studioCity").value = studio.city || "";
+        $("studioAddress").value = studio.address || "";
+        $("studioRate").value = studio.hourly_rate || "";
+        $("studioServices").value = studio.services || "";
+        $("studioEquipment").value = studio.equipment || "";
+
+        $("owner").scrollIntoView({ behavior: "smooth" });
+      });
+
+      card.append(title, city, rate, status, edit);
+      applications.appendChild(card);
+    });
+
+    await loadOwnerBookings(user.id);
+
+  } catch (error) {
+    dashboard.style.display = "block";
+    applications.textContent = "Owner dashboard error: " + error.message;
+  }
+}
+
+// ========================================
+// 10. OWNER BOOKING INBOX
+// ========================================
+
+async function loadOwnerBookings(ownerId) {
+  const container = $("ownerBookings");
+
+  container.textContent = "Loading booking requests...";
+
+  try {
+    const { data, error } = await client
+      .from("bookings")
+      .select("*")
+      .eq("studio_owner_id", ownerId)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = "No booking requests yet.";
+      return;
+    }
+
+    data.forEach(booking => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Date: " + booking.booking_date +
+        " | Time: " + booking.start_time +
+        " | Duration: " + booking.duration_hours + " hours";
+
+      const service = document.createElement("p");
+      service.textContent = "Service: " + booking.service;
+
+      const notes = document.createElement("p");
+      notes.textContent = "Notes: " + (booking.notes || "None");
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + booking.status;
+
+      card.append(details, service, notes, status);
+
+      if (booking.status === "pending") {
+        const approve = document.createElement("button");
+        approve.textContent = "Approve";
+
+        approve.addEventListener("click", () =>
+          updateBookingStatus(booking.id, "approved", ownerId)
+        );
+
+        const reject = document.createElement("button");
+        reject.textContent = "Reject";
+        reject.className = "danger";
+
+        reject.addEventListener("click", () =>
+          updateBookingStatus(booking.id, "rejected", ownerId)
+        );
+
+        card.append(approve, reject);
+      }
+
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    container.textContent = "Booking error: " + error.message;
+  }
+}
+
+// ========================================
+// 11. UPDATE BOOKING STATUS
+// ========================================
+
+async function updateBookingStatus(id, status, ownerId) {
+  try {
+    const { error } = await client
+      .from("bookings")
+      .update({ status })
+      .eq("id", id)
+      .eq("studio_owner_id", ownerId);
+
+    if (error) throw error;
+
+    await loadOwnerBookings(ownerId);
+
+  } catch (error) {
+    alert("Booking update failed: " + error.message);
+  }
+}
+
+// ========================================
+// 12. ARTIST BOOKING REQUEST
+// ========================================
+
+listen("bookingForm", "submit", async event => {
+  event.preventDefault();
+
+  const form = $("bookingForm");
+
+  message("bookingMessage", "Submitting booking request...");
+
+  try {
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError) throw userError;
+
+    const user = userData.user;
+
+    if (!user) {
+      throw new Error("Please sign in before booking.");
+    }
+
+    if (!form.dataset.studioId) {
+      throw new Error("Please choose a studio first.");
     }
 
     const booking = {
       studio_id: form.dataset.studioId,
       studio_owner_id: form.dataset.studioOwnerId,
       artist_id: user.id,
-      booking_date: document.getElementById("bookingDate").value,
-      start_time: document.getElementById("bookingTime").value,
-      duration_hours: Number(document.getElementById("bookingDuration").value),
-      service: document.getElementById("bookingService").value.trim(),
-      notes: document.getElementById("bookingNotes").value.trim()
+      booking_date: $("bookingDate").value,
+      start_time: $("bookingTime").value,
+      duration_hours: Number($("bookingDuration").value),
+      service: $("bookingService").value.trim(),
+      notes: $("bookingNotes").value.trim()
     };
 
-    const { error } = await supabaseClient
+    const { error } = await client
       .from("bookings")
       .insert(booking);
 
     if (error) throw error;
 
-    message.textContent = "Booking request submitted successfully!";
+    message("bookingMessage", "Booking request submitted!");
+
     form.reset();
+
     delete form.dataset.studioId;
     delete form.dataset.studioOwnerId;
 
   } catch (error) {
-    message.textContent = "Booking error: " + error.message;
+    errorMessage("bookingMessage", "Booking error", error);
   }
 });
-  document.getElementById("studioForm").addEventListener("submit", async function (event) {
-    event.preventDefault();
 
-    studioMessage.textContent = "Submitting your studio...";
+// ========================================
+// 13. ADMIN DASHBOARD
+// ========================================
 
-    try {
-      const { data: userData, error: userError } =
-        await supabaseClient.auth.getUser();
-
-      if (userError) throw userError;
-
-      if (!userData.user) {
-        throw new Error("Please sign in before submitting a studio.");
-      }
-
-      const studio = {
-        owner_id: userData.user.id,
-        studio_name: document.getElementById("studioName").value.trim(),
-        owner_name: document.getElementById("ownerName").value.trim(),
-        email: document.getElementById("studioEmail").value.trim(),
-        phone: document.getElementById("studioPhone").value.trim(),
-        city: document.getElementById("studioCity").value.trim(),
-        address: document.getElementById("studioAddress").value.trim(),
-        hourly_rate: Number(document.getElementById("studioRate").value),
-        services: document.getElementById("studioServices").value.trim(),
-        equipment: document.getElementById("studioEquipment").value.trim(),
-        status: "pending"
-      };
-
-      const form = document.getElementById("studioForm");
-const editingId = form.dataset.editingId;
-
-let result;
-
-if (editingId) {
-  result = await supabaseClient
-    .from("studios")
-    .update(studio)
-    .eq("id", editingId)
-    .eq("owner_id", userData.user.id);
-} else {
-  result = await supabaseClient
-    .from("studios")
-    .insert(studio);
-}
-
-if (result.error) throw result.error;
-
-      if (editingId) {
-  studioMessage.textContent =
-    "Studio updated! It is waiting for admin approval.";
-} else {
-  studioMessage.textContent =
-    "Studio submitted! It will appear publicly after admin approval.";
-}
-
-form.reset();
-delete form.dataset.editingId;
-
-await loadOwnerDashboard();
-    } catch (error) {
-      showError(studioMessage, "Submission error", error);
-    }
-  });
-
-  document.getElementById("studioSearch").addEventListener("input", function () {
-    const search = this.value.toLowerCase();
-
-    document.querySelectorAll("#studioList .card").forEach(function (card) {
-      card.style.display = card.textContent.toLowerCase().includes(search)
-        ? ""
-        : "none";
-    });
-  });
-
-async function loadOwnerDashboard() {
-  const dashboard = document.getElementById("ownerDashboard");
-  const applications = document.getElementById("ownerApplications");
-
-  if (!dashboard || !applications) return;
+async function loadAdminDashboard() {
+  const dashboard = $("adminDashboard");
+  const applications = $("adminApplications");
 
   try {
     const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
+      await client.auth.getUser();
 
     if (userError) throw userError;
 
     const user = userData.user;
-    if (!user) return;
+
+    if (!user) {
+      dashboard.style.display = "none";
+      return;
+    }
+
+    const { data: admin, error: adminError } = await client
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin) {
+      dashboard.style.display = "none";
+      return;
+    }
 
     dashboard.style.display = "block";
 
-    await loadOwnerBookings(user.id);
-
-    const { data, error } = await supabaseClient
+    const { data, error } = await client
       .from("studios")
-      .select("id, studio_name, owner_name, email, phone, city, address, hourly_rate, services, equipment, status")
-      .eq("owner_id", user.id)
+      .select("*")
+      .eq("status", "pending")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -620,230 +1085,72 @@ async function loadOwnerDashboard() {
     applications.replaceChildren();
 
     if (!data || data.length === 0) {
-      applications.textContent =
-        "You have not submitted a studio application yet.";
+      applications.textContent = "No pending applications.";
       return;
     }
 
-    data.forEach(function (studio) {
+    data.forEach(studio => {
       const card = document.createElement("div");
       card.className = "card";
 
-      const name = document.createElement("h3");
-      name.textContent = studio.studio_name;
+      const title = document.createElement("h3");
+      title.textContent = studio.studio_name;
 
-      const city = document.createElement("p");
-      city.textContent = "City: " + studio.city;
+      const details = document.createElement("p");
+      details.textContent =
+        studio.city + " | $" + studio.hourly_rate + "/hour";
 
-      const rate = document.createElement("p");
-      rate.textContent = "Hourly rate: $" + studio.hourly_rate;
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
 
-      const services = document.createElement("p");
-      services.textContent = "Services: " + studio.services;
+      approve.addEventListener("click", () =>
+        updateStudioStatus(studio.id, "approved")
+      );
 
-      const status = document.createElement("p");
-      status.textContent = "Application status: " + studio.status;
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.className = "danger";
 
-      card.append(name, city, rate, services, status);
+      reject.addEventListener("click", () =>
+        updateStudioStatus(studio.id, "rejected")
+      );
 
-      const editButton = document.createElement("button");
-      editButton.textContent = "Edit Studio";
-
-      editButton.addEventListener("click", function () {
-        const form = document.getElementById("studioForm");
-
-        form.dataset.editingId = studio.id;
-
-        document.getElementById("studioName").value = studio.studio_name || "";
-        document.getElementById("ownerName").value = studio.owner_name || "";
-        document.getElementById("studioEmail").value = studio.email || "";
-        document.getElementById("studioPhone").value = studio.phone || "";
-        document.getElementById("studioCity").value = studio.city || "";
-        document.getElementById("studioAddress").value = studio.address || "";
-        document.getElementById("studioRate").value = studio.hourly_rate || "";
-        document.getElementById("studioServices").value = studio.services || "";
-        document.getElementById("studioEquipment").value = studio.equipment || "";
-
-        form.scrollIntoView({ behavior: "smooth" });
-      });
-
-      card.appendChild(editButton);
+      card.append(title, details, approve, reject);
       applications.appendChild(card);
     });
 
   } catch (error) {
     dashboard.style.display = "block";
-    applications.textContent =
-      "Owner dashboard error: " + error.message;
+    applications.textContent = "Admin error: " + error.message;
   }
 }
 
-async function loadOwnerBookings(ownerId) {
-  const container = document.getElementById("ownerBookings");
+// ========================================
+// 14. ADMIN APPROVAL ACTION
+// ========================================
 
-  if (!container) return;
+async function updateStudioStatus(id, status) {
+  try {
+    const { error } = await client
+      .from("studios")
+      .update({ status })
+      .eq("id", id);
 
-  container.textContent = "Loading booking requests...";
+    if (error) throw error;
 
-  const { data, error } = await supabaseClient
-    .from("bookings")
-    .select("*")
-    .eq("studio_owner_id", ownerId)
-    .order("created_at", { ascending: false });
+    await loadAdminDashboard();
+    await loadStudios();
 
-  if (error) {
-    container.textContent = "Booking error: " + error.message;
-    return;
+  } catch (error) {
+    alert("Studio approval error: " + error.message);
   }
-
-  container.replaceChildren();
-
-  if (!data || data.length === 0) {
-    container.textContent = "No booking requests yet.";
-    return;
-  }
-
-  data.forEach(function (booking) {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Date: " + booking.booking_date +
-      " | Time: " + booking.start_time +
-      " | Duration: " + booking.duration_hours + " hours";
-
-    const service = document.createElement("p");
-    service.textContent = "Service: " + booking.service;
-
-    const notes = document.createElement("p");
-    notes.textContent = "Notes: " + (booking.notes || "None");
-
-    const status = document.createElement("p");
-    status.textContent = "Status: " + booking.status;
-
-    card.append(details, service, notes, status);
-
-    if (booking.status === "pending") {
-      const approveButton = document.createElement("button");
-      approveButton.textContent = "Approve";
-
-      approveButton.addEventListener("click", function () {
-        updateBookingStatus(booking.id, "approved", ownerId);
-      });
-
-      const rejectButton = document.createElement("button");
-      rejectButton.textContent = "Reject";
-
-      rejectButton.addEventListener("click", function () {
-        updateBookingStatus(booking.id, "rejected", ownerId);
-      });
-
-      card.append(approveButton, rejectButton);
-    }
-
-    container.appendChild(card);
-  });
 }
 
-async function updateBookingStatus(bookingId, newStatus, ownerId) {
-  const { error } = await supabaseClient
-    .from("bookings")
-    .update({ status: newStatus })
-    .eq("id", bookingId)
-    .eq("studio_owner_id", ownerId);
+// ========================================
+// 15. LOAD EVERYTHING
+// ========================================
 
-  if (error) {
-    alert("Booking update failed: " + error.message);
-    return;
-  }
-
-  await loadOwnerBookings(ownerId);
-}
-
-  async function loadAdminDashboard() {
-  const dashboard = document.getElementById("adminDashboard");
-  const applications = document.getElementById("adminApplications");
-
-  const { data: userData } = await supabaseClient.auth.getUser();
-  const user = userData.user;
-
-  if (!user) return;
-
-  const { data: admin } = await supabaseClient
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (!admin) return;
-
-  dashboard.style.display = "block";
-
-  const { data, error } = await supabaseClient
-    .from("studios")
-    .select("*")
-    .eq("status", "pending");
-
-  if (error) {
-    applications.textContent = "Could not load applications.";
-    return;
-  }
-
-  applications.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    applications.textContent = "No pending studio applications.";
-    return;
-  }
-
-  data.forEach(function (studio) {
-    const item = document.createElement("div");
-    item.style.padding = "12px";
-    item.style.borderBottom = "1px solid #ccc";
-
-    const name = document.createElement("h3");
-    name.textContent = studio.studio_name;
-
-    const details = document.createElement("p");
-    details.textContent =
-      studio.city + " | $" + studio.hourly_rate + "/hour";
-
-    const approve = document.createElement("button");
-    approve.textContent = "Approve";
-    approve.onclick = async function () {
-    const { error } = await supabaseClient
-        .from("studios")
-        .update({ status: "approved" })
-        .eq("id", studio.id);
-
-      if (error) {
-        alert("Approval failed: " + error.message);
-      } else {
-        loadAdminDashboard();
-      }
-    };
-
-    const reject = document.createElement("button");
-    reject.textContent = "Reject";
-    reject.onclick = async function () {
-     const { error } = await supabaseClient
-        .from("studios")
-        .update({ status: "rejected" })
-        .eq("id", studio.id);
-
-      if (error) {
-        alert("Rejection failed: " + error.message);
-      } else {
-        loadAdminDashboard();
-      }
-    };
-
-    item.append(name, details, approve, reject);
-    applications.appendChild(item);
-  });
-}
-  async function loadPage() {
+async function loadPage() {
   await updateSession();
   await loadStudios();
   await loadAdminDashboard();
@@ -856,28 +1163,8 @@ if (document.readyState === "loading") {
   loadPage();
 }
 
-
 })();
-
 </script>
-<section id="ownerDashboard" style="display:none; padding:24px;">
-  <h2>LOCKEDIN Studio Owner Dashboard</h2>
-  <p>Your Studio Applications</p>
-  <div id="ownerApplications">
-    Loading your studio information...
-  </div>
-  <hr>
 
-<h3>Incoming Booking Requests</h3>
-
-<div id="ownerBookings">
-  Loading booking requests...
-</div>
-</section>
-<section id="adminDashboard" style="display:none; padding:24px;">
-  <h2>LOCKEDIN Admin Dashboard</h2>
-  <p>Studio Applications</p>
-  <div id="adminApplications">Loading applications...</div>
-</section>
 </body>
 </html>
