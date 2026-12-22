@@ -449,16 +449,37 @@ await loadOwnerDashboard();
         status: "pending"
       };
 
-      const { error } = await supabaseClient
-        .from("studios")
-        .insert(studio);
+      const form = document.getElementById("studioForm");
+const editingId = form.dataset.editingId;
 
-      if (error) throw error;
+let result;
 
-      studioMessage.textContent =
-        "Studio submitted! It will appear publicly after admin approval.";
+if (editingId) {
+  result = await supabaseClient
+    .from("studios")
+    .update(studio)
+    .eq("id", editingId)
+    .eq("owner_id", userData.user.id);
+} else {
+  result = await supabaseClient
+    .from("studios")
+    .insert(studio);
+}
 
-      document.getElementById("studioForm").reset();
+if (result.error) throw result.error;
+
+      if (editingId) {
+  studioMessage.textContent =
+    "Studio updated! It is waiting for admin approval.";
+} else {
+  studioMessage.textContent =
+    "Studio submitted! It will appear publicly after admin approval.";
+}
+
+form.reset();
+delete form.dataset.editingId;
+
+await loadOwnerDashboard();
     } catch (error) {
       showError(studioMessage, "Submission error", error);
     }
@@ -493,8 +514,7 @@ async function loadOwnerDashboard() {
 
     const { data, error } = await supabaseClient
       .from("studios")
-      .select("studio_name, city, hourly_rate, services, equipment, status")
-      .eq("owner_id", user.id)
+     .select("id, studio_name, owner_name, email, phone, city, address, hourly_rate, services, equipment, status")   .eq("owner_id", user.id)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -528,6 +548,28 @@ async function loadOwnerDashboard() {
       status.textContent = "Application status: " + studio.status;
 
       card.append(name, city, rate, services, status);
+      const editButton = document.createElement("button");
+editButton.textContent = "Edit Studio";
+
+editButton.addEventListener("click", function () {
+  const form = document.getElementById("studioForm");
+
+  form.dataset.editingId = studio.id;
+
+  document.getElementById("studioName").value = studio.studio_name || "";
+  document.getElementById("ownerName").value = studio.owner_name || "";
+  document.getElementById("studioEmail").value = studio.email || "";
+  document.getElementById("studioPhone").value = studio.phone || "";
+  document.getElementById("studioCity").value = studio.city || "";
+  document.getElementById("studioAddress").value = studio.address || "";
+  document.getElementById("studioRate").value = studio.hourly_rate || "";
+  document.getElementById("studioServices").value = studio.services || "";
+  document.getElementById("studioEquipment").value = studio.equipment || "";
+
+  form.scrollIntoView({ behavior: "smooth" });
+});
+
+card.appendChild(editButton);
       applications.appendChild(card);
     });
 
