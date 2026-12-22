@@ -449,6 +449,8 @@ card.appendChild(bookButton);
 
      accountMessage.textContent = "You're signed in!";
 await updateSession();
+await loadAdminDashboard();
+await loadOwnerDashboard();
 } catch (error) {
   showError(accountMessage, "Login error", error);
 }
@@ -842,18 +844,19 @@ async function updateBookingStatus(bookingId, newStatus, ownerId) {
     applications.appendChild(item);
   });
 }
-  updateSession();
-loadStudios();
-async function loadDashboards() {
+  async function loadPage() {
+  await updateSession();
+  await loadStudios();
   await loadAdminDashboard();
   await loadOwnerDashboard();
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadDashboards);
+  document.addEventListener("DOMContentLoaded", loadPage);
 } else {
-  loadDashboards();
+  loadPage();
 }
+
 
 })();
 
