@@ -621,8 +621,16 @@ async function loadOwnerDashboard() {
 }
   updateSession();
 loadStudios();
+async function loadDashboards() {
+  await loadAdminDashboard();
+  await loadOwnerDashboard();
+}
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadAdminDashboard);
+  document.addEventListener("DOMContentLoaded", loadDashboards);
+} else {
+  loadDashboards();
+}
 } else {
   loadAdminDashboard();
 }
