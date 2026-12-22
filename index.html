@@ -399,11 +399,12 @@ footer {
 
       if (error) throw error;
 
-      accountMessage.textContent = "You're signed in!";
-      await updateSession();
-    } catch (error) {
-      showError(accountMessage, "Login error", error);
-    }
+     accountMessage.textContent = "You're signed in!";
+await updateSession();
+await loadAdminDashboard();
+} catch (error) {
+  showError(accountMessage, "Login error", error);
+}
   });
 
   document.getElementById("logoutButton").addEventListener("click", async function () {
