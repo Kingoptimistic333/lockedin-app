@@ -320,7 +320,7 @@ footer {
     try {
       const { data, error } = await supabaseClient
         .from("studios")
-        .select("studio_name, city, hourly_rate, services")
+        .select("id, studio_name, city, hourly_rate, services")
         .eq("status", "approved")
         .order("created_at", { ascending: false });
 
