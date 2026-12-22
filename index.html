@@ -402,6 +402,7 @@ footer {
      accountMessage.textContent = "You're signed in!";
 await updateSession();
 await loadAdminDashboard();
+await loadOwnerDashboard();
 } catch (error) {
   showError(accountMessage, "Login error", error);
 }
@@ -472,7 +473,70 @@ await loadAdminDashboard();
         : "none";
     });
   });
+async function loadOwnerDashboard() {
+  const dashboard = document.getElementById("ownerDashboard");
+  const applications = document.getElementById("ownerApplications");
 
+  if (!dashboard || !applications) return;
+
+  dashboard.style.display = "none";
+
+  try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError) throw userError;
+
+    const user = userData.user;
+
+    if (!user) return;
+
+    const { data, error } = await supabaseClient
+      .from("studios")
+      .select("studio_name, city, hourly_rate, services, equipment, status")
+      .eq("owner_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    dashboard.style.display = "block";
+    applications.replaceChildren();
+
+    if (!data || data.length === 0) {
+      applications.textContent =
+        "You have not submitted a studio application yet.";
+      return;
+    }
+
+    data.forEach(function (studio) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = studio.studio_name;
+
+      const city = document.createElement("p");
+      city.textContent = "City: " + studio.city;
+
+      const rate = document.createElement("p");
+      rate.textContent = "Hourly rate: $" + studio.hourly_rate;
+
+      const services = document.createElement("p");
+      services.textContent = "Services: " + studio.services;
+
+      const status = document.createElement("p");
+      status.textContent = "Application status: " + studio.status;
+
+      card.append(name, city, rate, services, status);
+      applications.appendChild(card);
+    });
+
+  } catch (error) {
+    dashboard.style.display = "block";
+    applications.textContent =
+      "Owner dashboard error: " + error.message;
+  }
+}
   async function loadAdminDashboard() {
   const dashboard = document.getElementById("adminDashboard");
   const applications = document.getElementById("adminApplications");
@@ -567,7 +631,13 @@ if (document.readyState === "loading") {
 })();
 
 </script>
-
+<section id="ownerDashboard" style="display:none; padding:24px;">
+  <h2>LOCKEDIN Studio Owner Dashboard</h2>
+  <p>Your Studio Applications</p>
+  <div id="ownerApplications">
+    Loading your studio information...
+  </div>
+</section>
 <section id="adminDashboard" style="display:none; padding:24px;">
   <h2>LOCKEDIN Admin Dashboard</h2>
   <p>Studio Applications</p>
