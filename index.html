@@ -476,12 +476,12 @@ footer {
   const dashboard = document.getElementById("adminDashboard");
   const applications = document.getElementById("adminApplications");
 
-  const { data: userData } = await db.auth.getUser();
+  const { data: userData } = await supabaseClient.auth.getUser();
   const user = userData.user;
 
   if (!user) return;
 
-  const { data: admin } = await db
+  const { data: admin } = await supabaseClient
     .from("admin_users")
     .select("user_id")
     .eq("user_id", user.id)
@@ -491,7 +491,7 @@ footer {
 
   dashboard.style.display = "block";
 
-  const { data, error } = await db
+  const { data, error } = await supabaseClient
     .from("studios")
     .select("*")
     .eq("status", "pending");
@@ -523,7 +523,7 @@ footer {
     const approve = document.createElement("button");
     approve.textContent = "Approve";
     approve.onclick = async function () {
-      const { error } = await db
+    const { error } = await supabaseClient
         .from("studios")
         .update({ status: "approved" })
         .eq("id", studio.id);
@@ -538,7 +538,7 @@ footer {
     const reject = document.createElement("button");
     reject.textContent = "Reject";
     reject.onclick = async function () {
-      const { error } = await db
+     const { error } = await supabaseClient
         .from("studios")
         .update({ status: "rejected" })
         .eq("id", studio.id);
