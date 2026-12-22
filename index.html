@@ -472,11 +472,100 @@ footer {
     });
   });
 
+  async function loadAdminDashboard() {
+  const dashboard = document.getElementById("adminDashboard");
+  const applications = document.getElementById("adminApplications");
+
+  const { data: userData } = await db.auth.getUser();
+  const user = userData.user;
+
+  if (!user) return;
+
+  const { data: admin } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!admin) return;
+
+  dashboard.style.display = "block";
+
+  const { data, error } = await db
+    .from("studios")
+    .select("*")
+    .eq("status", "pending");
+
+  if (error) {
+    applications.textContent = "Could not load applications.";
+    return;
+  }
+
+  applications.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    applications.textContent = "No pending studio applications.";
+    return;
+  }
+
+  data.forEach(function (studio) {
+    const item = document.createElement("div");
+    item.style.padding = "12px";
+    item.style.borderBottom = "1px solid #ccc";
+
+    const name = document.createElement("h3");
+    name.textContent = studio.studio_name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      studio.city + " | $" + studio.hourly_rate + "/hour";
+
+    const approve = document.createElement("button");
+    approve.textContent = "Approve";
+    approve.onclick = async function () {
+      const { error } = await db
+        .from("studios")
+        .update({ status: "approved" })
+        .eq("id", studio.id);
+
+      if (error) {
+        alert("Approval failed: " + error.message);
+      } else {
+        loadAdminDashboard();
+      }
+    };
+
+    const reject = document.createElement("button");
+    reject.textContent = "Reject";
+    reject.onclick = async function () {
+      const { error } = await db
+        .from("studios")
+        .update({ status: "rejected" })
+        .eq("id", studio.id);
+
+      if (error) {
+        alert("Rejection failed: " + error.message);
+      } else {
+        loadAdminDashboard();
+      }
+    };
+
+    item.append(name, details, approve, reject);
+    applications.appendChild(item);
+  });
+}
   updateSession();
   loadStudios();
+  loadAdminDashboard();
 
 })();
+
 </script>
 
+<section id="adminDashboard" style="display:none; padding:24px;">
+  <h2>LOCKEDIN Admin Dashboard</h2>
+  <p>Studio Applications</p>
+  <div id="adminApplications">Loading applications...</div>
+</section>
 </body>
 </html>
