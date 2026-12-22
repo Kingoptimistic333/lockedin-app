@@ -615,6 +615,7 @@ async function loadOwnerDashboard() {
     if (error) throw error;
 
     dashboard.style.display = "block";
+    await loadOwnerBookings(user.id);
     applications.replaceChildren();
 
     if (!data || data.length === 0) {
@@ -673,6 +674,93 @@ card.appendChild(editButton);
     applications.textContent =
       "Owner dashboard error: " + error.message;
   }
+async function loadOwnerBookings(ownerId) {
+  const container = document.getElementById("ownerBookings");
+
+  if (!container) return;
+
+  container.textContent = "Loading booking requests...";
+
+  const { data, error } = await supabaseClient
+    .from("bookings")
+    .select("*")
+    .eq("studio_owner_id", ownerId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Booking error: " + error.message;
+    return;
+  }
+  
+  }
+
+  await loadOwnerBookings(ownerId);
+}
+
+    container.appendChild(card);
+  });
+}
+
+  if (!data || data.length === 0) {
+    container.textContent = "No booking requests yet.";
+    return;
+  }
+
+  data.forEach(function (booking) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Date: " + booking.booking_date +
+      " | Time: " + booking.start_time +
+      " | Duration: " + booking.duration_hours + " hours";
+
+    const service = document.createElement("p");
+    service.textContent = "Service: " + booking.service;
+
+    const notes = document.createElement("p");
+    notes.textContent = "Notes: " + (booking.notes || "None");
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + booking.status;
+
+    card.append(details, service, notes, status);
+
+    if (booking.status === "pending") {
+      const approveButton = document.createElement("button");
+      approveButton.textContent = "Approve";
+
+      approveButton.addEventListener("click", function () {
+        updateBookingStatus(booking.id, "approved", ownerId);
+      });
+
+      const rejectButton = document.createElement("button");
+      rejectButton.textContent = "Reject";
+
+      rejectButton.addEventListener("click", function () {
+        updateBookingStatus(booking.id, "rejected", ownerId);
+      });
+
+      card.append(approveButton, rejectButton);
+    }
+
+    container.appendChild(card);
+  });
+}
+async function updateBookingStatus(bookingId, newStatus, ownerId) {
+  const { error } = await supabaseClient
+    .from("bookings")
+    .update({ status: newStatus })
+    .eq("id", bookingId)
+    .eq("studio_owner_id", ownerId);
+
+  if (error) {
+    alert("Booking update failed: " + error.message);
+    return;
+  }
+
+  await loadOwnerBookings(ownerId);
 }
   async function loadAdminDashboard() {
   const dashboard = document.getElementById("adminDashboard");
@@ -778,6 +866,13 @@ if (document.readyState === "loading") {
   <div id="ownerApplications">
     Loading your studio information...
   </div>
+  <hr>
+
+<h3>Incoming Booking Requests</h3>
+
+<div id="ownerBookings">
+  Loading booking requests...
+</div>
 </section>
 <section id="adminDashboard" style="display:none; padding:24px;">
   <h2>LOCKEDIN Admin Dashboard</h2>
