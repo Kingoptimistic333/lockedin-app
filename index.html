@@ -589,13 +589,12 @@ await loadOwnerDashboard();
         : "none";
     });
   });
+
 async function loadOwnerDashboard() {
   const dashboard = document.getElementById("ownerDashboard");
   const applications = document.getElementById("ownerApplications");
 
   if (!dashboard || !applications) return;
-
-  dashboard.style.display = "none";
 
   try {
     const { data: userData, error: userError } =
@@ -604,18 +603,20 @@ async function loadOwnerDashboard() {
     if (userError) throw userError;
 
     const user = userData.user;
-
     if (!user) return;
+
+    dashboard.style.display = "block";
+
+    await loadOwnerBookings(user.id);
 
     const { data, error } = await supabaseClient
       .from("studios")
-     .select("id, studio_name, owner_name, email, phone, city, address, hourly_rate, services, equipment, status")   .eq("owner_id", user.id)
+      .select("id, studio_name, owner_name, email, phone, city, address, hourly_rate, services, equipment, status")
+      .eq("owner_id", user.id)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
-    dashboard.style.display = "block";
-    await loadOwnerBookings(user.id);
     applications.replaceChildren();
 
     if (!data || data.length === 0) {
@@ -644,28 +645,29 @@ async function loadOwnerDashboard() {
       status.textContent = "Application status: " + studio.status;
 
       card.append(name, city, rate, services, status);
+
       const editButton = document.createElement("button");
-editButton.textContent = "Edit Studio";
+      editButton.textContent = "Edit Studio";
 
-editButton.addEventListener("click", function () {
-  const form = document.getElementById("studioForm");
+      editButton.addEventListener("click", function () {
+        const form = document.getElementById("studioForm");
 
-  form.dataset.editingId = studio.id;
+        form.dataset.editingId = studio.id;
 
-  document.getElementById("studioName").value = studio.studio_name || "";
-  document.getElementById("ownerName").value = studio.owner_name || "";
-  document.getElementById("studioEmail").value = studio.email || "";
-  document.getElementById("studioPhone").value = studio.phone || "";
-  document.getElementById("studioCity").value = studio.city || "";
-  document.getElementById("studioAddress").value = studio.address || "";
-  document.getElementById("studioRate").value = studio.hourly_rate || "";
-  document.getElementById("studioServices").value = studio.services || "";
-  document.getElementById("studioEquipment").value = studio.equipment || "";
+        document.getElementById("studioName").value = studio.studio_name || "";
+        document.getElementById("ownerName").value = studio.owner_name || "";
+        document.getElementById("studioEmail").value = studio.email || "";
+        document.getElementById("studioPhone").value = studio.phone || "";
+        document.getElementById("studioCity").value = studio.city || "";
+        document.getElementById("studioAddress").value = studio.address || "";
+        document.getElementById("studioRate").value = studio.hourly_rate || "";
+        document.getElementById("studioServices").value = studio.services || "";
+        document.getElementById("studioEquipment").value = studio.equipment || "";
 
-  form.scrollIntoView({ behavior: "smooth" });
-});
+        form.scrollIntoView({ behavior: "smooth" });
+      });
 
-card.appendChild(editButton);
+      card.appendChild(editButton);
       applications.appendChild(card);
     });
 
@@ -674,6 +676,8 @@ card.appendChild(editButton);
     applications.textContent =
       "Owner dashboard error: " + error.message;
   }
+}
+
 async function loadOwnerBookings(ownerId) {
   const container = document.getElementById("ownerBookings");
 
@@ -691,15 +695,8 @@ async function loadOwnerBookings(ownerId) {
     container.textContent = "Booking error: " + error.message;
     return;
   }
-  
-  }
 
-  await loadOwnerBookings(ownerId);
-}
-
-    container.appendChild(card);
-  });
-}
+  container.replaceChildren();
 
   if (!data || data.length === 0) {
     container.textContent = "No booking requests yet.";
@@ -748,6 +745,7 @@ async function loadOwnerBookings(ownerId) {
     container.appendChild(card);
   });
 }
+
 async function updateBookingStatus(bookingId, newStatus, ownerId) {
   const { error } = await supabaseClient
     .from("bookings")
@@ -762,6 +760,7 @@ async function updateBookingStatus(bookingId, newStatus, ownerId) {
 
   await loadOwnerBookings(ownerId);
 }
+
   async function loadAdminDashboard() {
   const dashboard = document.getElementById("adminDashboard");
   const applications = document.getElementById("adminApplications");
