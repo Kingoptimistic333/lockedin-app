@@ -388,7 +388,6 @@ bookButton.textContent = "Book This Studio";
 
 bookButton.addEventListener("click", function () {
   const form = document.getElementById("bookingForm");
-message.textContent = "Submitting your booking...";
   form.dataset.studioId = studio.id;
   form.dataset.studioOwnerId = studio.owner_id;
 
