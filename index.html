@@ -556,7 +556,11 @@ footer {
 }
   updateSession();
 loadStudios();
-document.addEventListener("DOMContentLoaded", loadAdminDashboard);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", loadAdminDashboard);
+} else {
+  loadAdminDashboard();
+}
   
 
 })();
