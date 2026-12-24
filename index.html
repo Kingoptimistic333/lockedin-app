@@ -1035,6 +1035,7 @@ async function downloadBookingFile(bookingId,path) {
   } catch (error) { errorMessage(error); }
 }
 window.downloadBookingFile = downloadBookingFile;
+
 async function loadBookings() {
   if (!currentUser) return;
 
