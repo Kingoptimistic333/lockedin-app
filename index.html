@@ -4,76 +4,1022 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09090d">
-<title>#LOCKEDIN | Music Starts Here</title>
+<title>#LOCKEDIN — Music Industry Network</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#09090d;--panel:#14141d;--panel2:#1b1b27;--line:#2c2c3b;--purple:#a855f7;--pink:#e879f9;--text:#f7f4fb;--muted:#aaa5b7;--good:#6ee7b7;--bad:#fda4af;--gold:#fcd34d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#d8b4fe}button,input,select,textarea{font:inherit}button,.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button.secondary{background:#292638;border:1px solid var(--line)}button.danger{background:#7f1d1d}button:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{width:100%;padding:11px 12px;color:var(--text);background:#0e0e15;border:1px solid var(--line);border-radius:10px;margin:5px 0 13px}textarea{min-height:90px;resize:vertical}label{display:block;color:#d7d2df;font-size:13px;font-weight:650}.small,.muted{color:var(--muted);font-size:13px}.wrap{width:min(1120px,92%);margin:auto}.top{position:sticky;top:0;z-index:10;background:#09090deF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}.brand{font-size:23px;font-weight:950;letter-spacing:1px}.brand span{color:var(--purple)}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;color:#ddd6e7;font-size:13px}.hero{padding:58px 0 40px;background:radial-gradient(ellipse at 80% 20%,#4c1d9560,transparent 45%)}h1{font-size:clamp(36px,7vw,64px);line-height:1.02;margin:10px 0 16px;max-width:760px}h2{font-size:25px;margin:0 0 16px}h3{font-size:18px;margin:0 0 8px}.accent{color:#d8b4fe}.hero p{max-width:650px;color:var(--muted);font-size:17px}.section{padding:34px 0;border-top:1px solid #20202b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:10px 0}.card p{margin:5px 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}.pill{display:inline-block;border:1px solid #49365f;color:#e9d5ff;border-radius:99px;padding:3px 9px;font-size:11px}.status{font-size:12px;font-weight:750}.status.pending{color:var(--gold)}.status.approved{color:var(--good)}.status.rejected{color:var(--bad)}.hidden{display:none!important}.notice{padding:12px 14px;border:1px solid #51406b;background:#21182d;border-radius:12px;margin:12px 0}.empty{padding:18px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.card audio{width:100%;margin-top:8px}.divider{height:1px;background:var(--line);margin:18px 0}footer{padding:30px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:11px}.two{grid-template-columns:1fr}.hero{padding-top:38px}}
+:root{--bg:#09090d;--panel:#12121a;--panel2:#191925;--line:#29293a;--text:#f5f4fa;--muted:#aaa8ba;--purple:#9b6cff;--pink:#ed5acb;--green:#72dfb2;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#25153d 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,var(--purple),var(--pink));color:white;font-weight:700}button.secondary{background:#252536;border:1px solid var(--line)}button.danger{background:#59252d}button:disabled{opacity:.5;cursor:not-allowed}input,textarea,select{width:100%;background:#0d0d14;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--purple)}textarea{min-height:90px;resize:vertical}a{color:#c4a6ff}.shell{max-width:1160px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0 20px}.brand{font-size:25px;font-weight:950;letter-spacing:1px}.brand span{color:var(--purple)}.tag{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.side,.card{background:rgba(18,18,26,.94);border:1px solid var(--line);border-radius:18px}.side{padding:12px;height:max-content;position:sticky;top:12px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);text-align:left;border:1px solid transparent}.nav button.active,.nav button:hover{background:#252039;color:white;border-color:#473366}.main{min-width:0}.card{padding:17px;margin-bottom:14px}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:grid;gap:10px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pill{display:inline-block;padding:4px 9px;border:1px solid #493b62;border-radius:99px;color:#d4c0ff;font-size:11px}.post{white-space:pre-wrap;overflow-wrap:anywhere}.postmedia{max-width:100%;max-height:440px;border-radius:13px;margin-top:10px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7148bd,#e45db9);display:grid;place-items:center;font-weight:900;flex:none}.person{display:flex;gap:10px;align-items:center}.person strong{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{padding:8px 11px;font-size:13px}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:12px;background:#211b31;border:1px solid #49366b;margin-bottom:14px}.good{color:var(--green)}.bad{color:var(--danger)}.empty{text-align:center;padding:28px;color:var(--muted)}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}.auth{max-width:520px;margin:7vh auto}.auth .card{padding:24px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.section-title{margin:5px 0 14px}.feedform{display:grid;gap:10px}.comment{border-left:2px solid #423454;padding:7px 10px;margin:7px 0 0 8px}.footer{color:#777486;text-align:center;padding:30px;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{text-align:center;padding:9px 5px;font-size:12px}.grid2{grid-template-columns:1fr}.shell{padding:12px}.brand{font-size:21px}}
 </style>
 </head>
 <body>
-<div class="top"><header class="wrap"><div class="brand">#<span>LOCKED</span>IN</div><nav><a href="#studios">Studios</a><a href="#artists">Artists</a><a href="#engineers">Engineers</a><a href="#account">Account</a><a href="#dashboard">Dashboard</a><a href="#booking">Booking</a></nav></header></div>
-<main>
-<section class="hero wrap"><span class="pill">THE MUSIC CONNECTION PLATFORM</span><h1>Make the music.<br><span class="accent">Make the connection.</span></h1><p>Find recording studios and audio engineers, hear their work, and book your next session in one place.</p><div class="actions"><a href="#studios"><button>Find a Studio</button></a><a href="#artists"><button class="secondary">Discover Artists</button></a><a href="#engineers"><button class="secondary">Find an Engineer</button></a></div></section>
-<section id="studios" class="section"><div class="wrap"><h2>Find a studio</h2><p class="muted">Browse approved studios and send a booking request.</p><input id="studioSearch" placeholder="Search by studio or city"><div id="studioList" class="grid"><div class="empty">Loading studios…</div></div></div></section>
-<section id="artists" class="section"><div class="wrap"><h2>Discover artists</h2><p class="muted">Explore public artist profiles, hear their music, and connect with the people behind the sound.</p><input id="artistSearch" placeholder="Search artists, city, or genre"><div id="artistList" class="grid"><div class="empty">Loading artist profiles…</div></div></div></section>
-<section id="engineers" class="section"><div class="wrap"><h2>Find an engineer</h2><p class="muted">Listen to approved engineers’ portfolio samples before reaching out.</p><input id="engineerSearch" placeholder="Search by engineer, location, or specialty"><div id="engineerList" class="grid"><div class="empty">Loading engineers…</div></div></div></section>
-<section id="account" class="section"><div class="wrap"><h2>Your account</h2><div id="signedOut" class="two"><div class="card"><h3>Create an account</h3><form id="signupForm"><label>Your name</label><input id="signupName" required maxlength="80"><label>Email</label><input id="signupEmail" type="email" required><label>Password</label><input id="signupPassword" type="password" minlength="8" required><label>Account type</label><select id="signupRole"><option value="artist">Artist</option><option value="engineer">Engineer</option><option value="studio_owner">Studio owner</option></select><button type="submit">Create account</button></form></div><div class="card"><h3>Log in</h3><form id="loginForm"><label>Email</label><input id="loginEmail" type="email" required><label>Password</label><input id="loginPassword" type="password" required><button type="submit">Log in</button></form></div></div><div id="signedIn" class="card hidden"><div class="row"><div><h3 id="welcomeTitle">Welcome</h3><p id="accountEmail" class="muted"></p></div><button id="logoutBtn" class="secondary fit">Log out</button></div><div class="divider"></div><label>Account type</label><div class="row"><select id="accountRole"><option value="artist">Artist</option><option value="engineer">Engineer</option><option value="studio_owner">Studio owner</option></select><button id="saveRoleBtn" class="fit">Save type</button></div><p class="small">Admin access is private and is granted separately. Changing this selection does not grant admin access.</p></div><div id="authMessage" class="notice hidden" role="status"></div></div></section>
-<section id="engineerApply" class="section"><div class="wrap"><h2>Engineer application</h2><p class="muted">Apply to appear in the public engineer directory. Applications must be approved.</p><form id="engineerForm" class="card"><div class="two"><div><label>Display name</label><input id="engName" required maxlength="80"></div><div><label>Location</label><input id="engLocation" placeholder="Dallas, TX" required></div></div><label>Specialties</label><input id="engSpecialties" placeholder="Mixing, mastering, recording" required><label>Short bio</label><textarea id="engBio" maxlength="1000"></textarea><label>Hourly rate (optional)</label><input id="engRate" type="number" min="0" step="1"><button type="submit">Submit engineer application</button></form></div></section>
-<section id="studioApply" class="section"><div class="wrap"><h2>List your studio</h2><p class="muted">Studio listings are reviewed before appearing publicly.</p><form id="studioForm" class="card"><div class="two"><div><label>Studio name</label><input id="studioName" required></div><div><label>Owner name</label><input id="ownerName" required></div><div><label>Studio email</label><input id="studioEmail" type="email" required></div><div><label>Phone</label><input id="studioPhone"></div><div><label>City</label><input id="studioCity" required></div><div><label>Address</label><input id="studioAddress"></div><div><label>Hourly rate ($)</label><input id="studioRate" type="number" min="0" step="1" required></div><div><label>Services</label><input id="studioServices" placeholder="Recording, mixing, mastering"></div></div><label>Equipment / details</label><textarea id="studioEquipment"></textarea><button type="submit">Submit studio for approval</button></form></div></section>
-<section id="dashboard" class="section"><div class="wrap"><h2>Your dashboard</h2><div id="dashboardGate" class="empty">Log in to access your dashboard.</div><div id="artistDashboard" class="hidden"><div class="card"><h3>My public artist profile</h3><p class="muted">Add your story, photo, genres, and links. Turn on public visibility when you're ready to be discovered.</p><form id="artistProfileForm"><label>Artist / stage name</label><input id="artistName" maxlength="100" required><div class="two"><div><label>City / location</label><input id="artistLocation" placeholder="Dallas, TX"></div><div><label>Genres</label><input id="artistGenres" placeholder="R&B, Hip-hop, Pop"></div></div><label>Artist biography</label><textarea id="artistBio" maxlength="1500" placeholder="Tell people about your sound…"></textarea><label>Profile photo</label><input id="artistAvatar" type="file" accept="image/*"><div class="two"><div><label>Instagram URL</label><input id="artistInstagram" type="url" placeholder="https://instagram.com/…"></div><div><label>YouTube URL</label><input id="artistYoutube" type="url" placeholder="https://youtube.com/…"></div><div><label>Spotify URL</label><input id="artistSpotify" type="url" placeholder="https://open.spotify.com/…"></div><div><label>Website / other link</label><input id="artistWebsite" type="url" placeholder="https://…"></div></div><label class="row"><input id="artistPublic" type="checkbox" style="width:auto;margin-right:8px"> Make my artist profile public</label><button type="submit">Save artist profile</button><div id="artistProfileMessage" class="small"></div></form></div><div class="card"><h3>My music</h3><form id="artistTrackForm"><label>Track title</label><input id="artistTrackTitle" required><label>Short description</label><textarea id="artistTrackDescription"></textarea><label>Upload audio (MP3, WAV, M4A)</label><input id="artistTrackFile" type="file" accept="audio/*"><label>Or paste a streaming link</label><input id="artistTrackUrl" type="url" placeholder="https://…"><button type="submit">Add music to profile</button></form><div id="myArtistTracks"></div></div><div class="card"><h3>My booking requests</h3><div id="artistBookings"></div></div></div><div id="engineerDashboard" class="hidden"><div class="card"><h3>Engineer application status</h3><div id="engineerStatus"></div></div><div class="card"><h3>My portfolio</h3><form id="portfolioForm"><label>Track title</label><input id="trackTitle" required><label>Description</label><textarea id="trackDescription"></textarea><label>Audio sample (MP3, WAV, M4A)</label><input id="trackFile" type="file" accept="audio/*"><label>Or paste an audio link</label><input id="trackUrl" type="url" placeholder="https://…"><button type="submit">Add portfolio sample</button></form><div id="myPortfolio"></div></div></div><div id="ownerDashboard" class="hidden"><div class="card"><h3>My studio listings</h3><div id="myStudios"></div></div><div class="card"><h3>Booking inbox</h3><div id="ownerBookings"></div></div></div><div id="adminDashboard" class="hidden"><div class="card"><h3>Private admin — studio applications</h3><div id="adminStudios"></div></div><div class="card"><h3>Private admin — engineer applications</h3><div id="adminEngineers"></div></div></div></div></section>
-<section id="booking" class="section"><div class="wrap"><h2>Request a session</h2><p class="muted">Choose a studio from the directory first, or fill in the studio ID only if you were given one.</p><form id="bookingForm" class="card"><label>Studio</label><select id="bookingStudio" required><option value="">Choose an approved studio</option></select><div class="two"><div><label>Date</label><input id="bookingDate" type="date" required></div><div><label>Start time</label><input id="bookingTime" type="time" required></div><div><label>Duration (hours)</label><input id="bookingDuration" type="number" min="1" max="24" step="1" value="2" required></div><div><label>Service</label><select id="bookingService"><option>Recording</option><option>Mixing</option><option>Mastering</option><option>Podcast / voice-over</option><option>Other</option></select></div></div><label>Notes for the studio</label><textarea id="bookingNotes" placeholder="Tell the studio what you need…"></textarea><button type="submit">Send booking request</button></form><div id="bookingUploadArea" class="card hidden"><h3>Attach beats or stems</h3><p class="small">After your booking is created, attach audio files here.</p><input id="bookingFiles" type="file" multiple accept="audio/*,.zip"><button id="uploadBookingFiles">Upload files to this booking</button><div id="bookingFileMessage" class="small"></div></div></div></section>
-</main><footer><div class="wrap">#LOCKEDIN · Music starts here. <span class="muted">Account and upload access are controlled by your sign-in and database permissions.</span></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="shell">
+<header class="top">
+<div><div class="brand">#<span>LOCKEDIN</span></div><div class="tag">The network for music, podcasts & creators.</div></div>
+<div class="row"><span id="who" class="muted small"></span><button id="signout" class="secondary hidden">Sign out</button></div>
+</header>
+<div id="message" class="notice hidden" role="status"></div>
+
+<section id="authView" class="auth">
+<div class="card">
+<h2>Get connected.</h2>
+<p class="muted">Meet artists, producers, engineers, studios, podcasters and content creators.</p>
+<div class="tabs"><button id="loginTab">Sign in</button><button id="signupTab" class="secondary">Create account</button></div>
+<form id="authForm" class="stack">
+<div id="nameWrap" class="field hidden"><label>Display name</label><input id="displayName" autocomplete="name" placeholder="Your professional name"></div>
+<div id="roleWrap" class="field hidden"><label>Your industry role</label><select id="role"><option value="artist">Artist</option><option value="producer">Producer</option><option value="engineer">Recording / Mix Engineer</option><option value="studio_owner">Studio Owner</option><option value="podcaster">Podcaster</option><option value="content_creator">Content Creator</option></select></div>
+<div class="field"><label>Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<button id="authSubmit">Sign in</button>
+<button type="button" id="resetPassword" class="secondary">Send password reset email</button>
+</form>
+<p class="muted small">By joining, you confirm your account is for music, podcasting or creator-industry activity.</p>
+</div>
+</section>
+
+<div id="appView" class="layout hidden">
+<aside class="side">
+<nav class="nav" id="nav">
+<button data-page="feed" class="active">⌂ Feed</button>
+<button data-page="discover">◎ Discover</button>
+<button data-page="services">▦ Services</button>
+<button data-page="messages">✉ Messages</button>
+<button data-page="booking">◷ Bookings</button>
+<button data-page="profile">◉ My profile</button>
+<button data-page="admin" id="adminNav" class="hidden">⚙ Admin</button>
+</nav>
+<div class="card" style="padding:12px;margin:14px 0 0"><div class="small muted">#LOCKEDIN</div><strong>Build your circle.</strong><p class="small muted">Connect. Create. Collaborate.</p></div>
+</aside>
+<main class="main">
+<section id="page-feed" class="page">
+<h2 class="section-title">Community feed</h2>
+<div class="card">
+<form id="postForm" class="feedform">
+<textarea id="postText" maxlength="3000" placeholder="What are you creating, working on, or looking for?"></textarea>
+<div class="row"><input id="postFile" type="file" accept="image/*,audio/*,video/*" style="max-width:100%"><button>Publish post</button></div>
+<span class="small muted">Share updates, releases, studio moments, audio and video samples.</span>
+</form>
+</div>
+<div id="feedList"></div>
+</section>
+<section id="page-discover" class="page hidden">
+<h2 class="section-title">Discover people</h2>
+<div class="card"><input id="peopleSearch" placeholder="Search names, roles, genres or specialties..."></div>
+<div id="peopleList"></div>
+</section>
+<section id="page-services" class="page hidden">
+<h2 class="section-title">Services & opportunities</h2>
+<div class="card"><h3>List a service</h3><form id="serviceForm" class="stack">
+<input id="serviceTitle" required maxlength="100" placeholder="Example: Vocal recording, mixing, beat production">
+<select id="serviceType"><option value="studio">Studio</option><option value="production">Production / Beats</option><option value="engineering">Recording / Mixing / Mastering</option><option value="podcast">Podcast services</option><option value="content">Content creation</option><option value="other">Other music-industry service</option></select>
+<textarea id="serviceDescription" required maxlength="1500" placeholder="Describe your service, rates or how to contact you."></textarea>
+<input id="serviceLocation" placeholder="City / area (optional)">
+<button>Submit listing for approval</button>
+</form><p class="small muted">New listings stay pending until an administrator approves them.</p></div>
+<div id="serviceList"></div>
+</section>
+      <section id="page-messages" class="page hidden">
+        <h2 class="section-title">Messages</h2>
+        <div class="card">
+          <p class="muted small">Start a conversation from Discover using the Message button.</p>
+          <div id="conversationList"></div>
+        </div>
+        <div class="card">
+          <div class="between">
+            <h3 id="chatTitle">Select a conversation</h3>
+            <span id="chatHint" class="small muted"></span>
+          </div>
+          <div id="chatMessages" style="max-height:420px;overflow:auto;margin:12px 0"></div>
+          <form id="messageForm" class="row">
+            <input id="messageText" placeholder="Write a message..." maxlength="2000" disabled>
+            <button id="sendMessage" disabled>Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="page-booking" class="page hidden">
+        <h2 class="section-title">Booking requests</h2>
+        <div class="card">
+          <h3>Request a session or creator service</h3>
+          <form id="bookingForm" class="stack">
+            <input id="bookingProvider" type="email" required placeholder="Provider's account email">
+            <input id="bookingDate" type="datetime-local" required>
+            <input id="bookingService" required placeholder="Service / session type">
+            <textarea id="bookingNotes" placeholder="Project details, duration, links or requirements"></textarea>
+            <input id="bookingFile" type="file" accept="audio/*,video/*,image/*,.zip">
+            <button>Send booking request</button>
+          </form>
+          <p class="small muted">The provider must have an account before you can send a request.</p>
+        </div>
+        <div id="bookingList"></div>
+      </section>
+
+      <section id="page-profile" class="page hidden">
+        <h2 class="section-title">My professional profile</h2>
+        <div class="card">
+          <form id="profileForm" class="stack">
+            <input id="profileName" required placeholder="Display name">
+            <select id="profileRole">
+              <option value="artist">Artist</option>
+              <option value="producer">Producer</option>
+              <option value="engineer">Recording / Mix Engineer</option>
+              <option value="studio_owner">Studio Owner</option>
+              <option value="podcaster">Podcaster</option>
+              <option value="content_creator">Content Creator</option>
+            </select>
+            <input id="profileLocation" placeholder="City / location">
+            <input id="profileGenres" placeholder="Genres, separated by commas">
+            <input id="profileSpecialties" placeholder="Specialties, separated by commas">
+            <input id="profileLink" type="url" placeholder="Website / portfolio link">
+            <textarea id="profileBio" maxlength="1200" placeholder="Tell the community about your work."></textarea>
+            <button>Save profile</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Portfolio upload</h3>
+          <form id="portfolioForm" class="stack">
+            <input id="portfolioTitle" required placeholder="Track / project title">
+            <select id="portfolioKind">
+              <option value="audio">Audio</option>
+              <option value="video">Video</option>
+              <option value="image">Image</option>
+              <option value="link">External link</option>
+            </select>
+            <input id="portfolioUrl" type="url" placeholder="External URL (for link type)">
+            <input id="portfolioFile" type="file" accept="audio/*,video/*,image/*">
+            <button>Add portfolio item</button>
+          </form>
+          <div id="portfolioList"></div>
+        </div>
+      </section>
+
+      <section id="page-admin" class="page hidden">
+        <h2 class="section-title">Private admin control center</h2>
+        <div class="card">
+          <p class="muted">Approve or reject service listings. Admin access is controlled by the private admin_users table.</p>
+          <div id="adminList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="footer">#LOCKEDIN · Music industry, podcasting & creator community</div>
+</div>
+
 <script>
-/* SETUP: paste your existing Supabase project URL and publishable/anon key into these two strings on your own device. Do not post them in chat. */
-const SUPABASE_URL = 'https://asbmcrfextmoruytvwvp.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4';
-const $ = id => document.getElementById(id);
-const dbReady = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_KEY.includes('PASTE_');
-const supabase = dbReady && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
-let currentUser=null,currentRole='artist',lastBookingId=null,studioCache=[],engineerCache=[],artistCache=[];
-function msg(text,where='authMessage'){const el=$(where);if(!el)return;el.textContent=text;el.classList.remove('hidden')}
-function clearMsg(where='authMessage'){const el=$(where);if(el){el.textContent='';el.classList.add('hidden')}}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(n){return n==null||n===''?'Rate not listed':'$'+Number(n).toFixed(0)+'/hr'}
-function statusTag(s){return `<span class="status ${esc(s)}">${esc((s||'unknown').toUpperCase())}</span>`}
-function requireClient(){if(!supabase){alert('The site still needs your Supabase connection values added privately in index.html.');return false}return true}
-async function getRole(user){const {data,error}=await supabase.from('user_profiles').select('account_type,display_name').eq('user_id',user.id).maybeSingle();if(error)console.warn(error);return data||{account_type:'artist',display_name:user.email||'Member'}}
-async function ensureProfile(user,role,name){const {error}=await supabase.from('user_profiles').upsert({user_id:user.id,account_type:role,display_name:name||user.email},{onConflict:'user_id'});if(error)throw error}
-async function refreshAuth(){if(!supabase){$('dashboardGate').textContent='Add your Supabase connection values to activate accounts and live data.';return}const {data:{user}}=await supabase.auth.getUser();currentUser=user;if(!user){$('signedOut').classList.remove('hidden');$('signedIn').classList.add('hidden');$('dashboardGate').classList.remove('hidden');hideDashboards();return}const profile=await getRole(user);currentRole=profile.account_type||'artist';$('signedOut').classList.add('hidden');$('signedIn').classList.remove('hidden');$('welcomeTitle').textContent='Welcome, '+(profile.display_name||user.email);$('accountEmail').textContent=user.email;$('accountRole').value=currentRole;$('dashboardGate').classList.add('hidden');await loadDashboards()}
-function hideDashboards(){['artistDashboard','engineerDashboard','ownerDashboard','adminDashboard'].forEach(id=>$(id).classList.add('hidden'))}
-async function loadStudios(){if(!supabase)return;const {data,error}=await supabase.from('studios').select('id,owner_id,studio_name,city,hourly_rate,services,status').eq('status','approved').order('studio_name');if(error){$('studioList').innerHTML='<div class="empty">Could not load studios: '+esc(error.message)+'</div>';return}studioCache=data||[];$('studioList').innerHTML=studioCache.length?studioCache.map(s=>`<article class="card"><h3>${esc(s.studio_name)}</h3><p class="muted">${esc(s.city||'Location not listed')}</p><p>${esc(s.services||'Recording services')}</p><p><b>${money(s.hourly_rate)}</b></p><button onclick="chooseStudio('${s.id}')">Book this studio</button></article>`).join(''):'<div class="empty">No approved studios are listed yet.</div>';$('bookingStudio').innerHTML='<option value="">Choose an approved studio</option>'+studioCache.map(s=>`<option value="${s.id}">${esc(s.studio_name)} — ${esc(s.city||'')}</option>`).join('')}
-function chooseStudio(id){$('bookingStudio').value=id;location.hash='booking'}
-$('studioSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#studioList .card').forEach(c=>c.classList.toggle('hidden',!c.textContent.toLowerCase().includes(q)))})
-async function loadEngineers(){if(!supabase)return;const {data,error}=await supabase.from('engineer_profiles').select('user_id,display_name,location,specialties,bio,hourly_rate,status').eq('status','approved').order('display_name');if(error){$('engineerList').innerHTML='<div class="empty">Could not load engineers: '+esc(error.message)+'</div>';return}engineerCache=data||[];const ids=engineerCache.map(x=>x.user_id);let tracks=[];if(ids.length){const {data}=await supabase.from('engineer_portfolio').select('id,engineer_id,title,description,audio_path,external_url').in('engineer_id',ids);tracks=data||[]}const playable={};for(const t of tracks){if(t.audio_path){const {data:signed}=await supabase.storage.from('engineer-audio').createSignedUrl(t.audio_path,3600);if(signed)playable[t.id]=signed.signedUrl}}$('engineerList').innerHTML=engineerCache.length?engineerCache.map(e=>{const items=tracks.filter(t=>t.engineer_id===e.user_id);return `<article class="card"><h3>${esc(e.display_name)}</h3><p class="muted">${esc(e.location||'Location not listed')}</p><p>${esc(e.specialties||'Audio engineering')}</p><p>${esc(e.bio||'')}</p><b>${money(e.hourly_rate)}</b>${items.map(t=>`<div class="divider"></div><b>${esc(t.title)}</b><p class="small">${esc(t.description||'')}</p>${t.external_url?`<p><a href="${esc(t.external_url)}" target="_blank" rel="noopener">Listen to sample</a></p>`:''}${playable[t.id]?`<audio controls preload="none" src="${esc(playable[t.id])}"></audio>`:''}`).join('')}</article>`}).join(''):'<div class="empty">No approved engineers are listed yet.</div>'}
-$('engineerSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#engineerList .card').forEach(c=>c.classList.toggle('hidden',!c.textContent.toLowerCase().includes(q)))})
-async function loadArtists(){if(!supabase)return;const {data:profiles,error}=await supabase.from('user_profiles').select('user_id,display_name,bio,avatar_path,artist_location,artist_genres,instagram_url,youtube_url,spotify_url,website_url').eq('is_public',true).eq('account_type','artist').order('display_name');if(error){$('artistList').innerHTML='<div class="empty">Could not load artists: '+esc(error.message)+'</div>';return}artistCache=profiles||[];let tracks=[];if(artistCache.length){const ids=artistCache.map(a=>a.user_id);const result=await supabase.from('artist_portfolio').select('id,artist_id,title,description,audio_path,external_url').in('artist_id',ids).order('created_at',{ascending:false});tracks=result.data||[]}const cards=artistCache.map(a=>{const items=tracks.filter(t=>t.artist_id===a.user_id);const avatar=a.avatar_path?supabase.storage.from('artist-images').getPublicUrl(a.avatar_path).data.publicUrl:'';return `<article class="card">${avatar?`<img src="${esc(avatar)}" alt="${esc(a.display_name)} profile photo" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px">`:''}<h3>${esc(a.display_name||'Artist')}</h3><p class="muted">${esc(a.artist_location||'Location not listed')}</p><p><span class="pill">${esc(a.artist_genres||'Artist')}</span></p><p>${esc(a.bio||'')}</p><div class="actions">${a.instagram_url?`<a href="${esc(a.instagram_url)}" target="_blank" rel="noopener">Instagram</a>`:''}${a.youtube_url?`<a href="${esc(a.youtube_url)}" target="_blank" rel="noopener">YouTube</a>`:''}${a.spotify_url?`<a href="${esc(a.spotify_url)}" target="_blank" rel="noopener">Spotify</a>`:''}${a.website_url?`<a href="${esc(a.website_url)}" target="_blank" rel="noopener">Website</a>`:''}</div>${items.map(t=>`<div class="divider"></div><b>${esc(t.title)}</b><p class="small">${esc(t.description||'')}</p>${t.external_url?`<p><a href="${esc(t.external_url)}" target="_blank" rel="noopener">Listen to music</a></p>`:''}${t.audio_path?`<audio controls preload="none" src="${esc(supabase.storage.from('artist-audio').getPublicUrl(t.audio_path).data.publicUrl)}"></audio>`:''}`).join('')}</article>`});$('artistList').innerHTML=cards.length?cards.join(''):'<div class="empty">No public artist profiles yet. Be one of the first to create yours.</div>'}
-$('artistSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#artistList .card').forEach(c=>c.classList.toggle('hidden',!c.textContent.toLowerCase().includes(q)))});
-async function loadArtistProfile(){const {data,error}=await supabase.from('user_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){msg(error.message,'artistProfileMessage');return}const p=data||{};$('artistName').value=p.display_name||'';$('artistLocation').value=p.artist_location||'';$('artistGenres').value=p.artist_genres||'';$('artistBio').value=p.bio||'';$('artistInstagram').value=p.instagram_url||'';$('artistYoutube').value=p.youtube_url||'';$('artistSpotify').value=p.spotify_url||'';$('artistWebsite').value=p.website_url||'';$('artistPublic').checked=!!p.is_public;await loadMyArtistTracks()}
-$('artistProfileForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;let avatar_path=null;const file=$('artistAvatar').files[0];if(file){const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-zA-Z0-9]/g,'');avatar_path=`${currentUser.id}/avatar_${Date.now()}.${ext}`;const {error:upErr}=await supabase.storage.from('artist-images').upload(avatar_path,file,{upsert:true,contentType:file.type||'image/jpeg'});if(upErr)return msg('Photo upload failed: '+upErr.message,'artistProfileMessage')}const row={user_id:currentUser.id,account_type:'artist',display_name:$('artistName').value.trim(),bio:$('artistBio').value.trim(),artist_location:$('artistLocation').value.trim(),artist_genres:$('artistGenres').value.trim(),instagram_url:$('artistInstagram').value.trim()||null,youtube_url:$('artistYoutube').value.trim()||null,spotify_url:$('artistSpotify').value.trim()||null,website_url:$('artistWebsite').value.trim()||null,is_public:$('artistPublic').checked};if(avatar_path)row.avatar_path=avatar_path;const {error}=await supabase.from('user_profiles').upsert(row,{onConflict:'user_id'});if(error)return msg('Profile save failed: '+error.message,'artistProfileMessage');msg('Artist profile saved.','artistProfileMessage');await loadArtists()});
-async function loadMyArtistTracks(){const {data,error}=await supabase.from('artist_portfolio').select('*').eq('artist_id',currentUser.id).order('created_at',{ascending:false});if(error){$('myArtistTracks').textContent=error.message;return}const cards=(data||[]).map(t=>`<div class="card"><b>${esc(t.title)}</b><p>${esc(t.description||'')}</p>${t.audio_path?`<audio controls preload="none" src="${esc(supabase.storage.from('artist-audio').getPublicUrl(t.audio_path).data.publicUrl)}"></audio>`:''}${t.external_url?`<p><a href="${esc(t.external_url)}" target="_blank" rel="noopener">Open music link</a></p>`:''}<button class="danger" onclick="deleteArtistTrack('${t.id}')">Remove</button></div>`);$('myArtistTracks').innerHTML=cards.length?cards.join(''):'<p class="muted">No music added yet.</p>'}
-$('artistTrackForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const file=$('artistTrackFile').files[0],url=$('artistTrackUrl').value.trim();if(!file&&!url)return alert('Choose an audio file or add a music link.');let audio_path=null;if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');audio_path=`${currentUser.id}/${Date.now()}_${safe}`;const {error}=await supabase.storage.from('artist-audio').upload(audio_path,file);if(error)return alert('Music upload failed: '+error.message)}const {error}=await supabase.from('artist_portfolio').insert({artist_id:currentUser.id,title:$('artistTrackTitle').value.trim(),description:$('artistTrackDescription').value.trim(),audio_path,external_url:url||null});if(error)return alert('Music save failed: '+error.message);$('artistTrackForm').reset();await loadMyArtistTracks();await loadArtists();alert('Music added to your artist profile.')});
-async function deleteArtistTrack(id){if(!confirm('Remove this music item?'))return;const {error}=await supabase.from('artist_portfolio').delete().eq('id',id).eq('artist_id',currentUser.id);if(error)return alert(error.message);await loadMyArtistTracks();await loadArtists()}
-$('signupForm').addEventListener('submit',async e=>{e.preventDefault();if(!requireClient())return;clearMsg();const email=$('signupEmail').value.trim(),password=$('signupPassword').value,role=$('signupRole').value,name=$('signupName').value.trim();const {data,error}=await supabase.auth.signUp({email,password});if(error)return msg(error.message);if(data.user&&data.session){try{await ensureProfile(data.user,role,name)}catch(err){return msg('Account created, but profile setup failed: '+err.message)}}msg(data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.');await refreshAuth()});
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!requireClient())return;clearMsg();const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)return msg(error.message);await refreshAuth();await loadStudios();await loadEngineers()});
-$('logoutBtn').addEventListener('click',async()=>{if(!supabase)return;await supabase.auth.signOut();currentUser=null;hideDashboards();await refreshAuth()});
-$('saveRoleBtn').addEventListener('click',async()=>{if(!currentUser)return;try{await ensureProfile(currentUser,$('accountRole').value,$('welcomeTitle').textContent.replace('Welcome, ',''));await refreshAuth();msg('Account type saved.')}catch(e){msg(e.message)}});
-$('engineerForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return msg('Log in first.');const row={user_id:currentUser.id,display_name:$('engName').value.trim(),location:$('engLocation').value.trim(),specialties:$('engSpecialties').value.trim(),bio:$('engBio').value.trim(),hourly_rate:$('engRate').value?Number($('engRate').value):null,status:'pending'};const {error}=await supabase.from('engineer_profiles').upsert(row,{onConflict:'user_id'});if(error)return alert('Application failed: '+error.message);await ensureProfile(currentUser,'engineer',$('engName').value.trim());alert('Engineer application submitted for approval.');await loadDashboards()});
-$('studioForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return alert('Log in first.');const row={owner_id:currentUser.id,studio_name:$('studioName').value.trim(),owner_name:$('ownerName').value.trim(),email:$('studioEmail').value.trim(),phone:$('studioPhone').value.trim(),city:$('studioCity').value.trim(),address:$('studioAddress').value.trim(),hourly_rate:Number($('studioRate').value),services:$('studioServices').value.trim(),equipment:$('studioEquipment').value.trim(),status:'pending'};const {data:existing,error:findErr}=await supabase.from('studios').select('id').eq('owner_id',currentUser.id).maybeSingle();if(findErr)return alert('Could not check your studio listing: '+findErr.message);const result=existing?await supabase.from('studios').update(row).eq('id',existing.id):await supabase.from('studios').insert(row);if(result.error)return alert('Studio application failed: '+result.error.message);await ensureProfile(currentUser,'studio_owner',$('ownerName').value.trim());alert('Studio submitted for admin approval.');await loadDashboards()});
-$('bookingForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return alert('Log in before booking.');const studio=studioCache.find(s=>s.id===$('bookingStudio').value);if(!studio)return alert('Choose a studio first.');const row={studio_id:studio.id,studio_owner_id:studio.owner_id,artist_id:currentUser.id,booking_date:$('bookingDate').value,start_time:$('bookingTime').value,duration_hours:Number($('bookingDuration').value),service:$('bookingService').value,notes:$('bookingNotes').value.trim(),status:'pending'};const {data,error}=await supabase.from('bookings').insert(row).select('id').single();if(error)return alert('Booking request failed: '+error.message);lastBookingId=data.id;$('bookingUploadArea').classList.remove('hidden');alert('Booking request sent. You can now attach beats or stems below.');await loadDashboards()});
-$('uploadBookingFiles').addEventListener('click',async()=>{if(!currentUser||!lastBookingId)return alert('Create a booking first.');const files=[...$('bookingFiles').files];if(!files.length)return alert('Choose at least one file.');const output=[];for(const file of files){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${currentUser.id}/${lastBookingId}/${Date.now()}_${safe}`;const {error:upErr}=await supabase.storage.from('booking-uploads').upload(path,file,{upsert:false});if(upErr){output.push(file.name+': '+upErr.message);continue}const {error:rowErr}=await supabase.from('booking_files').insert({booking_id:lastBookingId,artist_id:currentUser.id,file_name:file.name,storage_path:path,file_type:file.type||'application/octet-stream'});output.push(rowErr?file.name+': metadata error '+rowErr.message:file.name+': uploaded')}msg(output.join(' | '),'bookingFileMessage')});
-async function loadDashboards(){if(!currentUser)return;hideDashboards();if(currentRole==='artist'){$('artistDashboard').classList.remove('hidden');await loadArtistProfile();await loadArtistBookings()}if(currentRole==='engineer'){$('engineerDashboard').classList.remove('hidden');await loadEngineerDashboard()}if(currentRole==='studio_owner'){$('ownerDashboard').classList.remove('hidden');await loadOwnerDashboard()}const {data:admin}=await supabase.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(admin){$('adminDashboard').classList.remove('hidden');await loadAdminDashboard()}}
-async function loadArtistBookings(){const {data,error}=await supabase.from('bookings').select('id,studio_id,booking_date,start_time,duration_hours,service,status,notes,studios(studio_name)').eq('artist_id',currentUser.id).order('created_at',{ascending:false});$('artistBookings').innerHTML=error?esc(error.message):(data?.length?data.map(b=>`<div class="card"><b>${esc(b.studios?.studio_name||'Studio')}</b><p>${esc(b.booking_date)} at ${esc(b.start_time)} · ${esc(b.duration_hours)} hour(s)</p><p>${esc(b.service)} · ${statusTag(b.status)}</p></div>`).join(''):'<p class="muted">No booking requests yet.</p>')}
-async function loadEngineerDashboard(){const {data,error}=await supabase.from('engineer_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();$('engineerStatus').innerHTML=error?esc(error.message):data?`Application: ${statusTag(data.status)} — ${esc(data.display_name)}`:'No application submitted yet.';await loadMyPortfolio()}
-async function loadMyPortfolio(){const {data,error}=await supabase.from('engineer_portfolio').select('*').eq('engineer_id',currentUser.id).order('created_at',{ascending:false});const cards=[];for(const t of data||[]){let audio='';if(t.audio_path){const {data:signed}=await supabase.storage.from('engineer-audio').createSignedUrl(t.audio_path,3600);if(signed)audio=`<audio controls preload="none" src="${esc(signed.signedUrl)}"></audio>`}cards.push(`<div class="card"><b>${esc(t.title)}</b><p>${esc(t.description||'')}</p>${audio}${t.external_url?`<a href="${esc(t.external_url)}" target="_blank" rel="noopener">Open sample link</a>`:''}<button class="danger" onclick="deletePortfolio('${t.id}')">Remove</button></div>`)}$('myPortfolio').innerHTML=error?esc(error.message):(cards.length?cards.join(''):'<p class="muted">No portfolio samples added yet.</p>')}
-$('portfolioForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const file=$('trackFile').files[0],url=$('trackUrl').value.trim();if(!file&&!url)return alert('Choose an audio file or add a link.');let audio_path=null;if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');audio_path=`${currentUser.id}/${Date.now()}_${safe}`;const {error}=await supabase.storage.from('engineer-audio').upload(audio_path,file);if(error)return alert('Audio upload failed: '+error.message)}const {error}=await supabase.from('engineer_portfolio').insert({engineer_id:currentUser.id,title:$('trackTitle').value.trim(),description:$('trackDescription').value.trim(),audio_path,external_url:url||null});if(error)return alert('Portfolio save failed: '+error.message);$('portfolioForm').reset();await loadMyPortfolio();alert('Portfolio sample added.')});
-async function deletePortfolio(id){if(!confirm('Remove this portfolio item?'))return;const {error}=await supabase.from('engineer_portfolio').delete().eq('id',id).eq('engineer_id',currentUser.id);if(error)return alert(error.message);await loadMyPortfolio()}
-async function loadOwnerDashboard(){const {data:studios,error}=await supabase.from('studios').select('id,studio_name,city,status').eq('owner_id',currentUser.id);$('myStudios').innerHTML=error?esc(error.message):(studios?.length?studios.map(s=>`<p><b>${esc(s.studio_name)}</b> · ${esc(s.city)} · ${statusTag(s.status)}</p>`).join(''):'No studio listing yet. Submit one above.');const {data:bookings, error:be}=await supabase.from('bookings').select('id,booking_date,start_time,duration_hours,service,notes,status,artist_id,studios(studio_name)').eq('studio_owner_id',currentUser.id).order('created_at',{ascending:false});$('ownerBookings').innerHTML=be?esc(be.message):(bookings?.length?bookings.map(b=>`<div class="card"><b>${esc(b.studios?.studio_name||'Your studio')}</b><p>${esc(b.booking_date)} · ${esc(b.start_time)} · ${esc(b.duration_hours)} hour(s)</p><p>${esc(b.service)} · ${statusTag(b.status)}</p><p>${esc(b.notes||'No notes')}</p>${b.status==='pending'?`<div class="actions"><button onclick="updateBooking('${b.id}','approved')">Accept</button><button class="danger" onclick="updateBooking('${b.id}','rejected')">Reject</button></div>`:''}<div id="files-${b.id}"></div><button class="secondary" onclick="showBookingFiles('${b.id}')">View attached files</button></div>`).join(''):'<p class="muted">No booking requests yet.</p>')}
-async function updateBooking(id,status){const {error}=await supabase.from('bookings').update({status}).eq('id',id).eq('studio_owner_id',currentUser.id);if(error)return alert(error.message);await loadOwnerDashboard()}
-async function showBookingFiles(id){const target=$('files-'+id);const {data,error}=await supabase.from('booking_files').select('file_name,storage_path').eq('booking_id',id);if(error){target.textContent=error.message;return}if(!data?.length){target.textContent='No files attached.';return}const lines=[];for(const f of data){const {data:signed,error:se}=await supabase.storage.from('booking-uploads').createSignedUrl(f.storage_path,300);lines.push(se?esc(f.file_name)+' — '+esc(se.message):`<a href="${esc(signed.signedUrl)}" target="_blank" rel="noopener">${esc(f.file_name)} (open)</a>`)}target.innerHTML=lines.join('<br>')}
-async function loadAdminDashboard(){const {data:s,error:se}=await supabase.from('studios').select('id,studio_name,owner_name,city,status').eq('status','pending');$('adminStudios').innerHTML=se?esc(se.message):(s?.length?s.map(x=>`<div class="card"><b>${esc(x.studio_name)}</b><p>${esc(x.owner_name)} · ${esc(x.city)}</p><div class="actions"><button onclick="reviewStudio('${x.id}','approved')">Approve</button><button class="danger" onclick="reviewStudio('${x.id}','rejected')">Reject</button></div></div>`).join(''):'No pending studio applications.');const {data:e,error:ee}=await supabase.from('engineer_profiles').select('user_id,display_name,location,specialties').eq('status','pending');$('adminEngineers').innerHTML=ee?esc(ee.message):(e?.length?e.map(x=>`<div class="card"><b>${esc(x.display_name)}</b><p>${esc(x.location)} · ${esc(x.specialties)}</p><div class="actions"><button onclick="reviewEngineer('${x.user_id}','approved')">Approve</button><button class="danger" onclick="reviewEngineer('${x.user_id}','rejected')">Reject</button></div></div>`).join(''):'No pending engineer applications.')}
-async function reviewStudio(id,status){const {error}=await supabase.from('studios').update({status}).eq('id',id);if(error)return alert(error.message);await loadAdminDashboard();await loadStudios()}
-async function reviewEngineer(id,status){const {error}=await supabase.from('engineer_profiles').update({status}).eq('user_id',id);if(error)return alert(error.message);await loadAdminDashboard();await loadEngineers()}
-async function init(){if(!supabase){$('studioList').innerHTML='<div class="empty">Connect Supabase in the two configuration lines inside this file to activate the platform.</div>';$('engineerList').innerHTML='<div class="empty">Connect Supabase to load engineer profiles.</div>';$('artistList').innerHTML='<div class="empty">Connect Supabase to load artist profiles.</div>';await refreshAuth();return}await loadStudios();await loadEngineers();await loadArtists();await refreshAuth();supabase.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0))}
-init();
+(() => {
+  const SUPABASE_URL = "https://asbmcrfextmoruytvwvp.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const $ = id => document.getElementById(id);
+
+  let user = null;
+  let profile = null;
+  let isAdmin = false;
+  let authMode = "login";
+  let activeConversation = null;
+  let activePartner = null;
+  let peopleCache = [];
+
+  const roles = {
+    artist: "Artist",
+    producer: "Producer",
+    engineer: "Engineer",
+    studio_owner: "Studio owner",
+    podcaster: "Podcaster",
+    content_creator: "Content creator"
+  };
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+
+  const initials = s =>
+    (s || "U").trim().split(/\s+/).slice(0,2)
+      .map(x => x[0]).join("").toUpperCase();
+
+  function note(msg, kind = "") {
+    $("message").textContent = msg;
+    $("message").className =
+      "notice " + (kind === "bad" ? "bad" : kind === "good" ? "good" : "");
+    $("message").classList.remove("hidden");
+  }
+
+  function clearNote() {
+    $("message").classList.add("hidden");
+  }
+
+  function fail(e) {
+    console.error(e);
+    note(e?.message || "Something went wrong. Check your connection and try again.", "bad");
+  }
+
+  function showAuth() {
+    $("authView").classList.remove("hidden");
+    $("appView").classList.add("hidden");
+    $("signout").classList.add("hidden");
+    $("who").textContent = "";
+  }
+
+  function showApp() {
+    $("authView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("signout").classList.remove("hidden");
+    $("who").textContent = profile?.display_name || user.email;
+    $("adminNav").classList.toggle("hidden", !isAdmin);
+  }
+
+  function go(page) {
+    document.querySelectorAll(".page").forEach(x => x.classList.add("hidden"));
+    $("page-" + page).classList.remove("hidden");
+
+    document.querySelectorAll("#nav button").forEach(x =>
+      x.classList.toggle("active", x.dataset.page === page)
+    );
+
+    if (page === "feed") loadFeed();
+    if (page === "discover") loadPeople();
+    if (page === "services") loadServices();
+    if (page === "messages") loadConversations();
+    if (page === "booking") loadBookings();
+
+    if (page === "profile") {
+      fillProfile();
+      loadPortfolio();
+    }
+
+    if (page === "admin" && isAdmin) loadAdmin();
+  }
+
+  async function getProfile() {
+    const {data, error} = await db
+      .from("user_profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error("Your profile record is missing. Run the supplied SQL setup in Supabase, then sign out and back in.");
+    }
+
+    profile = data;
+
+    const {data: a, error: ae} = await db
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (ae) throw ae;
+    isAdmin = !!a;
+  }
+
+  async function start() {
+    const {data: {session}} = await db.auth.getSession();
+
+    if (session) {
+      user = session.user;
+      try {
+        await getProfile();
+        showApp();
+        go("feed");
+      } catch (e) {
+        fail(e);
+      }
+    } else {
+      showAuth();
+    }
+  }
+
+  $("loginTab").onclick = () => setAuthMode("login");
+  $("signupTab").onclick = () => setAuthMode("signup");
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    $("nameWrap").classList.toggle("hidden", mode !== "signup");
+    $("roleWrap").classList.toggle("hidden", mode !== "signup");
+    $("authSubmit").textContent = mode === "signup" ? "Create account" : "Sign in";
+    $("loginTab").className = mode === "login" ? "" : "secondary";
+    $("signupTab").className = mode === "signup" ? "" : "secondary";
+  }
+
+  $("authForm").onsubmit = async e => {
+    e.preventDefault();
+    clearNote();
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (authMode === "signup") {
+      const {data, error} = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: $("displayName").value.trim(),
+            role: $("role").value
+          }
+        }
+      });
+
+      if (error) return fail(error);
+
+      if (data.session) {
+        user = data.user;
+        await getProfile();
+        showApp();
+        go("feed");
+      } else {
+        note("Account created. Check your email to confirm, then sign in.", "good");
+      }
+    } else {
+      const {data, error} = await db.auth.signInWithPassword({email, password});
+
+      if (error) return fail(error);
+
+      user = data.user;
+      await getProfile();
+      showApp();
+      go("feed");
+    }
+  };
+
+  $("resetPassword").onclick = async () => {
+    const email = $("email").value.trim();
+
+    if (!email) return note("Enter your email address first.", "bad");
+
+    const {error} = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: location.href
+    });
+
+    if (error) fail(error);
+    else note("Password reset email sent if that account exists.", "good");
+  };
+
+  $("signout").onclick = async () => {
+    await db.auth.signOut();
+    user = null;
+    profile = null;
+    showAuth();
+  };
+
+  $("nav").onclick = e => {
+    const b = e.target.closest("button[data-page]");
+    if (!b) return;
+    if (b.dataset.page === "admin" && !isAdmin) return;
+    go(b.dataset.page);
+  };
+
+  async function loadFeed() {
+    const {data, error} = await db.from("posts")
+      .select("id,author_id,body,media_path,media_type,created_at,user_profiles(display_name,role)")
+      .order("created_at", {ascending:false})
+      .limit(40);
+
+    if (error) return fail(error);
+
+    const ids = (data || []).map(p => p.id);
+    let likes = [];
+    let comments = [];
+
+    if (ids.length) {
+      const [l, c] = await Promise.all([
+        db.from("post_likes").select("post_id,user_id").in("post_id", ids),
+        db.from("post_comments")
+          .select("id,post_id,user_id,body,created_at,user_profiles(display_name)")
+          .in("post_id", ids).order("created_at")
+      ]);
+
+      if (l.error) return fail(l.error);
+      if (c.error) return fail(c.error);
+
+      likes = l.data || [];
+      comments = c.data || [];
+    }
+
+    $("feedList").innerHTML = (data || []).map(p => {
+      const author = p.user_profiles?.display_name || "Member";
+      const pl = likes.filter(x => x.post_id === p.id);
+      const pc = comments.filter(x => x.post_id === p.id);
+
+      let media = "";
+
+      if (p.media_path) {
+        media = `<div class="small muted">Loading media…</div>
+          <div data-media="${esc(p.media_path)}" data-type="${esc(p.media_type || "")}"></div>`;
+      }
+
+      return `<article class="card">
+        <div class="person">
+          <div class="avatar">${esc(initials(author))}</div>
+          <div>
+            <strong>${esc(author)}</strong>
+            <span class="small muted">${esc(roles[p.user_profiles?.role] || "Member")} · ${new Date(p.created_at).toLocaleString()}</span>
+          </div>
+        </div>
+        <p class="post">${esc(p.body)}</p>
+        ${media}
+        <div class="actions">
+          <button class="secondary" data-like="${p.id}">
+            ${pl.some(x => x.user_id === user.id) ? "♥" : "♡"} ${pl.length}
+          </button>
+          <button class="secondary" data-comment-toggle="${p.id}">Comment (${pc.length})</button>
+        </div>
+        <div id="comments-${p.id}" class="hidden">
+          ${pc.map(c => `<div class="comment"><strong>${esc(c.user_profiles?.display_name || "Member")}</strong><div>${esc(c.body)}</div></div>`).join("")}
+          <form data-comment="${p.id}" class="row" style="margin-top:10px">
+            <input required maxlength="1000" placeholder="Write a comment…">
+            <button>Post</button>
+          </form>
+        </div>
+      </article>`;
+    }).join("") || '<div class="card empty">No posts yet. Be the first to publish.</div>';
+
+    document.querySelectorAll("[data-media]").forEach(async el => {
+      const {data, error} = await db.storage
+        .from("post-media")
+        .createSignedUrl(el.dataset.media, 3600);
+
+      if (error) return;
+
+      const type = el.dataset.type || "";
+
+      if (type.startsWith("image/")) {
+        el.innerHTML = `<img class="postmedia" src="${data.signedUrl}" alt="Post media">`;
+      } else if (type.startsWith("audio/")) {
+        el.innerHTML = `<audio controls class="postmedia" src="${data.signedUrl}"></audio>`;
+      } else if (type.startsWith("video/")) {
+        el.innerHTML = `<video controls class="postmedia" src="${data.signedUrl}"></video>`;
+      }
+    });
+  }
+
+  $("postForm").onsubmit = async e => {
+    e.preventDefault();
+
+    const body = $("postText").value.trim();
+    const file = $("postFile").files[0];
+
+    if (!body && !file) return note("Write something or attach a file.", "bad");
+
+    let media_path = null;
+    let media_type = null;
+
+    if (file) {
+      if (file.size > 50 * 1024 * 1024) {
+        return note("Please keep uploads under 50 MB.", "bad");
+      }
+
+      media_path = `${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+      media_type = file.type;
+
+      const {error} = await db.storage.from("post-media").upload(media_path, file);
+
+      if (error) return fail(error);
+    }
+
+    const {error} = await db.from("posts").insert({
+      author_id: user.id,
+      body,
+      media_path,
+      media_type
+    });
+
+    if (error) return fail(error);
+
+    $("postText").value = "";
+    $("postFile").value = "";
+    note("Your post is live.", "good");
+    loadFeed();
+  };
+
+  $("feedList").onclick = async e => {
+    const like = e.target.closest("[data-like]");
+    const toggle = e.target.closest("[data-comment-toggle]");
+
+    if (like) {
+      const post_id = like.dataset.like;
+
+      const {data: existing, error: checkError} = await db
+        .from("post_likes")
+        .select("post_id")
+        .eq("post_id", post_id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (checkError) return fail(checkError);
+
+      if (existing) {
+        const {error} = await db.from("post_likes")
+          .delete().eq("post_id", post_id).eq("user_id", user.id);
+        if (error) return fail(error);
+      } else {
+        const {error} = await db.from("post_likes")
+          .insert({post_id, user_id:user.id});
+        if (error) return fail(error);
+      }
+
+      return loadFeed();
+    }
+
+    if (toggle) {
+      $("comments-" + toggle.dataset.commentToggle).classList.toggle("hidden");
+    }
+  };
+
+  $("feedList").onsubmit = async e => {
+    const form = e.target.closest("form[data-comment]");
+    if (!form) return;
+
+    e.preventDefault();
+
+    const post_id = form.dataset.comment;
+    const body = form.querySelector("input").value.trim();
+
+    if (!body) return;
+
+    const {error} = await db.from("post_comments").insert({
+      post_id,
+      user_id:user.id,
+      body
+    });
+
+    if (error) return fail(error);
+
+    loadFeed();
+  };
+
+  async function loadPeople() {
+    const {data, error} = await db.from("user_profiles")
+      .select("id,display_name,role,location,genres,specialties,bio")
+      .neq("id", user.id)
+      .order("display_name")
+      .limit(100);
+
+    if (error) return fail(error);
+
+    peopleCache = data || [];
+    renderPeople();
+  }
+
+  function renderPeople() {
+    const q = $("peopleSearch").value.toLowerCase().trim();
+
+    const rows = peopleCache.filter(p =>
+      [p.display_name,p.role,p.location,p.genres,p.specialties,p.bio]
+        .join(" ").toLowerCase().includes(q)
+    );
+
+    $("peopleList").innerHTML = rows.map(p => `
+      <div class="card">
+        <div class="person">
+          <div class="avatar">${esc(initials(p.display_name))}</div>
+          <div>
+            <strong>${esc(p.display_name || "Member")}</strong>
+            <span class="small muted">${esc(roles[p.role] || "Member")} · ${esc(p.location || "Location not listed")}</span>
+          </div>
+        </div>
+        <p>${esc(p.bio || "No bio added yet.")}</p>
+        <div class="small muted">${esc(p.genres || "")} ${esc(p.specialties || "")}</div>
+        <div class="actions">
+          <button data-message="${p.id}" data-name="${esc(p.display_name || "Member")}">Message</button>
+        </div>
+      </div>
+    `).join("") || '<div class="card empty">No members match your search.</div>';
+  }
+
+  $("peopleSearch").oninput = renderPeople;
+
+  $("peopleList").onclick = async e => {
+    const b = e.target.closest("[data-message]");
+    if (!b) return;
+
+    await openConversation(b.dataset.message, b.dataset.name);
+    go("messages");
+  };
+
+  async function openConversation(otherId, name) {
+    const {data: mine, error} = await db.from("conversation_members")
+      .select("conversation_id")
+      .eq("user_id", user.id);
+
+    if (error) return fail(error);
+
+    let found = null;
+
+    for (const item of mine || []) {
+      const {data: other} = await db.from("conversation_members")
+        .select("conversation_id")
+        .eq("conversation_id", item.conversation_id)
+        .eq("user_id", otherId)
+        .maybeSingle();
+
+      if (other) {
+        found = {id:item.conversation_id};
+        break;
+      }
+    }
+
+    if (!found) {
+      const {data:c, error:ce} = await db.from("conversations")
+        .insert({created_by:user.id})
+        .select("id")
+        .single();
+
+      if (ce) return fail(ce);
+
+      const ins = await db.from("conversation_members").insert([
+        {conversation_id:c.id,user_id:user.id},
+        {conversation_id:c.id,user_id:otherId}
+      ]);
+
+      if (ins.error) return fail(ins.error);
+
+      found = c;
+    }
+
+    activeConversation = found.id;
+    activePartner = name;
+    $("chatTitle").textContent = name;
+    $("messageText").disabled = false;
+    $("sendMessage").disabled = false;
+
+    await loadChat();
+  }
+
+  async function loadConversations() {
+    const {data,error} = await db.from("conversation_members")
+      .select("conversation_id,conversations(id,updated_at)")
+      .eq("user_id",user.id);
+
+    if (error) return fail(error);
+
+    const rows = [];
+
+    for (const c of data || []) {
+      const {data:m} = await db.from("conversation_members")
+        .select("user_id,user_profiles(display_name)")
+        .eq("conversation_id",c.conversation_id)
+        .neq("user_id",user.id)
+        .maybeSingle();
+
+      if (m) rows.push({
+        id:c.conversation_id,
+        name:m.user_profiles?.display_name || "Member",
+        updated:c.conversations?.updated_at
+      });
+    }
+
+    $("conversationList").innerHTML = rows.map(r => `
+      <button class="secondary" data-open-chat="${r.id}"
+        data-chat-name="${esc(r.name)}" style="margin:4px">
+        ${esc(r.name)}
+      </button>
+    `).join("") || '<span class="muted small">No conversations yet.</span>';
+  }
+
+  $("conversationList").onclick = async e => {
+    const b = e.target.closest("[data-open-chat]");
+    if (!b) return;
+
+    activeConversation = b.dataset.openChat;
+    activePartner = b.dataset.chatName;
+    $("chatTitle").textContent = activePartner;
+    $("messageText").disabled = false;
+    $("sendMessage").disabled = false;
+
+    loadChat();
+  };
+
+  async function loadChat() {
+    if (!activeConversation) return;
+
+    const {data,error} = await db.from("messages")
+      .select("id,sender_id,body,created_at")
+      .eq("conversation_id",activeConversation)
+      .order("created_at")
+      .limit(100);
+
+    if (error) return fail(error);
+
+    $("chatMessages").innerHTML = (data || []).map(m => `
+      <div class="comment" style="margin:8px 0">
+        <strong>${m.sender_id === user.id ? "You" : esc(activePartner)}</strong>
+        <div>${esc(m.body)}</div>
+        <span class="small muted">${new Date(m.created_at).toLocaleString()}</span>
+      </div>
+    `).join("") || '<div class="empty">No messages yet. Say hello.</div>';
+  }
+
+  $("messageForm").onsubmit = async e => {
+    e.preventDefault();
+
+    if (!activeConversation) return;
+
+    const body = $("messageText").value.trim();
+    if (!body) return;
+
+    const {error} = await db.from("messages").insert({
+      conversation_id:activeConversation,
+      sender_id:user.id,
+      body
+    });
+
+    if (error) return fail(error);
+
+    $("messageText").value = "";
+    loadChat();
+  };
+
+  async function loadServices() {
+    const {data,error} = await db.from("service_listings")
+      .select("id,owner_id,title,service_type,description,location,status,created_at,user_profiles(display_name,role)")
+      .eq("status","approved")
+      .order("created_at",{ascending:false});
+
+    if (error) return fail(error);
+
+    $("serviceList").innerHTML = (data || []).map(s => `
+      <div class="card">
+        <div class="between">
+          <h3>${esc(s.title)}</h3>
+          <span class="pill">${esc(s.service_type)}</span>
+        </div>
+        <p>${esc(s.description)}</p>
+        <div class="small muted">
+          ${esc(s.user_profiles?.display_name || "Member")} ·
+          ${esc(s.location || "Location not listed")}
+        </div>
+        <div class="actions">
+          <button data-service-message="${s.owner_id}"
+            data-service-name="${esc(s.user_profiles?.display_name || "Member")}">
+            Contact provider
+          </button>
+        </div>
+      </div>
+    `).join("") || '<div class="card empty">No approved listings yet. Be the first to submit a service.</div>';
+  }
+
+  $("serviceForm").onsubmit = async e => {
+    e.preventDefault();
+
+    const {error} = await db.from("service_listings").insert({
+      owner_id:user.id,
+      title:$("serviceTitle").value.trim(),
+      service_type:$("serviceType").value,
+      description:$("serviceDescription").value.trim(),
+      location:$("serviceLocation").value.trim(),
+      status:"pending"
+    });
+
+    if (error) return fail(error);
+
+    e.target.reset();
+    note("Listing submitted. It will appear after admin approval.", "good");
+  };
+
+  $("serviceList").onclick = async e => {
+    const b = e.target.closest("[data-service-message]");
+    if (!b) return;
+
+    await openConversation(b.dataset.serviceMessage,b.dataset.serviceName);
+    go("messages");
+  };
+
+  async function loadBookings() {
+    const {data,error} = await db.from("bookings")
+      .select("id,requester_id,provider_id,booking_at,service,notes,status,created_at,requester:user_profiles!bookings_requester_id_fkey(display_name),provider:user_profiles!bookings_provider_id_fkey(display_name)")
+      .or(`requester_id.eq.${user.id},provider_id.eq.${user.id}`)
+      .order("created_at",{ascending:false});
+
+    if (error) return fail(error);
+
+    $("bookingList").innerHTML = (data || []).map(b => `
+      <div class="card">
+        <div class="between">
+          <strong>${esc(b.service)}</strong>
+          <span class="pill">${esc(b.status)}</span>
+        </div>
+        <p>${esc(b.notes || "No details supplied.")}</p>
+        <div class="small muted">
+          ${b.requester_id === user.id
+            ? "To: " + esc(b.provider?.display_name || "Provider")
+            : "From: " + esc(b.requester?.display_name || "Member")}
+          · ${new Date(b.booking_at).toLocaleString()}
+        </div>
+        ${b.provider_id === user.id && b.status === "pending" ? `
+          <div class="actions">
+            <button data-booking="${b.id}" data-status="accepted">Accept</button>
+            <button class="secondary" data-booking="${b.id}" data-status="declined">Decline</button>
+          </div>
+        ` : ""}
+      </div>
+    `).join("") || '<div class="card empty">No booking requests yet.</div>';
+  }
+
+  $("bookingForm").onsubmit = async e => {
+    e.preventDefault();
+
+    const email = $("bookingProvider").value.trim().toLowerCase();
+
+    const {data:p,error:pe} = await db.from("user_profiles")
+      .select("id")
+      .eq("email",email)
+      .maybeSingle();
+
+    if (pe) return fail(pe);
+
+    if (!p) return note("No member found with that email. Ask the provider to create an account first.", "bad");
+    if (p.id === user.id) return note("You cannot book your own account.", "bad");
+
+    const {error} = await db.from("bookings").insert({
+      requester_id:user.id,
+      provider_id:p.id,
+      booking_at:new Date($("bookingDate").value).toISOString(),
+      service:$("bookingService").value.trim(),
+      notes:$("bookingNotes").value.trim()
+    });
+
+    if (error) return fail(error);
+
+    e.target.reset();
+    note("Booking request sent.", "good");
+    loadBookings();
+  };
+
+  $("bookingList").onclick = async e => {
+    const b = e.target.closest("[data-booking]");
+    if (!b) return;
+
+    const {error} = await db.from("bookings")
+      .update({status:b.dataset.status})
+      .eq("id",b.dataset.booking);
+
+    if (error) return fail(error);
+
+    loadBookings();
+  };
+
+  function fillProfile() {
+    if (!profile) return;
+
+    $("profileName").value = profile.display_name || "";
+    $("profileRole").value = profile.role || "artist";
+    $("profileLocation").value = profile.location || "";
+    $("profileGenres").value = profile.genres || "";
+    $("profileSpecialties").value = profile.specialties || "";
+    $("profileLink").value = profile.website || "";
+    $("profileBio").value = profile.bio || "";
+  }
+
+  $("profileForm").onsubmit = async e => {
+    e.preventDefault();
+
+    const patch = {
+      display_name:$("profileName").value.trim(),
+      role:$("profileRole").value,
+      location:$("profileLocation").value.trim(),
+      genres:$("profileGenres").value.trim(),
+      specialties:$("profileSpecialties").value.trim(),
+      website:$("profileLink").value.trim(),
+      bio:$("profileBio").value.trim(),
+      updated_at:new Date().toISOString()
+    };
+
+    const {error} = await db.from("user_profiles")
+      .update(patch)
+      .eq("id",user.id);
+
+    if (error) return fail(error);
+
+    profile = {...profile,...patch};
+    $("who").textContent = profile.display_name;
+    note("Profile saved.", "good");
+  };
+
+  async function loadPortfolio() {
+    const {data,error} = await db.from("portfolio_items")
+      .select("*")
+      .eq("owner_id",user.id)
+      .order("created_at",{ascending:false});
+
+    if (error) return fail(error);
+
+    $("portfolioList").innerHTML = (data || []).map(p => `
+      <div class="comment">
+        <strong>${esc(p.title)}</strong> · ${esc(p.kind)}
+        ${p.external_url ? `<a href="${esc(p.external_url)}" target="_blank" rel="noopener">Open link</a>` : ""}
+        ${p.storage_path ? `<button class="secondary" data-portfolio="${esc(p.storage_path)}" data-kind="${esc(p.kind)}">Play / view</button>` : ""}
+      </div>
+    `).join("") || '<p class="small muted">Your portfolio is empty.</p>';
+  }
+
+  $("portfolioForm").onsubmit = async e => {
+    e.preventDefault();
+
+    const kind = $("portfolioKind").value;
+    const file = $("portfolioFile").files[0];
+    let storage_path = null;
+    const external_url = $("portfolioUrl").value.trim();
+
+    if (kind === "link" && !external_url) return note("Add the external URL.", "bad");
+    if (kind !== "link" && !file) return note("Choose a file to upload.", "bad");
+
+    if (file) {
+      if (file.size > 50 * 1024 * 1024) return note("Please keep uploads under 50 MB.", "bad");
+
+      storage_path = `${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+
+      const {error} = await db.storage.from("portfolio-media").upload(storage_path,file);
+
+      if (error) return fail(error);
+    }
+
+    const {error} = await db.from("portfolio_items").insert({
+      owner_id:user.id,
+      title:$("portfolioTitle").value.trim(),
+      kind,
+      storage_path,
+      external_url
+    });
+
+    if (error) return fail(error);
+
+    e.target.reset();
+    loadPortfolio();
+    note("Portfolio item added.", "good");
+  };
+
+  $("portfolioList").onclick = async e => {
+    const b = e.target.closest("[data-portfolio]");
+    if (!b) return;
+
+    const {data,error} = await db.storage.from("portfolio-media")
+      .createSignedUrl(b.dataset.portfolio,3600);
+
+    if (error) return fail(error);
+
+    window.open(data.signedUrl,"_blank","noopener");
+  };
+
+  async function loadAdmin() {
+    if (!isAdmin) return;
+
+    const {data,error} = await db.from("service_listings")
+      .select("id,title,service_type,description,location,owner_id,user_profiles(display_name)")
+      .eq("status","pending")
+      .order("created_at");
+
+    if (error) return fail(error);
+
+    $("adminList").innerHTML = (data || []).map(s => `
+      <div class="card">
+        <strong>${esc(s.title)}</strong>
+        <p>${esc(s.description)}</p>
+        <div class="small muted">
+          ${esc(s.user_profiles?.display_name || "Member")} ·
+          ${esc(s.service_type)} · ${esc(s.location || "")}
+        </div>
+        <div class="actions">
+          <button data-approve="${s.id}" data-status="approved">Approve</button>
+          <button class="secondary" data-approve="${s.id}" data-status="rejected">Reject</button>
+        </div>
+      </div>
+    `).join("") || '<div class="empty">No pending listings.</div>';
+  }
+
+  $("adminList").onclick = async e => {
+    const b = e.target.closest("[data-approve]");
+    if (!b) return;
+
+    const {error} = await db.from("service_listings")
+      .update({status:b.dataset.status})
+      .eq("id",b.dataset.approve);
+
+    if (error) return fail(error);
+
+    loadAdmin();
+  };
+
+  db.auth.onAuthStateChange(async (_event, session) => {
+    if (!session) {
+      user = null;
+      profile = null;
+      isAdmin = false;
+      showAuth();
+    }
+  });
+
+  start().catch(fail);
+})();
 </script>
-</body></html>
+</body>
+</html>
