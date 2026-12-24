@@ -1035,6 +1035,71 @@ async function downloadBookingFile(bookingId,path) {
   } catch (error) { errorMessage(error); }
 }
 window.downloadBookingFile = downloadBookingFile;
+async function loadBookings() {
+  if (!currentUser) return;
+
+  const container = $("bookingList");
+  container.innerHTML = '<p class="muted">Loading bookings...</p>';
+
+  try {
+    const { data, error } = await db
+      .from("creator_bookings")
+      .select(`
+        id,
+        requester_id,
+        provider_id,
+        booking_at,
+        service,
+        notes,
+        status,
+        attachment_path,
+        created_at
+      `)
+      .or(
+        `requester_id.eq.${currentUser.id},provider_id.eq.${currentUser.id}`
+      )
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML =
+        '<p class="muted">No booking requests yet.</p>';
+      return;
+    }
+
+    container.innerHTML = data.map(b => {
+      const isRequester = b.requester_id === currentUser.id;
+
+      const attachment = b.attachment_path
+        ? `<button class="secondary"
+             onclick="downloadBookingFile('${b.id}','${esc(b.attachment_path)}')">
+             Open attachment
+           </button>`
+        : '<p class="small muted">No attachment</p>';
+
+      return `
+        <div class="card" style="margin-bottom:12px">
+          <h3>${esc(b.service)}</h3>
+          <p class="small">
+            ${isRequester ? "You requested this booking" : "Booking request received"}
+          </p>
+          <p>Date: ${esc(new Date(b.booking_at).toLocaleString())}</p>
+          <p>Status: ${esc(b.status)}</p>
+          <p>${esc(b.notes || "No additional notes")}</p>
+          ${attachment}
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error("Load bookings error:", error);
+    container.innerHTML =
+      `<p class="muted">${esc(error.message)}</p>`;
+  }
+}
+
+window.loadBookings = loadBookings;
 
 /* ----------------------- PORTFOLIO ------------------------ */
 
