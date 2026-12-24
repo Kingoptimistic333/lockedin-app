@@ -795,7 +795,7 @@
   };
 
   async function loadBookings() {
-    const {data,error} = await db.from("bookings")
+    const {data,error} = await db.from("creator_bookings")
       .select("id,requester_id,provider_id,booking_at,service,notes,status,created_at,requester:user_profiles!bookings_requester_id_fkey(display_name),provider:user_profiles!bookings_provider_id_fkey(display_name)")
       .or(`requester_id.eq.${user.id},provider_id.eq.${user.id}`)
       .order("created_at",{ascending:false});
@@ -840,7 +840,7 @@
     if (!p) return note("No member found with that email. Ask the provider to create an account first.", "bad");
     if (p.id === user.id) return note("You cannot book your own account.", "bad");
 
-    const {error} = await db.from("bookings").insert({
+    const {error} = await db.from("creator_bookings").insert({
       requester_id:user.id,
       provider_id:p.id,
       booking_at:new Date($("bookingDate").value).toISOString(),
@@ -859,7 +859,7 @@
     const b = e.target.closest("[data-booking]");
     if (!b) return;
 
-    const {error} = await db.from("bookings")
+    const {error} = await db.from("creator_bookings")
       .update({status:b.dataset.status})
       .eq("id",b.dataset.booking);
 
