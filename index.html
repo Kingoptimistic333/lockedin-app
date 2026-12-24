@@ -1,1024 +1,1179 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
-<title>#LOCKEDIN — Music Industry Network</title>
+<title>#LOCKEDIN | Music Starts Here</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#09090d;--panel:#12121a;--panel2:#191925;--line:#29293a;--text:#f5f4fa;--muted:#aaa8ba;--purple:#9b6cff;--pink:#ed5acb;--green:#72dfb2;--danger:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#25153d 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,var(--purple),var(--pink));color:white;font-weight:700}button.secondary{background:#252536;border:1px solid var(--line)}button.danger{background:#59252d}button:disabled{opacity:.5;cursor:not-allowed}input,textarea,select{width:100%;background:#0d0d14;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--purple)}textarea{min-height:90px;resize:vertical}a{color:#c4a6ff}.shell{max-width:1160px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0 20px}.brand{font-size:25px;font-weight:950;letter-spacing:1px}.brand span{color:var(--purple)}.tag{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.side,.card{background:rgba(18,18,26,.94);border:1px solid var(--line);border-radius:18px}.side{padding:12px;height:max-content;position:sticky;top:12px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);text-align:left;border:1px solid transparent}.nav button.active,.nav button:hover{background:#252039;color:white;border-color:#473366}.main{min-width:0}.card{padding:17px;margin-bottom:14px}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:grid;gap:10px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pill{display:inline-block;padding:4px 9px;border:1px solid #493b62;border-radius:99px;color:#d4c0ff;font-size:11px}.post{white-space:pre-wrap;overflow-wrap:anywhere}.postmedia{max-width:100%;max-height:440px;border-radius:13px;margin-top:10px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7148bd,#e45db9);display:grid;place-items:center;font-weight:900;flex:none}.person{display:flex;gap:10px;align-items:center}.person strong{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{padding:8px 11px;font-size:13px}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:12px;background:#211b31;border:1px solid #49366b;margin-bottom:14px}.good{color:var(--green)}.bad{color:var(--danger)}.empty{text-align:center;padding:28px;color:var(--muted)}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}.auth{max-width:520px;margin:7vh auto}.auth .card{padding:24px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.section-title{margin:5px 0 14px}.feedform{display:grid;gap:10px}.comment{border-left:2px solid #423454;padding:7px 10px;margin:7px 0 0 8px}.footer{color:#777486;text-align:center;padding:30px;font-size:12px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{text-align:center;padding:9px 5px;font-size:12px}.grid2{grid-template-columns:1fr}.shell{padding:12px}.brand{font-size:21px}}
+:root {
+  --bg:#09090d; --panel:#12121b; --panel2:#191925; --line:#29293a;
+  --text:#f4f2fa; --muted:#9b98ad; --purple:#9b5cff;
+  --purple2:#7137d8; --green:#42d6a0; --red:#ff647c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#0c0b12;position:sticky;top:0;z-index:10}
+.logo{font-weight:950;font-size:22px;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+.header-right{display:flex;gap:10px;align-items:center}
+main{max-width:1120px;margin:auto;padding:22px 16px 90px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:20px;margin-bottom:15px}
+h3{font-size:16px}
+.muted,.small{color:var(--muted)}
+.small{font-size:12px}
+input,textarea,select{width:100%;background:#0c0c13;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;margin:6px 0 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+textarea{min-height:90px;resize:vertical}
+button,.button{border:0;border-radius:9px;padding:11px 15px;background:var(--purple);color:white;font-weight:750}
+button:hover{filter:brightness(1.12)}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}
+button.danger{background:#682b3a}
+button.success{background:#17664e}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0;margin-bottom:18px}
+nav button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+nav button.active{background:var(--purple);color:white;border-color:var(--purple)}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#302344;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.person{display:flex;gap:12px;align-items:center}
+.post-media{max-width:100%;max-height:440px;border-radius:12px;display:block;margin:12px 0}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.post-actions button{background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.tag{display:inline-block;border:1px solid #49336a;color:#c8a8ff;padding:4px 8px;border-radius:20px;font-size:11px;margin:3px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card p{white-space:pre-wrap}
+.status{font-size:11px;color:#d4b6ff;background:#33234a;padding:4px 8px;border-radius:20px}
+#authScreen{max-width:440px;margin:8vh auto;padding:20px}
+#authScreen .panel{padding:24px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252333;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;display:none}
+#chatMessages{height:330px;overflow-y:auto;background:#0c0c13;padding:12px;border-radius:10px;margin:12px 0}
+.bubble{max-width:85%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#242235;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:#59349a}
+label{font-size:13px;color:var(--muted)}
+.checkline{display:flex;align-items:center;gap:9px;margin:8px 0 14px}
+.checkline input{width:auto;margin:0}
+@media(max-width:600px){header{padding:0 12px}.logo{font-size:19px}main{padding:14px 10px 80px}.panel{padding:14px}.row{gap:6px}}
 </style>
 </head>
+
 <body>
-<div class="shell">
-<header class="top">
-<div><div class="brand">#<span>LOCKEDIN</span></div><div class="tag">The network for music, podcasts & creators.</div></div>
-<div class="row"><span id="who" class="muted small"></span><button id="signout" class="secondary hidden">Sign out</button></div>
-</header>
-<div id="message" class="notice hidden" role="status"></div>
-
-<section id="authView" class="auth">
-<div class="card">
-<h2>Get connected.</h2>
-<p class="muted">Meet artists, producers, engineers, studios, podcasters and content creators.</p>
-<div class="tabs"><button id="loginTab">Sign in</button><button id="signupTab" class="secondary">Create account</button></div>
-<form id="authForm" class="stack">
-<div id="nameWrap" class="field hidden"><label>Display name</label><input id="displayName" autocomplete="name" placeholder="Your professional name"></div>
-<div id="roleWrap" class="field hidden"><label>Your industry role</label><select id="role"><option value="artist">Artist</option><option value="producer">Producer</option><option value="engineer">Recording / Mix Engineer</option><option value="studio_owner">Studio Owner</option><option value="podcaster">Podcaster</option><option value="content_creator">Content Creator</option></select></div>
-<div class="field"><label>Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-<div class="field"><label>Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
-<button id="authSubmit">Sign in</button>
-<button type="button" id="resetPassword" class="secondary">Send password reset email</button>
-</form>
-<p class="muted small">By joining, you confirm your account is for music, podcasting or creator-industry activity.</p>
-</div>
-</section>
-
-<div id="appView" class="layout hidden">
-<aside class="side">
-<nav class="nav" id="nav">
-<button data-page="feed" class="active">⌂ Feed</button>
-<button data-page="discover">◎ Discover</button>
-<button data-page="services">▦ Services</button>
-<button data-page="messages">✉ Messages</button>
-<button data-page="booking">◷ Bookings</button>
-<button data-page="profile">◉ My profile</button>
-<button data-page="admin" id="adminNav" class="hidden">⚙ Admin</button>
-</nav>
-<div class="card" style="padding:12px;margin:14px 0 0"><div class="small muted">#LOCKEDIN</div><strong>Build your circle.</strong><p class="small muted">Connect. Create. Collaborate.</p></div>
-</aside>
-<main class="main">
-<section id="page-feed" class="page">
-<h2 class="section-title">Community feed</h2>
-<div class="card">
-<form id="postForm" class="feedform">
-<textarea id="postText" maxlength="3000" placeholder="What are you creating, working on, or looking for?"></textarea>
-<div class="row"><input id="postFile" type="file" accept="image/*,audio/*,video/*" style="max-width:100%"><button>Publish post</button></div>
-<span class="small muted">Share updates, releases, studio moments, audio and video samples.</span>
-</form>
-</div>
-<div id="feedList"></div>
-</section>
-<section id="page-discover" class="page hidden">
-<h2 class="section-title">Discover people</h2>
-<div class="card"><input id="peopleSearch" placeholder="Search names, roles, genres or specialties..."></div>
-<div id="peopleList"></div>
-</section>
-<section id="page-services" class="page hidden">
-<h2 class="section-title">Services & opportunities</h2>
-<div class="card"><h3>List a service</h3><form id="serviceForm" class="stack">
-<input id="serviceTitle" required maxlength="100" placeholder="Example: Vocal recording, mixing, beat production">
-<select id="serviceType"><option value="studio">Studio</option><option value="production">Production / Beats</option><option value="engineering">Recording / Mixing / Mastering</option><option value="podcast">Podcast services</option><option value="content">Content creation</option><option value="other">Other music-industry service</option></select>
-<textarea id="serviceDescription" required maxlength="1500" placeholder="Describe your service, rates or how to contact you."></textarea>
-<input id="serviceLocation" placeholder="City / area (optional)">
-<button>Submit listing for approval</button>
-</form><p class="small muted">New listings stay pending until an administrator approves them.</p></div>
-<div id="serviceList"></div>
-</section>
-      <section id="page-messages" class="page hidden">
-        <h2 class="section-title">Messages</h2>
-        <div class="card">
-          <p class="muted small">Start a conversation from Discover using the Message button.</p>
-          <div id="conversationList"></div>
-        </div>
-        <div class="card">
-          <div class="between">
-            <h3 id="chatTitle">Select a conversation</h3>
-            <span id="chatHint" class="small muted"></span>
-          </div>
-          <div id="chatMessages" style="max-height:420px;overflow:auto;margin:12px 0"></div>
-          <form id="messageForm" class="row">
-            <input id="messageText" placeholder="Write a message..." maxlength="2000" disabled>
-            <button id="sendMessage" disabled>Send</button>
-          </form>
-        </div>
-      </section>
-
-      <section id="page-booking" class="page hidden">
-        <h2 class="section-title">Booking requests</h2>
-        <div class="card">
-          <h3>Request a session or creator service</h3>
-          <form id="bookingForm" class="stack">
-            <input id="bookingProvider" type="email" required placeholder="Provider's account email">
-            <input id="bookingDate" type="datetime-local" required>
-            <input id="bookingService" required placeholder="Service / session type">
-            <textarea id="bookingNotes" placeholder="Project details, duration, links or requirements"></textarea>
-            <input id="bookingFile" type="file" accept="audio/*,video/*,image/*,.zip">
-            <button>Send booking request</button>
-          </form>
-          <p class="small muted">The provider must have an account before you can send a request.</p>
-        </div>
-        <div id="bookingList"></div>
-      </section>
-
-      <section id="page-profile" class="page hidden">
-        <h2 class="section-title">My professional profile</h2>
-        <div class="card">
-          <form id="profileForm" class="stack">
-            <input id="profileName" required placeholder="Display name">
-            <select id="profileRole">
-              <option value="artist">Artist</option>
-              <option value="producer">Producer</option>
-              <option value="engineer">Recording / Mix Engineer</option>
-              <option value="studio_owner">Studio Owner</option>
-              <option value="podcaster">Podcaster</option>
-              <option value="content_creator">Content Creator</option>
-            </select>
-            <input id="profileLocation" placeholder="City / location">
-            <input id="profileGenres" placeholder="Genres, separated by commas">
-            <input id="profileSpecialties" placeholder="Specialties, separated by commas">
-            <input id="profileLink" type="url" placeholder="Website / portfolio link">
-            <textarea id="profileBio" maxlength="1200" placeholder="Tell the community about your work."></textarea>
-            <button>Save profile</button>
-          </form>
-        </div>
-        <div class="card">
-          <h3>Portfolio upload</h3>
-          <form id="portfolioForm" class="stack">
-            <input id="portfolioTitle" required placeholder="Track / project title">
-            <select id="portfolioKind">
-              <option value="audio">Audio</option>
-              <option value="video">Video</option>
-              <option value="image">Image</option>
-              <option value="link">External link</option>
-            </select>
-            <input id="portfolioUrl" type="url" placeholder="External URL (for link type)">
-            <input id="portfolioFile" type="file" accept="audio/*,video/*,image/*">
-            <button>Add portfolio item</button>
-          </form>
-          <div id="portfolioList"></div>
-        </div>
-      </section>
-
-      <section id="page-admin" class="page hidden">
-        <h2 class="section-title">Private admin control center</h2>
-        <div class="card">
-          <p class="muted">Approve or reject service listings. Admin access is controlled by the private admin_users table.</p>
-          <div id="adminList"></div>
-        </div>
-      </section>
-    </main>
+<header>
+  <div class="logo">#LOCKED<span>IN</span></div>
+  <div class="header-right">
+    <span id="headerName" class="small"></span>
+    <button id="logoutBtn" class="secondary hidden" onclick="logout()">Log out</button>
   </div>
+</header>
 
-  <div class="footer">#LOCKEDIN · Music industry, podcasting & creator community</div>
+<section id="authScreen">
+  <div class="panel">
+    <div class="logo" style="font-size:30px;margin-bottom:8px">#LOCKED<span>IN</span></div>
+    <p class="muted">Music starts here. Connect with the people who make it happen.</p>
+    <div id="authMessage" class="small"></div>
+
+    <div id="loginForm">
+      <h2>Welcome back</h2>
+      <label>Email</label>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="Your email">
+      <label>Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+      <button style="width:100%" onclick="login()">Log in</button>
+      <p class="small" style="margin-top:16px">New to #LOCKEDIN? <a href="#" onclick="showSignup();return false" style="color:#bd98ff">Create an account</a></p>
+    </div>
+
+    <div id="signupForm" class="hidden">
+      <h2>Create your account</h2>
+      <label>Display name</label>
+      <input id="signupName" placeholder="Your name or professional name">
+      <label>Email</label>
+      <input id="signupEmail" type="email" autocomplete="email" placeholder="Email address">
+      <label>Password</label>
+      <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <label>What best describes you?</label>
+      <select id="signupType">
+        <option value="artist">Artist</option>
+        <option value="producer">Producer</option>
+        <option value="engineer">Audio engineer</option>
+        <option value="studio_owner">Studio owner</option>
+        <option value="podcaster">Podcaster</option>
+        <option value="content_creator">Content creator</option>
+      </select>
+      <button style="width:100%" onclick="signup()">Create account</button>
+      <p class="small" style="margin-top:16px">Already registered? <a href="#" onclick="showLogin();return false" style="color:#bd98ff">Log in</a></p>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+<main>
+  <nav>
+    <button class="active" data-page="feed" onclick="showPage('feed',this)">Feed</button>
+    <button data-page="discover" onclick="showPage('discover',this)">Discover</button>
+    <button data-page="services" onclick="showPage('services',this)">Services</button>
+    <button data-page="messages" onclick="showPage('messages',this)">Messages</button>
+    <button data-page="bookings" onclick="showPage('bookings',this)">Bookings</button>
+    <button data-page="portfolio" onclick="showPage('portfolio',this)">Portfolio</button>
+    <button data-page="profile" onclick="showPage('profile',this)">My profile</button>
+    <button id="adminTab" class="hidden" data-page="admin" onclick="showPage('admin',this)">Admin</button>
+  </nav>
+
+  <section id="page-feed" class="page">
+    <div class="panel">
+      <h2>What's happening?</h2>
+      <textarea id="postBody" placeholder="Share music, updates, opportunities, or what's happening in your creative world..."></textarea>
+      <label>Add a photo, video, or audio file (optional)</label>
+      <input id="postFile" type="file" accept="image/*,video/*,audio/*">
+      <button onclick="createPost()">Publish post</button>
+    </div>
+    <div id="feedList"><p class="muted">Loading feed...</p></div>
+  </section>
+
+  <section id="page-discover" class="page hidden">
+    <div class="panel">
+      <h2>Discover the community</h2>
+      <input id="peopleSearch" placeholder="Search names, roles, genres, or specialties..." oninput="renderPeople()">
+      <div id="peopleList" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="page-services" class="page hidden">
+    <div class="panel">
+      <h2>List a service</h2>
+      <p class="small">Service listings are submitted for approval before appearing publicly.</p>
+      <label>Service title</label>
+      <input id="serviceTitle" placeholder="Example: Professional vocal recording">
+      <label>Service category</label>
+      <select id="serviceType">
+        <option value="Recording">Recording</option>
+        <option value="Mixing">Mixing</option>
+        <option value="Mastering">Mastering</option>
+        <option value="Beat production">Beat production</option>
+        <option value="Studio rental">Studio rental</option>
+        <option value="Podcast production">Podcast production</option>
+        <option value="Voice-over">Voice-over</option>
+        <option value="Content creation">Content creation</option>
+        <option value="Other">Other</option>
+      </select>
+      <label>Location</label>
+      <input id="serviceLocation" placeholder="City, State or Remote">
+      <label>Description</label>
+      <textarea id="serviceDescription" placeholder="Describe what you offer..."></textarea>
+      <button onclick="createService()">Submit service for approval</button>
+    </div>
+    <div class="panel">
+      <h2>Available services</h2>
+      <div id="serviceList" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="page-messages" class="page hidden">
+    <div class="panel">
+      <h2>Messages</h2>
+      <p class="small">Start a conversation from a member's Discover card.</p>
+      <div id="conversationList"></div>
+      <div id="chatArea" class="hidden">
+        <hr>
+        <div class="row">
+          <h3 id="chatTitle">Conversation</h3>
+          <button class="secondary" style="flex:0" onclick="closeChat()">Close</button>
+        </div>
+        <div id="chatMessages"></div>
+        <textarea id="messageInput" placeholder="Write a message..." rows="2"></textarea>
+        <button onclick="sendMessage()">Send message</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-bookings" class="page hidden">
+    <div class="panel">
+      <h2>Request a session or service</h2>
+      <label>Choose a professional</label>
+      <select id="bookingProvider"></select>
+      <label>Service requested</label>
+      <input id="bookingService" placeholder="Recording session, mixing, beat lease...">
+      <label>Requested date and time</label>
+      <input id="bookingDate" type="datetime-local">
+      <label>Notes</label>
+      <textarea id="bookingNotes" placeholder="Share the details of your request..."></textarea>
+      <label>Attach a beat, stems, or reference file (optional)</label>
+      <input id="bookingFile" type="file" accept="audio/*,video/*,.zip,.pdf">
+      <button onclick="createBooking()">Send booking request</button>
+    </div>
+    <div class="panel">
+      <h2>My booking requests</h2>
+      <div id="bookingList"></div>
+    </div>
+  </section>
+
+  <section id="page-portfolio" class="page hidden">
+    <div class="panel">
+      <h2>Professional portfolio</h2>
+      <label>Title</label>
+      <input id="portfolioTitle" placeholder="Track name or project title">
+      <label>Type</label>
+      <select id="portfolioKind">
+        <option value="audio">Audio sample</option>
+        <option value="video">Video sample</option>
+        <option value="image">Image</option>
+        <option value="link">External link</option>
+        <option value="project">Project</option>
+      </select>
+      <label>Upload a sample file (optional for external links)</label>
+      <input id="portfolioFile" type="file" accept="audio/*,video/*,image/*">
+      <label>Or add an external link</label>
+      <input id="portfolioUrl" type="url" placeholder="https://...">
+      <button onclick="addPortfolio()">Add to portfolio</button>
+    </div>
+    <div class="panel">
+      <h2>My work</h2>
+      <div id="portfolioList" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="page-profile" class="page hidden">
+    <div class="panel">
+      <h2>My professional profile</h2>
+      <label>Display name</label>
+      <input id="profileName">
+      <label>Professional role</label>
+      <select id="profileType">
+        <option value="artist">Artist</option>
+        <option value="producer">Producer</option>
+        <option value="engineer">Audio engineer</option>
+        <option value="studio_owner">Studio owner</option>
+        <option value="podcaster">Podcaster</option>
+        <option value="content_creator">Content creator</option>
+      </select>
+      <label>Location</label>
+      <input id="profileLocation" placeholder="City, State or Remote">
+      <label>Genres</label>
+      <input id="profileGenres" placeholder="R&B, Hip-hop, Pop...">
+      <label>Specialties</label>
+      <input id="profileSpecialties" placeholder="Mixing, mastering, vocals, video...">
+      <label>Bio</label>
+      <textarea id="profileBio" placeholder="Tell the community about yourself..."></textarea>
+      <label>Instagram URL</label>
+      <input id="profileInstagram" type="url" placeholder="https://instagram.com/...">
+      <label>YouTube URL</label>
+      <input id="profileYoutube" type="url" placeholder="https://youtube.com/...">
+      <label>Spotify URL</label>
+      <input id="profileSpotify" type="url" placeholder="https://open.spotify.com/...">
+      <label>Website</label>
+      <input id="profileWebsite" type="url" placeholder="https://...">
+      <label class="checkline"><input id="profilePublic" type="checkbox"> Make my profile visible in Discover</label>
+      <button onclick="saveProfile()">Save profile</button>
+    </div>
+  </section>
+
+  <section id="page-admin" class="page hidden">
+    <div class="panel">
+      <h2>Private admin control center</h2>
+      <p class="small">Only accounts added to the admin_users table can access this area.</p>
+      <h3>Pending service listings</h3>
+      <div id="adminServices"></div>
+    </div>
+  </section>
+</main>
 </div>
+
+<div id="toast"></div>
 
 <script>
 (() => {
-  const SUPABASE_URL = "https://asbmcrfextmoruytvwvp.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_OtM007EknyQmjIqCsVymVA_Fmhd5kE4";
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+"use strict";
 
-  const $ = id => document.getElementById(id);
+/* -------------------------------------------------------
+   SUPABASE CONFIGURATION
+   Replace these two placeholders with your own values.
+   Use your publishable key only. Never use a secret key.
+------------------------------------------------------- */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
-  let user = null;
-  let profile = null;
-  let isAdmin = false;
-  let authMode = "login";
-  let activeConversation = null;
-  let activePartner = null;
-  let peopleCache = [];
+if (!window.supabase) {
+  alert("The Supabase library did not load. Check your internet connection and refresh.");
+  return;
+}
+if (SUPABASE_URL.includes("YOUR_") || SUPABASE_KEY.includes("YOUR_")) {
+  document.getElementById("authMessage").textContent =
+    "Add your Supabase project URL and publishable key in the configuration section of this file.";
+}
 
-  const roles = {
-    artist: "Artist",
-    producer: "Producer",
-    engineer: "Engineer",
-    studio_owner: "Studio owner",
-    podcaster: "Podcaster",
-    content_creator: "Content creator"
-  };
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+let currentUser = null;
+let currentProfile = null;
+let isAdmin = false;
+let peopleCache = [];
+let activeConversation = null;
+let activePartner = null;
+let chatRefresh = null;
+let currentPage = "feed";
 
-  const initials = s =>
-    (s || "U").trim().split(/\s+/).slice(0,2)
-      .map(x => x[0]).join("").toUpperCase();
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[char]));
 
-  function note(msg, kind = "") {
-    $("message").textContent = msg;
-    $("message").className =
-      "notice " + (kind === "bad" ? "bad" : kind === "good" ? "good" : "");
-    $("message").classList.remove("hidden");
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.style.display = "none", 3500);
+}
+
+function errorMessage(error) {
+  console.error(error);
+  toast(error?.message || "Something went wrong. Please try again.");
+}
+
+function roleName(role) {
+  return ({
+    artist:"Artist", producer:"Producer", engineer:"Audio engineer",
+    studio_owner:"Studio owner", podcaster:"Podcaster",
+    content_creator:"Content creator"
+  })[role] || "Member";
+}
+
+function fileType(file) {
+  if (!file) return null;
+  if (file.type.startsWith("image/")) return "image";
+  if (file.type.startsWith("video/")) return "video";
+  if (file.type.startsWith("audio/")) return "audio";
+  return "file";
+}
+
+function safeExternalUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function fileSizeOkay(file, maxMB = 50) {
+  if (file.size > maxMB * 1024 * 1024) {
+    toast(`Please choose a file smaller than ${maxMB} MB.`);
+    return false;
+  }
+  return true;
+}
+
+async function uploadPublicFile(bucket, file, folder) {
+  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const path = `${currentUser.id}/${folder}/${Date.now()}_${cleanName}`;
+  const { error } = await db.storage.from(bucket).upload(path, file, {
+    cacheControl:"3600", upsert:false
+  });
+  if (error) throw error;
+  const { data } = db.storage.from(bucket).getPublicUrl(path);
+  return { path, url:data.publicUrl };
+}
+
+function showLogin() {
+  $("loginForm").classList.remove("hidden");
+  $("signupForm").classList.add("hidden");
+  $("authMessage").textContent = "";
+}
+
+function showSignup() {
+  $("loginForm").classList.add("hidden");
+  $("signupForm").classList.remove("hidden");
+  $("authMessage").textContent = "";
+}
+
+window.showLogin = showLogin;
+window.showSignup = showSignup;
+
+async function signup() {
+  const name = $("signupName").value.trim();
+  const email = $("signupEmail").value.trim();
+  const password = $("signupPassword").value;
+  const accountType = $("signupType").value;
+
+  if (!name || !email || password.length < 6) {
+    toast("Enter your name, a valid email, and a password of at least 6 characters.");
+    return;
   }
 
-  function clearNote() {
-    $("message").classList.add("hidden");
-  }
-
-  function fail(e) {
-    console.error(e);
-    note(e?.message || "Something went wrong. Check your connection and try again.", "bad");
-  }
-
-  function showAuth() {
-    $("authView").classList.remove("hidden");
-    $("appView").classList.add("hidden");
-    $("signout").classList.add("hidden");
-    $("who").textContent = "";
-  }
-
-  function showApp() {
-    $("authView").classList.add("hidden");
-    $("appView").classList.remove("hidden");
-    $("signout").classList.remove("hidden");
-    $("who").textContent = profile?.display_name || user.email;
-    $("adminNav").classList.toggle("hidden", !isAdmin);
-  }
-
-  function go(page) {
-    document.querySelectorAll(".page").forEach(x => x.classList.add("hidden"));
-    $("page-" + page).classList.remove("hidden");
-
-    document.querySelectorAll("#nav button").forEach(x =>
-      x.classList.toggle("active", x.dataset.page === page)
-    );
-
-    if (page === "feed") loadFeed();
-    if (page === "discover") loadPeople();
-    if (page === "services") loadServices();
-    if (page === "messages") loadConversations();
-    if (page === "booking") loadBookings();
-
-    if (page === "profile") {
-      fillProfile();
-      loadPortfolio();
-    }
-
-    if (page === "admin" && isAdmin) loadAdmin();
-  }
-
-  async function getProfile() {
-    const {data, error} = await db
-      .from("user_profiles")
-      .select("*")
-      .eq("id", user.id)
-      .maybeSingle();
-
+  try {
+    const { data, error } = await db.auth.signUp({
+      email, password,
+      options: { data: { display_name:name, account_type:accountType } }
+    });
     if (error) throw error;
 
-    if (!data) {
-      throw new Error("Your profile record is missing. Run the supplied SQL setup in Supabase, then sign out and back in.");
-    }
-
-    profile = data;
-
-    const {data: a, error: ae} = await db
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (ae) throw ae;
-    isAdmin = !!a;
-  }
-
-  async function start() {
-    const {data: {session}} = await db.auth.getSession();
-
-    if (session) {
-      user = session.user;
-      try {
-        await getProfile();
-        showApp();
-        go("feed");
-      } catch (e) {
-        fail(e);
-      }
+    if (data.session) {
+      await startApp(data.session.user);
     } else {
-      showAuth();
+      $("authMessage").textContent =
+        "Account created. Check your email to confirm your account, then log in.";
+      showLogin();
     }
+  } catch (error) { errorMessage(error); }
+}
+
+async function login() {
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await startApp(data.user);
+  } catch (error) { errorMessage(error); }
+}
+
+async function logout() {
+  try {
+    if (chatRefresh) clearInterval(chatRefresh);
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    currentUser = null;
+    currentProfile = null;
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("headerName").textContent = "";
+  } catch (error) { errorMessage(error); }
+}
+
+async function startApp(user) {
+  currentUser = user;
+  $("authScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+
+  await loadProfile();
+  await checkAdmin();
+  $("headerName").textContent = currentProfile?.display_name || user.email || "";
+
+  await Promise.all([
+    loadFeed(), loadPeople(), loadServices(), loadConversations(),
+    loadBookings(), loadPortfolio()
+  ]);
+  showPage("feed", document.querySelector('[data-page="feed"]'));
+}
+
+async function loadProfile() {
+  const { data, error } = await db
+    .from("user_profiles")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+  currentProfile = data;
+
+  if (!data) {
+    const { data:created, error:createError } = await db
+      .from("user_profiles")
+      .insert({
+        user_id:currentUser.id,
+        display_name:currentUser.email?.split("@")[0] || "Member",
+        account_type:"artist",
+        is_public:false
+      })
+      .select()
+      .single();
+    if (createError) throw createError;
+    currentProfile = created;
   }
 
-  $("loginTab").onclick = () => setAuthMode("login");
-  $("signupTab").onclick = () => setAuthMode("signup");
+  fillProfile();
+}
 
-  function setAuthMode(mode) {
-    authMode = mode;
-    $("nameWrap").classList.toggle("hidden", mode !== "signup");
-    $("roleWrap").classList.toggle("hidden", mode !== "signup");
-    $("authSubmit").textContent = mode === "signup" ? "Create account" : "Sign in";
-    $("loginTab").className = mode === "login" ? "" : "secondary";
-    $("signupTab").className = mode === "signup" ? "" : "secondary";
-  }
+function fillProfile() {
+  const p = currentProfile || {};
+  $("profileName").value = p.display_name || "";
+  $("profileType").value = p.account_type || "artist";
+  $("profileLocation").value = p.artist_location || "";
+  $("profileGenres").value = p.artist_genres || "";
+  $("profileSpecialties").value = p.specialties || "";
+  $("profileBio").value = p.bio || "";
+  $("profileInstagram").value = p.instagram_url || "";
+  $("profileYoutube").value = p.youtube_url || "";
+  $("profileSpotify").value = p.spotify_url || "";
+  $("profileWebsite").value = p.website_url || "";
+  $("profilePublic").checked = !!p.is_public;
+}
 
-  $("authForm").onsubmit = async e => {
-    e.preventDefault();
-    clearNote();
-
-    const email = $("email").value.trim();
-    const password = $("password").value;
-
-    if (authMode === "signup") {
-      const {data, error} = await db.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            display_name: $("displayName").value.trim(),
-            role: $("role").value
-          }
-        }
-      });
-
-      if (error) return fail(error);
-
-      if (data.session) {
-        user = data.user;
-        await getProfile();
-        showApp();
-        go("feed");
-      } else {
-        note("Account created. Check your email to confirm, then sign in.", "good");
-      }
-    } else {
-      const {data, error} = await db.auth.signInWithPassword({email, password});
-
-      if (error) return fail(error);
-
-      user = data.user;
-      await getProfile();
-      showApp();
-      go("feed");
-    }
+async function saveProfile() {
+  const patch = {
+    display_name:$("profileName").value.trim(),
+    account_type:$("profileType").value,
+    artist_location:$("profileLocation").value.trim(),
+    artist_genres:$("profileGenres").value.trim(),
+    specialties:$("profileSpecialties").value.trim(),
+    bio:$("profileBio").value.trim(),
+    instagram_url:safeExternalUrl($("profileInstagram").value.trim()) || null,
+    youtube_url:safeExternalUrl($("profileYoutube").value.trim()) || null,
+    spotify_url:safeExternalUrl($("profileSpotify").value.trim()) || null,
+    website_url:safeExternalUrl($("profileWebsite").value.trim()) || null,
+    is_public:$("profilePublic").checked,
+    updated_at:new Date().toISOString()
   };
 
-  $("resetPassword").onclick = async () => {
-    const email = $("email").value.trim();
+  try {
+    const { data, error } = await db.from("user_profiles")
+      .update(patch).eq("user_id", currentUser.id).select().single();
+    if (error) throw error;
+    currentProfile = data;
+    $("headerName").textContent = data.display_name || "";
+    await loadPeople();
+    toast("Profile saved.");
+  } catch (error) { errorMessage(error); }
+}
 
-    if (!email) return note("Enter your email address first.", "bad");
+async function checkAdmin() {
+  const { data, error } = await db.from("admin_users")
+    .select("user_id").eq("user_id", currentUser.id).maybeSingle();
+  if (error) {
+    console.warn("Admin lookup:", error.message);
+    isAdmin = false;
+  } else {
+    isAdmin = !!data;
+  }
+  $("adminTab").classList.toggle("hidden", !isAdmin);
+}
 
-    const {error} = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: location.href
+function showPage(page, button) {
+  currentPage = page;
+  document.querySelectorAll(".page").forEach(el => el.classList.add("hidden"));
+  $("page-" + page)?.classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(el => el.classList.remove("active"));
+  if (button) button.classList.add("active");
+
+  if (page === "feed") loadFeed();
+  if (page === "discover") loadPeople();
+  if (page === "services") loadServices();
+  if (page === "messages") loadConversations();
+  if (page === "bookings") loadBookings();
+  if (page === "portfolio") loadPortfolio();
+  if (page === "admin" && isAdmin) loadAdmin();
+}
+window.showPage = showPage;
+
+/* ------------------------- FEED ------------------------- */
+
+async function createPost() {
+  const body = $("postBody").value.trim();
+  const file = $("postFile").files[0];
+  if (!body && !file) return toast("Write something or attach a file.");
+  if (file && !fileSizeOkay(file, 50)) return;
+
+  try {
+    let mediaPath = null;
+    let mediaType = null;
+    if (file) {
+      const uploaded = await uploadPublicFile("post-media", file, "posts");
+      mediaPath = uploaded.path;
+      mediaType = fileType(file);
+    }
+
+    const { error } = await db.from("posts").insert({
+      author_id:currentUser.id, body, media_path:mediaPath, media_type:mediaType
     });
+    if (error) throw error;
 
-    if (error) fail(error);
-    else note("Password reset email sent if that account exists.", "good");
-  };
+    $("postBody").value = "";
+    $("postFile").value = "";
+    toast("Your post is live.");
+    await loadFeed();
+  } catch (error) { errorMessage(error); }
+}
+window.createPost = createPost;
 
-  $("signout").onclick = async () => {
-    await db.auth.signOut();
-    user = null;
-    profile = null;
-    showAuth();
-  };
+async function loadFeed() {
+  if (!currentUser) return;
+  const container = $("feedList");
+  container.innerHTML = '<p class="muted">Loading posts...</p>';
 
-  $("nav").onclick = e => {
-    const b = e.target.closest("button[data-page]");
-    if (!b) return;
-    if (b.dataset.page === "admin" && !isAdmin) return;
-    go(b.dataset.page);
-  };
+  try {
+    const { data:posts, error } = await db.from("posts")
+      .select("id,author_id,body,media_path,media_type,created_at,user_profiles!posts_author_profile_fkey(display_name,account_type)")
+      .order("created_at", { ascending:false }).limit(50);
+    if (error) throw error;
 
-  async function loadFeed() {
-    const {data, error} = await db.from("posts")
-      .select("id,author_id,body,media_path,media_type,created_at,user_profiles(display_name,role)")
-      .order("created_at", {ascending:false})
-      .limit(40);
-
-    if (error) return fail(error);
-
-    const ids = (data || []).map(p => p.id);
-    let likes = [];
-    let comments = [];
-
-    if (ids.length) {
-      const [l, c] = await Promise.all([
-        db.from("post_likes").select("post_id,user_id").in("post_id", ids),
-        db.from("post_comments")
-          .select("id,post_id,user_id,body,created_at,user_profiles(display_name)")
-          .in("post_id", ids).order("created_at")
-      ]);
-
-      if (l.error) return fail(l.error);
-      if (c.error) return fail(c.error);
-
-      likes = l.data || [];
-      comments = c.data || [];
+    if (!posts?.length) {
+      container.innerHTML = '<div class="panel muted">No posts yet. Be the first to share something with the community.</div>';
+      return;
     }
 
-    $("feedList").innerHTML = (data || []).map(p => {
-      const author = p.user_profiles?.display_name || "Member";
-      const pl = likes.filter(x => x.post_id === p.id);
-      const pc = comments.filter(x => x.post_id === p.id);
+    const postIds = posts.map(p => p.id);
+    const [{ data:likes, error:likesError }, { data:comments, error:commentsError }] =
+      await Promise.all([
+        db.from("post_likes").select("post_id,user_id").in("post_id",postIds),
+        db.from("post_comments")
+          .select("id,post_id,user_id,body,created_at,user_profiles!post_comments_user_profile_fkey(display_name)")
+          .in("post_id",postIds).order("created_at")
+      ]);
+    if (likesError) throw likesError;
+    if (commentsError) throw commentsError;
 
+    container.innerHTML = posts.map(post => {
+      const profile = post.user_profiles || {};
+      const postLikes = (likes || []).filter(l => l.post_id === post.id);
+      const liked = postLikes.some(l => l.user_id === currentUser.id);
+      const postComments = (comments || []).filter(c => c.post_id === post.id);
       let media = "";
 
-      if (p.media_path) {
-        media = `<div class="small muted">Loading media…</div>
-          <div data-media="${esc(p.media_path)}" data-type="${esc(p.media_type || "")}"></div>`;
+      if (post.media_path) {
+        const { data } = db.storage.from("post-media").getPublicUrl(post.media_path);
+        const url = data.publicUrl;
+        if (post.media_type === "image") media = `<img class="post-media" src="${esc(url)}" alt="Post media">`;
+        if (post.media_type === "video") media = `<video class="post-media" controls src="${esc(url)}"></video>`;
+        if (post.media_type === "audio") media = `<audio class="post-media" controls src="${esc(url)}"></audio>`;
+        if (post.media_type === "file") media = `<a href="${esc(url)}" target="_blank" rel="noopener">Open attachment</a>`;
       }
 
-      return `<article class="card">
+      return `<article class="panel">
         <div class="person">
-          <div class="avatar">${esc(initials(author))}</div>
-          <div>
-            <strong>${esc(author)}</strong>
-            <span class="small muted">${esc(roles[p.user_profiles?.role] || "Member")} · ${new Date(p.created_at).toLocaleString()}</span>
-          </div>
+          <div class="avatar">${esc((profile.display_name || "M").slice(0,1).toUpperCase())}</div>
+          <div><strong>${esc(profile.display_name || "Member")}</strong><div class="small">${esc(roleName(profile.account_type))} · ${esc(new Date(post.created_at).toLocaleString())}</div></div>
         </div>
-        <p class="post">${esc(p.body)}</p>
+        ${post.body ? `<p style="white-space:pre-wrap;margin-top:14px">${esc(post.body)}</p>` : ""}
         ${media}
-        <div class="actions">
-          <button class="secondary" data-like="${p.id}">
-            ${pl.some(x => x.user_id === user.id) ? "♥" : "♡"} ${pl.length}
-          </button>
-          <button class="secondary" data-comment-toggle="${p.id}">Comment (${pc.length})</button>
+        <div class="post-actions">
+          <button onclick="toggleLike('${post.id}',${liked})">${liked ? "♥ Liked" : "♡ Like"} (${postLikes.length})</button>
+          <button onclick="toggleComments('${post.id}')">Comments (${postComments.length})</button>
+          ${post.author_id === currentUser.id ? `<button onclick="deletePost('${post.id}')">Delete</button>` : ""}
         </div>
-        <div id="comments-${p.id}" class="hidden">
-          ${pc.map(c => `<div class="comment"><strong>${esc(c.user_profiles?.display_name || "Member")}</strong><div>${esc(c.body)}</div></div>`).join("")}
-          <form data-comment="${p.id}" class="row" style="margin-top:10px">
-            <input required maxlength="1000" placeholder="Write a comment…">
-            <button>Post</button>
-          </form>
+        <div id="comments-${post.id}" class="hidden">
+          <div style="margin-top:12px">${postComments.map(c => `<div class="card" style="margin:6px 0"><strong>${esc(c.user_profiles?.display_name || "Member")}</strong><p style="margin:5px 0">${esc(c.body)}</p></div>`).join("")}</div>
+          <textarea id="commentText-${post.id}" rows="2" placeholder="Write a comment..."></textarea>
+          <button onclick="addComment('${post.id}')">Comment</button>
         </div>
       </article>`;
-    }).join("") || '<div class="card empty">No posts yet. Be the first to publish.</div>';
-
-    document.querySelectorAll("[data-media]").forEach(async el => {
-      const {data, error} = await db.storage
-        .from("post-media")
-        .createSignedUrl(el.dataset.media, 3600);
-
-      if (error) return;
-
-      const type = el.dataset.type || "";
-
-      if (type.startsWith("image/")) {
-        el.innerHTML = `<img class="postmedia" src="${data.signedUrl}" alt="Post media">`;
-      } else if (type.startsWith("audio/")) {
-        el.innerHTML = `<audio controls class="postmedia" src="${data.signedUrl}"></audio>`;
-      } else if (type.startsWith("video/")) {
-        el.innerHTML = `<video controls class="postmedia" src="${data.signedUrl}"></video>`;
-      }
-    });
+    }).join("");
+  } catch (error) {
+    container.innerHTML = `<div class="panel">Could not load the feed: ${esc(error.message)}</div>`;
   }
+}
 
-  $("postForm").onsubmit = async e => {
-    e.preventDefault();
+async function toggleLike(postId, liked) {
+  try {
+    const result = liked
+      ? await db.from("post_likes").delete().eq("post_id",postId).eq("user_id",currentUser.id)
+      : await db.from("post_likes").insert({post_id:postId,user_id:currentUser.id});
+    if (result.error) throw result.error;
+    await loadFeed();
+  } catch (error) { errorMessage(error); }
+}
+window.toggleLike = toggleLike;
 
-    const body = $("postText").value.trim();
-    const file = $("postFile").files[0];
+function toggleComments(postId) {
+  $("comments-" + postId)?.classList.toggle("hidden");
+}
+window.toggleComments = toggleComments;
 
-    if (!body && !file) return note("Write something or attach a file.", "bad");
-
-    let media_path = null;
-    let media_type = null;
-
-    if (file) {
-      if (file.size > 50 * 1024 * 1024) {
-        return note("Please keep uploads under 50 MB.", "bad");
-      }
-
-      media_path = `${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-      media_type = file.type;
-
-      const {error} = await db.storage.from("post-media").upload(media_path, file);
-
-      if (error) return fail(error);
-    }
-
-    const {error} = await db.from("posts").insert({
-      author_id: user.id,
-      body,
-      media_path,
-      media_type
+async function addComment(postId) {
+  const body = $("commentText-" + postId).value.trim();
+  if (!body) return;
+  try {
+    const { error } = await db.from("post_comments").insert({
+      post_id:postId,user_id:currentUser.id,body
     });
+    if (error) throw error;
+    await loadFeed();
+    $("comments-" + postId)?.classList.remove("hidden");
+  } catch (error) { errorMessage(error); }
+}
+window.addComment = addComment;
 
-    if (error) return fail(error);
+async function deletePost(postId) {
+  if (!confirm("Delete this post?")) return;
+  try {
+    const { error } = await db.from("posts").delete()
+      .eq("id",postId).eq("author_id",currentUser.id);
+    if (error) throw error;
+    await loadFeed();
+  } catch (error) { errorMessage(error); }
+}
+window.deletePost = deletePost;
 
-    $("postText").value = "";
-    $("postFile").value = "";
-    note("Your post is live.", "good");
-    loadFeed();
-  };
+/* ----------------------- DISCOVER ------------------------ */
 
-  $("feedList").onclick = async e => {
-    const like = e.target.closest("[data-like]");
-    const toggle = e.target.closest("[data-comment-toggle]");
+async function loadPeople() {
+  if (!currentUser) return;
+  const { data, error } = await db.from("user_profiles")
+    .select("user_id,display_name,account_type,artist_location,artist_genres,specialties,bio,website_url,instagram_url,youtube_url,spotify_url,is_public")
+    .eq("is_public",true)
+    .neq("user_id",currentUser.id)
+    .order("display_name")
+    .limit(100);
 
-    if (like) {
-      const post_id = like.dataset.like;
-
-      const {data: existing, error: checkError} = await db
-        .from("post_likes")
-        .select("post_id")
-        .eq("post_id", post_id)
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (checkError) return fail(checkError);
-
-      if (existing) {
-        const {error} = await db.from("post_likes")
-          .delete().eq("post_id", post_id).eq("user_id", user.id);
-        if (error) return fail(error);
-      } else {
-        const {error} = await db.from("post_likes")
-          .insert({post_id, user_id:user.id});
-        if (error) return fail(error);
-      }
-
-      return loadFeed();
-    }
-
-    if (toggle) {
-      $("comments-" + toggle.dataset.commentToggle).classList.toggle("hidden");
-    }
-  };
-
-  $("feedList").onsubmit = async e => {
-    const form = e.target.closest("form[data-comment]");
-    if (!form) return;
-
-    e.preventDefault();
-
-    const post_id = form.dataset.comment;
-    const body = form.querySelector("input").value.trim();
-
-    if (!body) return;
-
-    const {error} = await db.from("post_comments").insert({
-      post_id,
-      user_id:user.id,
-      body
-    });
-
-    if (error) return fail(error);
-
-    loadFeed();
-  };
-
-  async function loadPeople() {
-    const {data, error} = await db.from("user_profiles")
-      .select("id,display_name,role,location,genres,specialties,bio")
-      .neq("id", user.id)
-      .order("display_name")
-      .limit(100);
-
-    if (error) return fail(error);
-
-    peopleCache = data || [];
-    renderPeople();
+  if (error) {
+    $("peopleList").innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+    return;
   }
+  peopleCache = data || [];
+  renderPeople();
+  populateBookingProviders();
+}
 
-  function renderPeople() {
-    const q = $("peopleSearch").value.toLowerCase().trim();
+function renderPeople() {
+  const search = ($("peopleSearch").value || "").toLowerCase();
+  const filtered = peopleCache.filter(p =>
+    [p.display_name,p.account_type,p.artist_location,p.artist_genres,p.specialties,p.bio]
+      .some(v => String(v || "").toLowerCase().includes(search))
+  );
 
-    const rows = peopleCache.filter(p =>
-      [p.display_name,p.role,p.location,p.genres,p.specialties,p.bio]
-        .join(" ").toLowerCase().includes(q)
-    );
-
-    $("peopleList").innerHTML = rows.map(p => `
-      <div class="card">
-        <div class="person">
-          <div class="avatar">${esc(initials(p.display_name))}</div>
-          <div>
-            <strong>${esc(p.display_name || "Member")}</strong>
-            <span class="small muted">${esc(roles[p.role] || "Member")} · ${esc(p.location || "Location not listed")}</span>
-          </div>
-        </div>
-        <p>${esc(p.bio || "No bio added yet.")}</p>
-        <div class="small muted">${esc(p.genres || "")} ${esc(p.specialties || "")}</div>
-        <div class="actions">
-          <button data-message="${p.id}" data-name="${esc(p.display_name || "Member")}">Message</button>
-        </div>
+  $("peopleList").innerHTML = filtered.length ? filtered.map(p => `
+    <div class="card">
+      <div class="person">
+        <div class="avatar">${esc((p.display_name || "M").slice(0,1).toUpperCase())}</div>
+        <div><strong>${esc(p.display_name || "Member")}</strong><div class="small">${esc(roleName(p.account_type))}</div></div>
       </div>
-    `).join("") || '<div class="card empty">No members match your search.</div>';
-  }
-
-  $("peopleSearch").oninput = renderPeople;
-
-  $("peopleList").onclick = async e => {
-    const b = e.target.closest("[data-message]");
-    if (!b) return;
-
-    await openConversation(b.dataset.message, b.dataset.name);
-    go("messages");
-  };
-
-  async function openConversation(otherId, name) {
-    const {data: mine, error} = await db.from("conversation_members")
-      .select("conversation_id")
-      .eq("user_id", user.id);
-
-    if (error) return fail(error);
-
-    let found = null;
-
-    for (const item of mine || []) {
-      const {data: other} = await db.from("conversation_members")
-        .select("conversation_id")
-        .eq("conversation_id", item.conversation_id)
-        .eq("user_id", otherId)
-        .maybeSingle();
-
-      if (other) {
-        found = {id:item.conversation_id};
-        break;
-      }
-    }
-
-    if (!found) {
-      const {data:c, error:ce} = await db.from("conversations")
-        .insert({created_by:user.id})
-        .select("id")
-        .single();
-
-      if (ce) return fail(ce);
-
-      const ins = await db.from("conversation_members").insert([
-        {conversation_id:c.id,user_id:user.id},
-        {conversation_id:c.id,user_id:otherId}
-      ]);
-
-      if (ins.error) return fail(ins.error);
-
-      found = c;
-    }
-
-    activeConversation = found.id;
-    activePartner = name;
-    $("chatTitle").textContent = name;
-    $("messageText").disabled = false;
-    $("sendMessage").disabled = false;
-
-    await loadChat();
-  }
-
-  async function loadConversations() {
-    const {data,error} = await db.from("conversation_members")
-      .select("conversation_id,conversations(id,updated_at)")
-      .eq("user_id",user.id);
-
-    if (error) return fail(error);
-
-    const rows = [];
-
-    for (const c of data || []) {
-      const {data:m} = await db.from("conversation_members")
-        .select("user_id,user_profiles(display_name)")
-        .eq("conversation_id",c.conversation_id)
-        .neq("user_id",user.id)
-        .maybeSingle();
-
-      if (m) rows.push({
-        id:c.conversation_id,
-        name:m.user_profiles?.display_name || "Member",
-        updated:c.conversations?.updated_at
-      });
-    }
-
-    $("conversationList").innerHTML = rows.map(r => `
-      <button class="secondary" data-open-chat="${r.id}"
-        data-chat-name="${esc(r.name)}" style="margin:4px">
-        ${esc(r.name)}
-      </button>
-    `).join("") || '<span class="muted small">No conversations yet.</span>';
-  }
-
-  $("conversationList").onclick = async e => {
-    const b = e.target.closest("[data-open-chat]");
-    if (!b) return;
-
-    activeConversation = b.dataset.openChat;
-    activePartner = b.dataset.chatName;
-    $("chatTitle").textContent = activePartner;
-    $("messageText").disabled = false;
-    $("sendMessage").disabled = false;
-
-    loadChat();
-  };
-
-  async function loadChat() {
-    if (!activeConversation) return;
-
-    const {data,error} = await db.from("messages")
-      .select("id,sender_id,body,created_at")
-      .eq("conversation_id",activeConversation)
-      .order("created_at")
-      .limit(100);
-
-    if (error) return fail(error);
-
-    $("chatMessages").innerHTML = (data || []).map(m => `
-      <div class="comment" style="margin:8px 0">
-        <strong>${m.sender_id === user.id ? "You" : esc(activePartner)}</strong>
-        <div>${esc(m.body)}</div>
-        <span class="small muted">${new Date(m.created_at).toLocaleString()}</span>
+      ${p.artist_location ? `<p class="small" style="margin:12px 0 5px">📍 ${esc(p.artist_location)}</p>` : ""}
+      ${p.artist_genres ? `<span class="tag">${esc(p.artist_genres)}</span>` : ""}
+      ${p.specialties ? `<span class="tag">${esc(p.specialties)}</span>` : ""}
+      <p class="small" style="margin-top:10px">${esc(p.bio || "")}</p>
+      <div class="row">
+        <button onclick="startConversation('${p.user_id}')">Message</button>
+        <button class="secondary" onclick="chooseBookingProvider('${p.user_id}')">Request booking</button>
       </div>
-    `).join("") || '<div class="empty">No messages yet. Say hello.</div>';
-  }
+      ${p.website_url ? `<p class="small"><a target="_blank" rel="noopener" href="${esc(p.website_url)}">Website</a></p>` : ""}
+    </div>
+  `).join("") : '<p class="muted">No public members match that search. Members must make their profiles visible in Discover.</p>';
+}
+window.renderPeople = renderPeople;
 
-  $("messageForm").onsubmit = async e => {
-    e.preventDefault();
+function populateBookingProviders() {
+  const select = $("bookingProvider");
+  const oldValue = select.value;
+  select.innerHTML = '<option value="">Choose a professional...</option>' +
+    peopleCache.map(p => `<option value="${p.user_id}">${esc(p.display_name || "Member")} — ${esc(roleName(p.account_type))}</option>`).join("");
+  if (oldValue) select.value = oldValue;
+}
 
-    if (!activeConversation) return;
+function chooseBookingProvider(id) {
+  showPage("bookings", document.querySelector('[data-page="bookings"]'));
+  $("bookingProvider").value = id;
+}
+window.chooseBookingProvider = chooseBookingProvider;
 
-    const body = $("messageText").value.trim();
-    if (!body) return;
+/* ----------------------- SERVICES ------------------------- */
 
-    const {error} = await db.from("messages").insert({
-      conversation_id:activeConversation,
-      sender_id:user.id,
-      body
+async function createService() {
+  const title = $("serviceTitle").value.trim();
+  const serviceType = $("serviceType").value;
+  const description = $("serviceDescription").value.trim();
+  const location = $("serviceLocation").value.trim();
+
+  if (!title || !description) return toast("Add a title and description.");
+  try {
+    const { error } = await db.from("service_listings").insert({
+      owner_id:currentUser.id,title,service_type:serviceType,
+      description,location,status:"pending"
     });
+    if (error) throw error;
+    $("serviceTitle").value = "";
+    $("serviceDescription").value = "";
+    $("serviceLocation").value = "";
+    toast("Submitted. Your listing is pending approval.");
+    await loadServices();
+  } catch (error) { errorMessage(error); }
+}
+window.createService = createService;
 
-    if (error) return fail(error);
+async function loadServices() {
+  if (!currentUser) return;
+  const { data, error } = await db.from("service_listings")
+    .select("id,owner_id,title,service_type,description,location,status,created_at,user_profiles!service_listings_owner_profile_fkey(display_name,account_type)")
+    .eq("status","approved")
+    .order("created_at",{ascending:false}).limit(100);
 
-    $("messageText").value = "";
-    loadChat();
-  };
-
-  async function loadServices() {
-    const {data,error} = await db.from("service_listings")
-      .select("id,owner_id,title,service_type,description,location,status,created_at,user_profiles(display_name,role)")
-      .eq("status","approved")
-      .order("created_at",{ascending:false});
-
-    if (error) return fail(error);
-
-    $("serviceList").innerHTML = (data || []).map(s => `
-      <div class="card">
-        <div class="between">
-          <h3>${esc(s.title)}</h3>
-          <span class="pill">${esc(s.service_type)}</span>
-        </div>
-        <p>${esc(s.description)}</p>
-        <div class="small muted">
-          ${esc(s.user_profiles?.display_name || "Member")} ·
-          ${esc(s.location || "Location not listed")}
-        </div>
-        <div class="actions">
-          <button data-service-message="${s.owner_id}"
-            data-service-name="${esc(s.user_profiles?.display_name || "Member")}">
-            Contact provider
-          </button>
-        </div>
-      </div>
-    `).join("") || '<div class="card empty">No approved listings yet. Be the first to submit a service.</div>';
+  if (error) {
+    $("serviceList").innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+    return;
   }
 
-  $("serviceForm").onsubmit = async e => {
-    e.preventDefault();
+  $("serviceList").innerHTML = data?.length ? data.map(s => `
+    <div class="card">
+      <span class="tag">${esc(s.service_type)}</span>
+      <h3 style="margin-top:10px">${esc(s.title)}</h3>
+      <p>${esc(s.description)}</p>
+      <p class="small">${esc(s.location || "Location not listed")}</p>
+      <p class="small">Offered by ${esc(s.user_profiles?.display_name || "Member")}</p>
+      <button onclick="startConversation('${s.owner_id}')">Contact provider</button>
+    </div>
+  `).join("") : '<p class="muted">No approved services are listed yet.</p>';
+}
 
-    const {error} = await db.from("service_listings").insert({
-      owner_id:user.id,
-      title:$("serviceTitle").value.trim(),
-      service_type:$("serviceType").value,
-      description:$("serviceDescription").value.trim(),
-      location:$("serviceLocation").value.trim(),
-      status:"pending"
+/* ----------------------- MESSAGING ------------------------ */
+
+async function startConversation(otherId) {
+  if (!otherId || otherId === currentUser.id) return;
+  try {
+    const { data, error } = await db.rpc("lockedin_start_conversation", {
+      target_user:otherId
     });
+    if (error) throw error;
 
-    if (error) return fail(error);
-
-    e.target.reset();
-    note("Listing submitted. It will appear after admin approval.", "good");
-  };
-
-  $("serviceList").onclick = async e => {
-    const b = e.target.closest("[data-service-message]");
-    if (!b) return;
-
-    await openConversation(b.dataset.serviceMessage,b.dataset.serviceName);
-    go("messages");
-  };
-
-  async function loadBookings() {
-    const {data,error} = await db.from("creator_bookings")
-      .select("id,requester_id,provider_id,booking_at,service,notes,status,created_at,requester:user_profiles!bookings_requester_id_fkey(display_name),provider:user_profiles!bookings_provider_id_fkey(display_name)")
-      .or(`requester_id.eq.${user.id},provider_id.eq.${user.id}`)
-      .order("created_at",{ascending:false});
-
-    if (error) return fail(error);
-
-    $("bookingList").innerHTML = (data || []).map(b => `
-      <div class="card">
-        <div class="between">
-          <strong>${esc(b.service)}</strong>
-          <span class="pill">${esc(b.status)}</span>
-        </div>
-        <p>${esc(b.notes || "No details supplied.")}</p>
-        <div class="small muted">
-          ${b.requester_id === user.id
-            ? "To: " + esc(b.provider?.display_name || "Provider")
-            : "From: " + esc(b.requester?.display_name || "Member")}
-          · ${new Date(b.booking_at).toLocaleString()}
-        </div>
-        ${b.provider_id === user.id && b.status === "pending" ? `
-          <div class="actions">
-            <button data-booking="${b.id}" data-status="accepted">Accept</button>
-            <button class="secondary" data-booking="${b.id}" data-status="declined">Decline</button>
-          </div>
-        ` : ""}
-      </div>
-    `).join("") || '<div class="card empty">No booking requests yet.</div>';
-  }
-
-  $("bookingForm").onsubmit = async e => {
-    e.preventDefault();
-
-    const email = $("bookingProvider").value.trim().toLowerCase();
-
-    const {data:p,error:pe} = await db.from("user_profiles")
-      .select("id")
-      .eq("email",email)
-      .maybeSingle();
-
-    if (pe) return fail(pe);
-
-    if (!p) return note("No member found with that email. Ask the provider to create an account first.", "bad");
-    if (p.id === user.id) return note("You cannot book your own account.", "bad");
-
-    const {error} = await db.from("creator_bookings").insert({
-      requester_id:user.id,
-      provider_id:p.id,
-      booking_at:new Date($("bookingDate").value).toISOString(),
-      service:$("bookingService").value.trim(),
-      notes:$("bookingNotes").value.trim()
-    });
-
-    if (error) return fail(error);
-
-    e.target.reset();
-    note("Booking request sent.", "good");
-    loadBookings();
-  };
-
-  $("bookingList").onclick = async e => {
-    const b = e.target.closest("[data-booking]");
-    if (!b) return;
-
-    const {error} = await db.from("creator_bookings")
-      .update({status:b.dataset.status})
-      .eq("id",b.dataset.booking);
-
-    if (error) return fail(error);
-
-    loadBookings();
-  };
-
-  function fillProfile() {
-    if (!profile) return;
-
-    $("profileName").value = profile.display_name || "";
-    $("profileRole").value = profile.role || "artist";
-    $("profileLocation").value = profile.location || "";
-    $("profileGenres").value = profile.genres || "";
-    $("profileSpecialties").value = profile.specialties || "";
-    $("profileLink").value = profile.website || "";
-    $("profileBio").value = profile.bio || "";
-  }
-
-  $("profileForm").onsubmit = async e => {
-    e.preventDefault();
-
-    const patch = {
-      display_name:$("profileName").value.trim(),
-      role:$("profileRole").value,
-      location:$("profileLocation").value.trim(),
-      genres:$("profileGenres").value.trim(),
-      specialties:$("profileSpecialties").value.trim(),
-      website:$("profileLink").value.trim(),
-      bio:$("profileBio").value.trim(),
-      updated_at:new Date().toISOString()
+    activeConversation = data;
+    activePartner = peopleCache.find(p => p.user_id === otherId) || {
+      user_id:otherId,display_name:"Member"
     };
+    $("chatArea").classList.remove("hidden");
+    $("chatTitle").textContent = "Chat with " + (activePartner.display_name || "Member");
+    await loadMessages();
+    await loadConversations();
+    showPage("messages",document.querySelector('[data-page="messages"]'));
+    $("chatArea").classList.remove("hidden");
+    if (chatRefresh) clearInterval(chatRefresh);
+    chatRefresh = setInterval(() => {
+      if (currentPage === "messages" && activeConversation) loadMessages();
+    },7000);
+  } catch (error) { errorMessage(error); }
+}
+window.startConversation = startConversation;
 
-    const {error} = await db.from("user_profiles")
-      .update(patch)
-      .eq("id",user.id);
+async function loadConversations() {
+  if (!currentUser) return;
+  const container = $("conversationList");
+  const { data:memberships,error } = await db.from("conversation_members")
+    .select("conversation_id,conversations(id,updated_at)")
+    .eq("user_id",currentUser.id);
 
-    if (error) return fail(error);
-
-    profile = {...profile,...patch};
-    $("who").textContent = profile.display_name;
-    note("Profile saved.", "good");
-  };
-
-  async function loadPortfolio() {
-    const {data,error} = await db.from("portfolio_items")
-      .select("*")
-      .eq("owner_id",user.id)
-      .order("created_at",{ascending:false});
-
-    if (error) return fail(error);
-
-    $("portfolioList").innerHTML = (data || []).map(p => `
-      <div class="comment">
-        <strong>${esc(p.title)}</strong> · ${esc(p.kind)}
-        ${p.external_url ? `<a href="${esc(p.external_url)}" target="_blank" rel="noopener">Open link</a>` : ""}
-        ${p.storage_path ? `<button class="secondary" data-portfolio="${esc(p.storage_path)}" data-kind="${esc(p.kind)}">Play / view</button>` : ""}
-      </div>
-    `).join("") || '<p class="small muted">Your portfolio is empty.</p>';
+  if (error) {
+    container.innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+    return;
+  }
+  if (!memberships?.length) {
+    container.innerHTML = '<p class="muted">No conversations yet. Find someone in Discover and send a message.</p>';
+    return;
   }
 
-  $("portfolioForm").onsubmit = async e => {
-    e.preventDefault();
+  const rows = await Promise.all(memberships.map(async item => {
+    const { data:members } = await db.from("conversation_members")
+      .select("user_id,user_profiles!conversation_members_user_profile_fkey(display_name)")
+      .eq("conversation_id",item.conversation_id)
+      .neq("user_id",currentUser.id);
+    const other = members?.[0];
+    return { id:item.conversation_id, otherId:other?.user_id, name:other?.user_profiles?.display_name || "Member" };
+  }));
 
-    const kind = $("portfolioKind").value;
-    const file = $("portfolioFile").files[0];
-    let storage_path = null;
-    const external_url = $("portfolioUrl").value.trim();
+  $("conversationList").innerHTML = rows.map(r => `
+    <button class="secondary" style="width:100%;text-align:left;margin:4px 0"
+      onclick="openExistingConversation('${r.id}','${r.otherId || ""}','${esc(r.name).replace(/'/g,"&#39;")}')">
+      ${esc(r.name)}
+    </button>
+  `).join("");
+}
+window.openExistingConversation = async (conversationId,otherId,name) => {
+  activeConversation = conversationId;
+  activePartner = {user_id:otherId,display_name:name};
+  $("chatTitle").textContent = "Chat with " + name;
+  $("chatArea").classList.remove("hidden");
+  await loadMessages();
+  if (chatRefresh) clearInterval(chatRefresh);
+  chatRefresh = setInterval(() => {
+    if (currentPage === "messages" && activeConversation) loadMessages();
+  },7000);
+};
 
-    if (kind === "link" && !external_url) return note("Add the external URL.", "bad");
-    if (kind !== "link" && !file) return note("Choose a file to upload.", "bad");
+async function loadMessages() {
+  if (!activeConversation) return;
+  const { data,error } = await db.from("messages")
+    .select("id,sender_id,body,created_at")
+    .eq("conversation_id",activeConversation)
+    .order("created_at",{ascending:true}).limit(200);
+  if (error) return errorMessage(error);
+
+  $("chatMessages").innerHTML = (data || []).map(m => `
+    <div class="bubble ${m.sender_id === currentUser.id ? "mine" : ""}">
+      ${esc(m.body)}
+      <div class="small" style="margin-top:5px">${esc(new Date(m.created_at).toLocaleString())}</div>
+    </div>
+  `).join("");
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+}
+
+async function sendMessage() {
+  const body = $("messageInput").value.trim();
+  if (!body || !activeConversation) return;
+  try {
+    const { error } = await db.from("messages").insert({
+      conversation_id:activeConversation,sender_id:currentUser.id,body
+    });
+    if (error) throw error;
+    $("messageInput").value = "";
+    await loadMessages();
+    await loadConversations();
+  } catch (error) { errorMessage(error); }
+}
+window.sendMessage = sendMessage;
+
+function closeChat() {
+  $("chatArea").classList.add("hidden");
+  activeConversation = null;
+  activePartner = null;
+  if (chatRefresh) clearInterval(chatRefresh);
+}
+window.closeChat = closeChat;
+
+/* ------------------------ BOOKINGS ----------------------- */
+
+async function createBooking() {
+  const providerId = $("bookingProvider").value;
+  const service = $("bookingService").value.trim();
+  const date = $("bookingDate").value;
+  const notes = $("bookingNotes").value.trim();
+  const file = $("bookingFile").files[0];
+
+  if (!providerId || !service || !date) {
+    return toast("Choose a professional, enter a service, and select a date and time.");
+  }
+  if (providerId === currentUser.id) return toast("You cannot book yourself.");
+  if (file && !fileSizeOkay(file,50)) return;
+
+  try {
+    const { data:booking,error } = await db.from("creator_bookings").insert({
+      requester_id:currentUser.id,
+      provider_id:providerId,
+      service,
+      booking_at:new Date(date).toISOString(),
+      notes,
+      status:"pending"
+    }).select().single();
+    if (error) throw error;
 
     if (file) {
-      if (file.size > 50 * 1024 * 1024) return note("Please keep uploads under 50 MB.", "bad");
+      try {
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+        const path = `${booking.id}/${currentUser.id}/${Date.now()}_${cleanName}`;
+        const { error:uploadError } = await db.storage.from("booking-files")
+          .upload(path,file,{upsert:false});
+        if (uploadError) throw uploadError;
 
-      storage_path = `${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
-
-      const {error} = await db.storage.from("portfolio-media").upload(storage_path,file);
-
-      if (error) return fail(error);
+        const { error:updateError } = await db.from("creator_bookings")
+          .update({attachment_path:path}).eq("id",booking.id);
+        if (updateError) throw updateError;
+      } catch (uploadError) {
+        console.error(uploadError);
+        toast("Booking was created, but the attachment could not be uploaded: " + uploadError.message);
+      }
     }
 
-    const {error} = await db.from("portfolio_items").insert({
-      owner_id:user.id,
-      title:$("portfolioTitle").value.trim(),
-      kind,
-      storage_path,
-      external_url
-    });
+    $("bookingService").value = "";
+    $("bookingDate").value = "";
+    $("bookingNotes").value = "";
+    $("bookingFile").value = "";
+    toast("Booking request sent.");
+    await loadBookings();
+  } catch (error) { errorMessage(error); }
+}
+window.createBooking = createBooking;
 
-    if (error) return fail(error);
+async function loadBookings() {
+  if (!currentUser) return;
+  const { data,error } = await db.from("creator_bookings")
+    .select("id,requester_id,provider_id,booking_at,service,notes,status,attachment_path,created_at,requester:user_profiles!creator_bookings_requester_profile_fkey(display_name),provider:user_profiles!creator_bookings_provider_profile_fkey(display_name)")
+    .or(`requester_id.eq.${currentUser.id},provider_id.eq.${currentUser.id}`)
+    .order("created_at",{ascending:false}).limit(100);
 
-    e.target.reset();
-    loadPortfolio();
-    note("Portfolio item added.", "good");
-  };
+  if (error) {
+    $("bookingList").innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+    return;
+  }
+  $("bookingList").innerHTML = data?.length ? data.map(b => {
+    const outgoing = b.requester_id === currentUser.id;
+    return `<div class="card" style="margin:10px 0">
+      <h3>${esc(b.service)}</h3>
+      <p class="small">${outgoing ? "To: " + esc(b.provider?.display_name || "Professional") : "From: " + esc(b.requester?.display_name || "Member")}</p>
+      <p>${esc(b.notes || "")}</p>
+      <p class="small">Requested: ${esc(new Date(b.booking_at).toLocaleString())}</p>
+      <span class="status">${esc(b.status || "pending")}</span>
+      ${b.attachment_path ? `<button class="secondary" onclick="downloadBookingFile('${b.id}','${esc(b.attachment_path)}')">Open attachment</button>` : ""}
+      ${!outgoing && b.status === "pending" ? `
+        <div class="row" style="margin-top:10px">
+          <button class="success" onclick="updateBooking('${b.id}','accepted')">Accept</button>
+          <button class="danger" onclick="updateBooking('${b.id}','declined')">Decline</button>
+        </div>` : ""}
+    </div>`;
+  }).join("") : '<p class="muted">No booking requests yet.</p>';
+}
 
-  $("portfolioList").onclick = async e => {
-    const b = e.target.closest("[data-portfolio]");
-    if (!b) return;
+async function updateBooking(id,status) {
+  try {
+    const { error } = await db.from("creator_bookings")
+      .update({status}).eq("id",id).eq("provider_id",currentUser.id);
+    if (error) throw error;
+    toast("Booking updated.");
+    await loadBookings();
+  } catch (error) { errorMessage(error); }
+}
+window.updateBooking = updateBooking;
 
-    const {data,error} = await db.storage.from("portfolio-media")
-      .createSignedUrl(b.dataset.portfolio,3600);
-
-    if (error) return fail(error);
-
+async function downloadBookingFile(bookingId,path) {
+  try {
+    const { data,error } = await db.storage.from("booking-files")
+      .createSignedUrl(path,300);
+    if (error) throw error;
     window.open(data.signedUrl,"_blank","noopener");
-  };
+  } catch (error) { errorMessage(error); }
+}
+window.downloadBookingFile = downloadBookingFile;
 
-  async function loadAdmin() {
-    if (!isAdmin) return;
+/* ----------------------- PORTFOLIO ------------------------ */
 
-    const {data,error} = await db.from("service_listings")
-      .select("id,title,service_type,description,location,owner_id,user_profiles(display_name)")
-      .eq("status","pending")
-      .order("created_at");
+async function addPortfolio() {
+  const title = $("portfolioTitle").value.trim();
+  const kind = $("portfolioKind").value;
+  const file = $("portfolioFile").files[0];
+  const external = safeExternalUrl($("portfolioUrl").value.trim());
 
-    if (error) return fail(error);
+  if (!title) return toast("Enter a title.");
+  if (!file && !external) return toast("Upload a file or enter an external link.");
+  if (file && !fileSizeOkay(file,100)) return;
 
-    $("adminList").innerHTML = (data || []).map(s => `
-      <div class="card">
-        <strong>${esc(s.title)}</strong>
-        <p>${esc(s.description)}</p>
-        <div class="small muted">
-          ${esc(s.user_profiles?.display_name || "Member")} ·
-          ${esc(s.service_type)} · ${esc(s.location || "")}
-        </div>
-        <div class="actions">
-          <button data-approve="${s.id}" data-status="approved">Approve</button>
-          <button class="secondary" data-approve="${s.id}" data-status="rejected">Reject</button>
-        </div>
-      </div>
-    `).join("") || '<div class="empty">No pending listings.</div>';
+  try {
+    let storagePath = null;
+    if (file) {
+      const uploaded = await uploadPublicFile("portfolio-media",file,"portfolio");
+      storagePath = uploaded.path;
+    }
+
+    const { error } = await db.from("portfolio_items").insert({
+      owner_id:currentUser.id,title,kind,storage_path:storagePath,external_url:external || null
+    });
+    if (error) throw error;
+
+    $("portfolioTitle").value = "";
+    $("portfolioFile").value = "";
+    $("portfolioUrl").value = "";
+    toast("Portfolio item added.");
+    await loadPortfolio();
+  } catch (error) { errorMessage(error); }
+}
+window.addPortfolio = addPortfolio;
+
+async function loadPortfolio() {
+  if (!currentUser) return;
+  const { data,error } = await db.from("portfolio_items")
+    .select("id,owner_id,title,kind,storage_path,external_url,created_at")
+    .eq("owner_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    $("portfolioList").innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+    return;
   }
 
-  $("adminList").onclick = async e => {
-    const b = e.target.closest("[data-approve]");
-    if (!b) return;
-
-    const {error} = await db.from("service_listings")
-      .update({status:b.dataset.status})
-      .eq("id",b.dataset.approve);
-
-    if (error) return fail(error);
-
-    loadAdmin();
-  };
-
-  db.auth.onAuthStateChange(async (_event, session) => {
-    if (!session) {
-      user = null;
-      profile = null;
-      isAdmin = false;
-      showAuth();
+  $("portfolioList").innerHTML = data?.length ? data.map(item => {
+    let url = item.external_url || "";
+    if (item.storage_path) {
+      url = db.storage.from("portfolio-media").getPublicUrl(item.storage_path).data.publicUrl;
     }
-  });
+    const safeUrl = safeExternalUrl(url);
+    let preview = "";
+    if (safeUrl && item.kind === "audio") preview = `<audio controls src="${esc(safeUrl)}" style="width:100%"></audio>`;
+    else if (safeUrl && item.kind === "video") preview = `<video controls src="${esc(safeUrl)}" style="width:100%;max-height:220px"></video>`;
+    else if (safeUrl && item.kind === "image") preview = `<img src="${esc(safeUrl)}" style="width:100%;border-radius:9px">`;
+    else if (safeUrl) preview = `<a target="_blank" rel="noopener" href="${esc(safeUrl)}">Open work sample</a>`;
 
-  start().catch(fail);
+    return `<div class="card">
+      <h3>${esc(item.title)}</h3>
+      <span class="tag">${esc(item.kind)}</span>
+      ${preview}
+      <button class="danger" style="margin-top:12px" onclick="deletePortfolio('${item.id}')">Remove</button>
+    </div>`;
+  }).join("") : '<p class="muted">Your portfolio is empty. Add a sample of your work.</p>';
+}
+
+async function deletePortfolio(id) {
+  if (!confirm("Remove this portfolio item?")) return;
+  try {
+    const { error } = await db.from("portfolio_items").delete()
+      .eq("id",id).eq("owner_id",currentUser.id);
+    if (error) throw error;
+    await loadPortfolio();
+  } catch (error) { errorMessage(error); }
+}
+window.deletePortfolio = deletePortfolio;
+
+/* ------------------------- ADMIN -------------------------- */
+
+async function loadAdmin() {
+  if (!isAdmin) return;
+  const { data,error } = await db.from("service_listings")
+    .select("id,owner_id,title,service_type,description,location,status,created_at,user_profiles!service_listings_owner_profile_fkey(display_name)")
+    .eq("status","pending")
+    .order("created_at",{ascending:true});
+
+  if (error) {
+    $("adminServices").innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+    return;
+  }
+
+  $("adminServices").innerHTML = data?.length ? data.map(s => `
+    <div class="card" style="margin:10px 0">
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.description)}</p>
+      <p class="small">${esc(s.service_type)} · ${esc(s.location || "No location")} · ${esc(s.user_profiles?.display_name || "Member")}</p>
+      <div class="row">
+        <button class="success" onclick="moderateService('${s.id}','approved')">Approve</button>
+        <button class="danger" onclick="moderateService('${s.id}','rejected')">Reject</button>
+      </div>
+    </div>
+  `).join("") : '<p class="muted">There are no pending service listings.</p>';
+}
+
+async function moderateService(id,status) {
+  if (!isAdmin) return toast("Admin access required.");
+  try {
+    const { error } = await db.from("service_listings")
+      .update({status}).eq("id",id);
+    if (error) throw error;
+    toast("Listing " + status + ".");
+    await loadAdmin();
+    await loadServices();
+  } catch (error) { errorMessage(error); }
+}
+window.moderateService = moderateService;
+
+/* ----------------------- APP START ------------------------ */
+
+async function initialize() {
+  try {
+    const { data,error } = await db.auth.getSession();
+    if (error) throw error;
+    if (data.session?.user) await startApp(data.session.user);
+  } catch (error) {
+    console.error("Session initialization:",error);
+    $("authMessage").textContent = error.message;
+  }
+}
+
+db.auth.onAuthStateChange((event,session) => {
+  if (event === "SIGNED_OUT") {
+    if (chatRefresh) clearInterval(chatRefresh);
+    currentUser = null;
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    $("logoutBtn").classList.add("hidden");
+  }
+});
+
+window.login = login;
+window.signup = signup;
+window.logout = logout;
+
+initialize();
 })();
 </script>
 </body>
