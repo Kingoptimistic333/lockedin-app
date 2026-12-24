@@ -933,80 +933,87 @@ async function createBooking() {
   const service = $("bookingService").value.trim();
   const date = $("bookingDate").value;
   const notes = $("bookingNotes").value.trim();
-  const file = $("bookingFile").files[0];
+  const fileInput = $("bookingFile");
+  const file = fileInput.files[0];
 
   if (!providerId || !service || !date) {
     return toast("Choose a professional, enter a service, and select a date and time.");
   }
-  if (providerId === currentUser.id) return toast("You cannot book yourself.");
-  if (file && !fileSizeOkay(file,50)) return;
+
+  if (providerId === currentUser.id) {
+    return toast("You cannot book yourself.");
+  }
+
+  if (file && !fileSizeOkay(file, 50)) return;
 
   try {
-    const { data:booking,error } = await db.from("creator_bookings").insert({
-      requester_id:currentUser.id,
-      provider_id:providerId,
-      service,
-      booking_at:new Date(date).toISOString(),
-      notes,
-      status:"pending"
-    }).select().single();
+    const { data: booking, error } = await db
+      .from("creator_bookings")
+      .insert({
+        requester_id: currentUser.id,
+        provider_id: providerId,
+        service,
+        booking_at: new Date(date).toISOString(),
+        notes,
+        status: "pending"
+      })
+      .select()
+      .single();
+
     if (error) throw error;
 
     if (file) {
-      try {
-        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-        const path = `${booking.id}/${currentUser.id}/${Date.now()}_${cleanName}`;
-        const { error:uploadError } = await db.storage.from("booking-files")
-          .upload(path,file,{upsert:false});
-        if (uploadError) throw uploadError;
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
 
-        const { error:updateError } = await db.from("creator_bookings")
-          .update({attachment_path:path}).eq("id",booking.id);
-        if (updateError) throw updateError;
-      } catch (uploadError) {
-        console.error(uploadError);
-        toast("Booking was created, but the attachment could not be uploaded: " + uploadError.message);
+      const path =
+        `${booking.id}/${currentUser.id}/${Date.now()}_${cleanName}`;
+
+      const { data: uploaded, error: uploadError } =
+        await db.storage
+          .from("booking-files")
+          .upload(path, file, {
+            upsert: false,
+            contentType: file.type || "application/octet-stream"
+          });
+
+      if (uploadError) {
+        throw new Error("Storage upload failed: " + uploadError.message);
+      }
+
+      const { data: updated, error: updateError } = await db
+        .from("creator_bookings")
+        .update({ attachment_path: uploaded.path })
+        .eq("id", booking.id)
+        .select("attachment_path")
+        .single();
+
+      if (updateError) {
+        throw new Error("File uploaded, but booking update failed: " + updateError.message);
+      }
+
+      if (!updated?.attachment_path) {
+        throw new Error("File uploaded, but attachment path was not saved.");
       }
     }
 
     $("bookingService").value = "";
     $("bookingDate").value = "";
     $("bookingNotes").value = "";
-    $("bookingFile").value = "";
-    toast("Booking request sent.");
+    fileInput.value = "";
+
+    toast(file
+      ? "Booking sent with attachment!"
+      : "Booking request sent!");
+
     await loadBookings();
-  } catch (error) { errorMessage(error); }
-}
-window.createBooking = createBooking;
 
-async function loadBookings() {
-  if (!currentUser) return;
-  const { data,error } = await db.from("creator_bookings")
-    .select("id,requester_id,provider_id,booking_at,service,notes,status,attachment_path,created_at,requester:user_profiles!creator_bookings_requester_profile_fkey(display_name),provider:user_profiles!creator_bookings_provider_profile_fkey(display_name)")
-    .or(`requester_id.eq.${currentUser.id},provider_id.eq.${currentUser.id}`)
-    .order("created_at",{ascending:false}).limit(100);
-
-  if (error) {
-    $("bookingList").innerHTML = `<p class="muted">${esc(error.message)}</p>`;
-    return;
+  } catch (error) {
+    console.error("Booking error:", error);
+    toast(error.message || "Booking failed.");
   }
-  $("bookingList").innerHTML = data?.length ? data.map(b => {
-    const outgoing = b.requester_id === currentUser.id;
-    return `<div class="card" style="margin:10px 0">
-      <h3>${esc(b.service)}</h3>
-      <p class="small">${outgoing ? "To: " + esc(b.provider?.display_name || "Professional") : "From: " + esc(b.requester?.display_name || "Member")}</p>
-      <p>${esc(b.notes || "")}</p>
-      <p class="small">Requested: ${esc(new Date(b.booking_at).toLocaleString())}</p>
-      <span class="status">${esc(b.status || "pending")}</span>
-      ${b.attachment_path ? `<button class="secondary" onclick="downloadBookingFile('${b.id}','${esc(b.attachment_path)}')">Open attachment</button>` : ""}
-      ${!outgoing && b.status === "pending" ? `
-        <div class="row" style="margin-top:10px">
-          <button class="success" onclick="updateBooking('${b.id}','accepted')">Accept</button>
-          <button class="danger" onclick="updateBooking('${b.id}','declined')">Decline</button>
-        </div>` : ""}
-    </div>`;
-  }).join("") : '<p class="muted">No booking requests yet.</p>';
 }
+
+window.createBooking = createBooking;
 
 async function updateBooking(id,status) {
   try {
