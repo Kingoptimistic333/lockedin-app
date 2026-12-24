@@ -980,16 +980,19 @@ async function createBooking() {
         throw new Error("Storage upload failed: " + uploadError.message);
       }
 
-      const { data: updated, error: updateError } = await db
-        .from("creator_bookings")
-        .update({ attachment_path: uploaded.path })
-        .eq("id", booking.id)
-        .select("attachment_path")
-        .single();
+      const { error: updateError } = await db.rpc(
+  "lockedin_set_booking_attachment",
+  {
+    p_booking_id: booking.id,
+    p_attachment_path: uploaded.path
+  }
+);
 
-      if (updateError) {
-        throw new Error("File uploaded, but booking update failed: " + updateError.message);
-      }
+if (updateError) {
+  throw new Error(
+    "File uploaded, but booking update failed: " + updateError.message
+  );
+}
 
       if (!updated?.attachment_path) {
         throw new Error("File uploaded, but attachment path was not saved.");
