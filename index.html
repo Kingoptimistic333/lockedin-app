@@ -1062,7 +1062,7 @@ async function loadBookings() {
 
       const actions = isProvider && b.status === "pending"
         ? `<div class="row">
-             <button onclick="updateBooking('${b.id}','approved')">
+             <button onclick="updateBooking('${b.id}','accepted')">
                Accept
              </button>
              <button class="secondary"
@@ -1099,12 +1099,13 @@ async function loadBookings() {
 window.loadBookings = loadBookings;
 
 // ACCEPT OR DECLINE BOOKING REQUESTS
+
 async function updateBooking(bookingId, newStatus) {
   if (!currentUser) {
     return toast("Please sign in first.");
   }
 
-  if (!["approved", "declined"].includes(newStatus)) {
+  if (!["accepted", "declined"].includes(newStatus)) {
     return toast("Invalid booking status.");
   }
 
@@ -1124,7 +1125,7 @@ async function updateBooking(bookingId, newStatus) {
     }
 
     toast(
-      newStatus === "approved"
+      newStatus === "accepted"
         ? "Booking accepted!"
         : "Booking declined."
     );
@@ -1138,6 +1139,7 @@ async function updateBooking(bookingId, newStatus) {
 }
 
 window.updateBooking = updateBooking;
+
 
 /* ----------------------- PORTFOLIO ------------------------ */
 
