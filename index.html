@@ -1098,6 +1098,47 @@ async function loadBookings() {
 
 window.loadBookings = loadBookings;
 
+// ACCEPT OR DECLINE BOOKING REQUESTS
+async function updateBooking(bookingId, newStatus) {
+  if (!currentUser) {
+    return toast("Please sign in first.");
+  }
+
+  if (!["approved", "declined"].includes(newStatus)) {
+    return toast("Invalid booking status.");
+  }
+
+  try {
+    const { data, error } = await db
+      .from("creator_bookings")
+      .update({ status: newStatus })
+      .eq("id", bookingId)
+      .eq("provider_id", currentUser.id)
+      .eq("status", "pending")
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      return toast("Booking could not be updated. Check permissions.");
+    }
+
+    toast(
+      newStatus === "approved"
+        ? "Booking accepted!"
+        : "Booking declined."
+    );
+
+    await loadBookings();
+
+  } catch (error) {
+    console.error("Update booking error:", error);
+    toast("Booking update failed: " + error.message);
+  }
+}
+
+window.updateBooking = updateBooking;
+
 /* ----------------------- PORTFOLIO ------------------------ */
 
 async function addPortfolio() {
