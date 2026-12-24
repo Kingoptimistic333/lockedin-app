@@ -1015,26 +1015,6 @@ if (updateError) {
 
 window.createBooking = createBooking;
 
-async function updateBooking(id,status) {
-  try {
-    const { error } = await db.from("creator_bookings")
-      .update({status}).eq("id",id).eq("provider_id",currentUser.id);
-    if (error) throw error;
-    toast("Booking updated.");
-    await loadBookings();
-  } catch (error) { errorMessage(error); }
-}
-window.updateBooking = updateBooking;
-
-async function downloadBookingFile(bookingId,path) {
-  try {
-    const { data,error } = await db.storage.from("booking-files")
-      .createSignedUrl(path,300);
-    if (error) throw error;
-    window.open(data.signedUrl,"_blank","noopener");
-  } catch (error) { errorMessage(error); }
-}
-window.downloadBookingFile = downloadBookingFile;
 
 async function loadBookings() {
   if (!currentUser) return;
@@ -1071,6 +1051,7 @@ async function loadBookings() {
 
     container.innerHTML = data.map(b => {
       const isRequester = b.requester_id === currentUser.id;
+      const isProvider = b.provider_id === currentUser.id;
 
       const attachment = b.attachment_path
         ? `<button class="secondary"
@@ -1079,16 +1060,31 @@ async function loadBookings() {
            </button>`
         : '<p class="small muted">No attachment</p>';
 
+      const actions = isProvider && b.status === "pending"
+        ? `<div class="row">
+             <button onclick="updateBooking('${b.id}','approved')">
+               Accept
+             </button>
+             <button class="secondary"
+               onclick="updateBooking('${b.id}','declined')">
+               Decline
+             </button>
+           </div>`
+        : "";
+
       return `
         <div class="card" style="margin-bottom:12px">
           <h3>${esc(b.service)}</h3>
           <p class="small">
-            ${isRequester ? "You requested this booking" : "Booking request received"}
+            ${isRequester
+              ? "You requested this booking"
+              : "Booking request received"}
           </p>
           <p>Date: ${esc(new Date(b.booking_at).toLocaleString())}</p>
           <p>Status: ${esc(b.status)}</p>
           <p>${esc(b.notes || "No additional notes")}</p>
           ${attachment}
+          ${actions}
         </div>
       `;
     }).join("");
